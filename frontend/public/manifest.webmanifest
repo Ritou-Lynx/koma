@@ -1,0 +1,17 @@
+{
+  "name": "Koma — 外语剧集与文章语块精读工作台",
+  "short_name": "Koma",
+  "description": "日语、英语剧集精听、文章精读与语块闪卡工作台",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAFAF9",
+  "theme_color": "#FAFAF9",
+  "icons": [
+    {
+      "src": "/echo-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

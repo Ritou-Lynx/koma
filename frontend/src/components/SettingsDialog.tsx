@@ -1,0 +1,841 @@
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
+import { echoApi } from "@/lib/api";
+import { cn } from "@/lib/utils";
+import { useSession } from "@/store/useSession";
+import type { AppSettingsPayload, AppSettingsResponse } from "@/types/echo";
+import {
+  Check,
+  ChevronDown,
+  ChevronRight,
+  CircleAlert,
+  CircleCheck,
+  Copy,
+  Loader2,
+  Play,
+  Smartphone,
+  Terminal,
+  X,
+} from "lucide-react";
+import { useEffect, useState } from "react";
+import { toast } from "sonner";
+
+const PROVIDERS = [
+  { value: "codex", label: "Codex CLI", isCli: true },
+  { value: "claude", label: "Claude CLI", isCli: true },
+  { value: "agy", label: "AGY CLI", isCli: true },
+  { value: "opencode", label: "OpenCode CLI", isCli: true },
+  { value: "openai_compat", label: "OpenAI 兼容接口", isCli: false },
+] as const;
+
+const TOOL_SPECS: Array<{ key: string; label: string; tip: string }> = [
+  {
+    key: "sudachipy",
+    label: "SudachiPy",
+    tip: "日语分词与词根原形分析（已内置安装）",
+  },
+  {
+    key: "ffmpeg",
+    label: "FFmpeg",
+    tip: "可选：仅在播放部分 MKV 无声或提取视频内封字幕时需要",
+  },
+  {
+    key: "ffsubsync",
+    label: "ffsubsync",
+    tip: "可选：导入外挂字幕时按人声自动对齐时间轴",
+  },
+  {
+    key: "faster_whisper",
+    label: "Whisper",
+    tip: "可选：用于无字幕生肉视频的本地语音转写",
+  },
+  {
+    key: "bbdown",
+    label: "BBDown",
+    tip: "可选：B 站高画质与番剧多 P 增强归档工具（未安装时走内置轻量解析）",
+  },
+  {
+    key: "yt_dlp",
+    label: "yt-dlp",
+    tip: "可选：YouTube 播放列表与离线视频下载（未安装时走在线嵌入播放）",
+  },
+];
+
+const INPUT_CLS =
+  "h-9 w-full rounded-md border bg-background px-3 text-xs text-foreground placeholder:text-muted-foreground/55 focus:border-ring/70 focus:outline-none";
+
+const SELECT_CLS =
+  "h-9 w-full rounded-md border bg-background px-2.5 text-xs text-foreground focus:border-ring/70 focus:outline-none";
+
+function FieldLabel({ label, tip }: { label: string; tip?: string }) {
+  return (
+    <div className="flex items-center gap-1 text-xs text-muted-foreground">
+      <span>{label}</span>
+      {tip && (
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <button
+              type="button"
+              tabIndex={-1}
+              className="inline-flex text-muted-foreground/65 transition-smooth hover:text-foreground"
+              aria-label={tip}
+            >
+              <CircleAlert className="size-3.5" />
+            </button>
+          </TooltipTrigger>
+          <TooltipContent side="top" className="max-w-60 text-xs">
+            {tip}
+          </TooltipContent>
+        </Tooltip>
+      )}
+    </div>
+  );
+}
+
+function SettingsBody({ onClose }: { onClose: () => void }) {
+  const refreshCatalog = useSession((s) => s.refreshCatalog);
+
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+  const [testing, setTesting] = useState<string | null>(null);
+  const [testResult, setTestResult] = useState<{
+    target: string;
+    ok: boolean;
+    message: string;
+    latencyMs: number;
+  } | null>(null);
+  const [advancedOpen, setAdvancedOpen] = useState(false);
+  const [copiedUrl, setCopiedUrl] = useState<string | null>(null);
+
+  const copyRemoteUrl = async (url: string) => {
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopiedUrl(url);
+      toast.success("已复制访问地址");
+      window.setTimeout(() => setCopiedUrl(null), 1600);
+    } catch {
+      toast.error("复制失败");
+    }
+  };
+
+  const [serverState, setServerState] = useState<AppSettingsResponse | null>(
+    null,
+  );
+  const [form, setForm] = useState<AppSettingsPayload>({
+    media_root: "",
+    batch_provider: "codex",
+    ask_provider: "codex",
+    fast_provider: "codex",
+    fallback_chain: "codex,claude,agy,opencode,openai_compat",
+    openai_base_url: "https://api.openai.com/v1",
+    openai_api_key: null,
+    openai_fast_model: "gpt-4o-mini",
+    openai_ask_model: "gpt-4o-mini",
+    openai_batch_model: "gpt-4o-mini",
+    ffmpeg_bin: "",
+    ffprobe_bin: "",
+    ffsubsync_bin: "",
+    ytdlp_bin: "",
+    bbdown_bin: "",
+    imcp_url: "",
+    grammar_dir: "",
+    feishu_study_dir: "",
+    bilibili_sessdata: null,
+  });
+  const [apiKeyDraft, setApiKeyDraft] = useState("");
+  const [editingApiKey, setEditingApiKey] = useState(false);
+  const [sessdataDraft, setSessdataDraft] = useState("");
+  const [editingSessdata, setEditingSessdata] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    setLoading(true);
+    echoApi
+      .getSettings()
+      .then((res) => {
+        if (cancelled) return;
+        setServerState(res);
+        setForm({
+          media_root: res.media_root,
+          batch_provider: res.batch_provider,
+          ask_provider: res.ask_provider,
+          fast_provider: res.fast_provider,
+          fallback_chain: res.fallback_chain,
+          openai_base_url: res.openai_base_url,
+          openai_api_key: null,
+          openai_fast_model: res.openai_fast_model,
+          openai_ask_model: res.openai_ask_model,
+          openai_batch_model: res.openai_batch_model,
+          ffmpeg_bin: res.ffmpeg_bin,
+          ffprobe_bin: res.ffprobe_bin,
+          ffsubsync_bin: res.ffsubsync_bin,
+          ytdlp_bin: res.ytdlp_bin,
+          bbdown_bin: res.bbdown_bin,
+          imcp_url: res.imcp_url,
+          grammar_dir: res.grammar_dir ?? "",
+          feishu_study_dir: res.feishu_study_dir ?? "",
+          bilibili_sessdata: null,
+        });
+      })
+      .catch((err) => {
+        if (!cancelled) {
+          toast.error(err instanceof Error ? err.message : "读取设置失败");
+        }
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const usesOpenAI =
+    form.ask_provider === "openai_compat" ||
+    form.batch_provider === "openai_compat" ||
+    form.fast_provider === "openai_compat";
+
+  const activeCli = [
+    form.ask_provider,
+    form.batch_provider,
+    form.fast_provider,
+  ].find((p) => p !== "openai_compat" && p !== "offline");
+
+  const optionLabel = (value: string, base: string) => {
+    if (!serverState) return base;
+    const ready = Boolean(serverState.ai_channels[value]);
+    return ready ? `${base} ✓` : base;
+  };
+
+  const handleSave = async () => {
+    setSaving(true);
+    try {
+      const updated = await echoApi.updateSettings({
+        ...form,
+        openai_api_key: apiKeyDraft.trim() !== "" ? apiKeyDraft.trim() : null,
+        bilibili_sessdata:
+          sessdataDraft.trim() !== "" ? sessdataDraft.trim() : null,
+      });
+      setServerState(updated);
+      setApiKeyDraft("");
+      setSessdataDraft("");
+      void refreshCatalog();
+      toast.success("已保存");
+      onClose();
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "保存失败");
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleTest = async (providerToTest: string) => {
+    setTesting(providerToTest);
+    setTestResult(null);
+    try {
+      // Persist latest Base URL / Model / API Key edits first when testing openai_compat
+      if (providerToTest === "openai_compat") {
+        const updated = await echoApi.updateSettings({
+          ...form,
+          openai_api_key: apiKeyDraft.trim() !== "" ? apiKeyDraft.trim() : null,
+        });
+        setServerState(updated);
+        setApiKeyDraft("");
+      }
+      const res = await echoApi.testAiChannel(providerToTest);
+      setTestResult({
+        target: providerToTest,
+        ok: res.ok,
+        message: res.message,
+        latencyMs: res.latency_ms,
+      });
+    } catch (err) {
+      setTestResult({
+        target: providerToTest,
+        ok: false,
+        message: err instanceof Error ? err.message : "连接失败",
+        latencyMs: 0,
+      });
+    } finally {
+      setTesting(null);
+    }
+  };
+
+  const handleCliLogin = async (provider: string) => {
+    try {
+      const res = await echoApi.openCliTerminal(provider);
+      if (res.ok) {
+        toast.info(`已打开终端，请执行 ${res.command} 完成授权`);
+      } else {
+        await navigator.clipboard.writeText(res.command);
+        toast.info(`已复制命令「${res.command}」，请在终端运行登录`);
+      }
+    } catch {
+      toast.error("唤起终端失败");
+    }
+  };
+
+  const installedToolsCount = serverState
+    ? TOOL_SPECS.filter((t) => serverState.tools[t.key]).length
+    : 0;
+
+  return (
+    <>
+      <header className="flex h-14 shrink-0 items-center justify-between seam-b px-6">
+        <DialogTitle className="font-display text-lg font-medium tracking-wide text-foreground">
+          设置
+        </DialogTitle>
+        <DialogDescription className="sr-only">
+          配置 AI 通道、OpenAI 接口密钥与本地剧库目录
+        </DialogDescription>
+        <DialogClose
+          className="grid size-8 place-items-center rounded-md text-muted-foreground transition-smooth hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
+          aria-label="关闭"
+          data-ocid="settings.close_button"
+        >
+          <X className="size-4" />
+        </DialogClose>
+      </header>
+
+      {loading ? (
+        <div className="flex flex-1 items-center justify-center">
+          <Loader2 className="size-5 animate-spin text-muted-foreground" />
+        </div>
+      ) : (
+        <div className="min-h-0 flex-1 space-y-6 overflow-y-auto scrollbar-thin px-6 py-5">
+          {/* 1. AI Channels */}
+          <section className="space-y-3.5">
+            <div className="flex items-center gap-1.5">
+              <h3 className="text-xs font-medium text-foreground">AI 通道</h3>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <button
+                    type="button"
+                    tabIndex={-1}
+                    className="inline-flex text-muted-foreground/65 hover:text-foreground"
+                  >
+                    <CircleAlert className="size-3.5" />
+                  </button>
+                </TooltipTrigger>
+                <TooltipContent side="right" className="max-w-64 text-xs">
+                  CLI 通道直接复用本机终端已登录的订阅态（无需在软件内填密码）；打勾代表本机已检测到对应命令。
+                </TooltipContent>
+              </Tooltip>
+            </div>
+
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+              <div className="space-y-1.5">
+                <FieldLabel
+                  label="对话"
+                  tip="右侧面板日常提问、语法解析使用的通道"
+                />
+                <select
+                  value={form.ask_provider}
+                  onChange={(e) =>
+                    setForm((f) => ({ ...f, ask_provider: e.target.value }))
+                  }
+                  className={SELECT_CLS}
+                  data-ocid="settings.ask_provider.select"
+                >
+                  {PROVIDERS.map((p) => (
+                    <option key={p.value} value={p.value}>
+                      {optionLabel(p.value, p.label)}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div className="space-y-1.5">
+                <FieldLabel
+                  label="校准"
+                  tip="整集短语提取与「重算本句」使用的通道"
+                />
+                <select
+                  value={form.batch_provider}
+                  onChange={(e) =>
+                    setForm((f) => ({ ...f, batch_provider: e.target.value }))
+                  }
+                  className={SELECT_CLS}
+                  data-ocid="settings.batch_provider.select"
+                >
+                  {PROVIDERS.map((p) => (
+                    <option key={p.value} value={p.value}>
+                      {optionLabel(p.value, p.label)}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div className="space-y-1.5">
+                <FieldLabel
+                  label="查词"
+                  tip="点击单词时结合台词补充语境释义使用的通道"
+                />
+                <select
+                  value={form.fast_provider}
+                  onChange={(e) =>
+                    setForm((f) => ({ ...f, fast_provider: e.target.value }))
+                  }
+                  className={SELECT_CLS}
+                  data-ocid="settings.fast_provider.select"
+                >
+                  <option value="offline">仅本地词典（即时）</option>
+                  {PROVIDERS.map((p) => (
+                    <option key={p.value} value={p.value}>
+                      {optionLabel(p.value, p.label)}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            {activeCli && (
+              <div className="flex flex-wrap items-center gap-2 pt-0.5">
+                <button
+                  type="button"
+                  disabled={testing !== null}
+                  onClick={() => void handleTest(activeCli)}
+                  data-ocid="settings.test_ai.button"
+                  className="inline-flex h-7 items-center gap-1.5 rounded-md bg-secondary px-2.5 text-xs text-foreground transition-smooth hover:bg-muted disabled:opacity-50"
+                >
+                  {testing === activeCli ? (
+                    <Loader2 className="size-3 animate-spin text-primary" />
+                  ) : (
+                    <Play className="size-3 text-primary" />
+                  )}
+                  <span>测试 {activeCli}</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => void handleCliLogin(activeCli)}
+                  className="inline-flex h-7 items-center gap-1.5 rounded-md px-2.5 text-xs text-muted-foreground transition-smooth hover:bg-secondary hover:text-foreground"
+                >
+                  <Terminal className="size-3" />
+                  <span>终端登录 {activeCli}</span>
+                </button>
+
+                {testResult && testResult.target === activeCli && (
+                  <span
+                    className={cn(
+                      "text-xs",
+                      testResult.ok ? "text-primary" : "text-destructive",
+                    )}
+                  >
+                    {testResult.message}
+                    {testResult.latencyMs > 0
+                      ? ` (${testResult.latencyMs}ms)`
+                      : ""}
+                  </span>
+                )}
+              </div>
+            )}
+          </section>
+
+          {/* 2. OpenAI Compatible Endpoint — clean & standard */}
+          {usesOpenAI && (
+            <section className="space-y-3 seam-t pt-5">
+              <div className="flex items-center justify-between">
+                <h3 className="text-xs font-medium text-foreground">
+                  OpenAI 兼容接口
+                </h3>
+                <button
+                  type="button"
+                  disabled={testing !== null}
+                  onClick={() => void handleTest("openai_compat")}
+                  data-ocid="settings.test_openai.button"
+                  className="inline-flex h-7 items-center gap-1.5 rounded-md bg-secondary px-2.5 text-xs text-foreground transition-smooth hover:bg-muted disabled:opacity-50"
+                >
+                  {testing === "openai_compat" ? (
+                    <Loader2 className="size-3 animate-spin text-primary" />
+                  ) : (
+                    <Play className="size-3 text-primary" />
+                  )}
+                  <span>测试接口</span>
+                </button>
+              </div>
+              {testResult && testResult.target === "openai_compat" && (
+                <div
+                  className={cn(
+                    "text-xs",
+                    testResult.ok ? "text-primary" : "text-destructive",
+                  )}
+                >
+                  {testResult.message}
+                  {testResult.latencyMs > 0
+                    ? ` (${testResult.latencyMs}ms)`
+                    : ""}
+                </div>
+              )}
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                <div className="space-y-1.5">
+                  <FieldLabel label="Base URL" />
+                  <input
+                    type="text"
+                    value={form.openai_base_url}
+                    onChange={(e) =>
+                      setForm((f) => ({ ...f, openai_base_url: e.target.value }))
+                    }
+                    placeholder="https://api.openai.com/v1"
+                    className={INPUT_CLS}
+                  />
+                </div>
+                <div className="space-y-1.5">
+                  <FieldLabel label="API Key" />
+                  {serverState?.openai_api_key_set && !editingApiKey ? (
+                    <div className="flex h-9 items-center justify-between gap-2 rounded-md border bg-secondary/40 px-3 text-xs">
+                      <span className="truncate font-mono text-foreground">
+                        已保存 ({serverState.openai_api_key_masked})
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setEditingApiKey(true);
+                          setApiKeyDraft("");
+                        }}
+                        className="shrink-0 text-[11px] text-primary hover:underline"
+                      >
+                        更换
+                      </button>
+                    </div>
+                  ) : (
+                    <div className="flex items-center gap-1.5">
+                      <input
+                        type="password"
+                        value={apiKeyDraft}
+                        onChange={(e) => setApiKeyDraft(e.target.value)}
+                        placeholder="粘贴 API Key (sk-...)"
+                        className={INPUT_CLS}
+                        data-ocid="settings.api_key.input"
+                      />
+                      {serverState?.openai_api_key_set && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setEditingApiKey(false);
+                            setApiKeyDraft("");
+                          }}
+                          className="shrink-0 px-1.5 text-[11px] text-muted-foreground hover:text-foreground"
+                        >
+                          取消
+                        </button>
+                      )}
+                    </div>
+                  )}
+                </div>
+                <div className="space-y-1.5">
+                  <FieldLabel label="模型" />
+                  <input
+                    type="text"
+                    value={form.openai_ask_model}
+                    onChange={(e) => {
+                      const val = e.target.value;
+                      setForm((f) => ({
+                        ...f,
+                        openai_ask_model: val,
+                        openai_fast_model: val,
+                        openai_batch_model: val,
+                      }));
+                    }}
+                    placeholder="gpt-4o-mini"
+                    className={INPUT_CLS}
+                  />
+                </div>
+              </div>
+            </section>
+          )}
+
+          {/* 3. Paths */}
+          <section className="space-y-3 seam-t pt-5">
+            <h3 className="text-xs font-medium text-foreground">目录与同步</h3>
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div className="space-y-1.5">
+                <FieldLabel
+                  label="剧库目录"
+                  tip="扫描本地视频与 .echo.cache.json 缓存的根目录"
+                />
+                <input
+                  type="text"
+                  value={form.media_root}
+                  onChange={(e) =>
+                    setForm((f) => ({ ...f, media_root: e.target.value }))
+                  }
+                  placeholder="E:/剧库"
+                  className={INPUT_CLS}
+                  data-ocid="settings.media_root.input"
+                />
+              </div>
+              <div className="space-y-1.5">
+                <FieldLabel
+                  label="B 站 SESSDATA"
+                  tip="选填：填入浏览器 B 站 Cookie 中的 SESSDATA 值，可拉取 B 站官方 AI 字幕与高码率流"
+                />
+                {serverState?.bilibili_sessdata_set && !editingSessdata ? (
+                  <div className="flex h-9 items-center justify-between gap-2 rounded-md border bg-secondary/40 px-3 text-xs">
+                    <span className="truncate font-mono text-foreground">
+                      已保存 ({serverState.bilibili_sessdata_masked})
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setEditingSessdata(true);
+                        setSessdataDraft("");
+                      }}
+                      className="shrink-0 text-[11px] text-primary hover:underline"
+                    >
+                      更换
+                    </button>
+                  </div>
+                ) : (
+                  <input
+                    type="password"
+                    value={sessdataDraft}
+                    onChange={(e) => setSessdataDraft(e.target.value)}
+                    placeholder="选填（未填写）"
+                    className={INPUT_CLS}
+                  />
+                )}
+              </div>
+              <div className="space-y-1.5">
+                <FieldLabel
+                  label="蓝宝书语法簇目录"
+                  tip="存放 Codex 提取出的 index.json 与 clusters/*.md 的目录（默认 backend/.data/grammar）"
+                />
+                <input
+                  type="text"
+                  value={form.grammar_dir ?? ""}
+                  onChange={(e) =>
+                    setForm((f) => ({ ...f, grammar_dir: e.target.value }))
+                  }
+                  placeholder="默认 .data/grammar"
+                  className={INPUT_CLS}
+                />
+              </div>
+              <div className="space-y-1.5">
+                <FieldLabel
+                  label="本机飞书学习目录"
+                  tip="可选：填写本机 feishu-study 目录路径，点同步或点播语法时直接写入 inbox/"
+                />
+                <input
+                  type="text"
+                  value={form.feishu_study_dir ?? ""}
+                  onChange={(e) =>
+                    setForm((f) => ({ ...f, feishu_study_dir: e.target.value }))
+                  }
+                  placeholder={
+                    serverState?.feishu_inbox_detected
+                      ? "已自动识别 ~/feishu-study"
+                      : "如 C:/Users/用户名/feishu-study（选填）"
+                  }
+                  className={INPUT_CLS}
+                />
+              </div>
+              <div className="space-y-1.5 sm:col-span-2">
+                <FieldLabel
+                  label="MCP 同步地址"
+                  tip="可选：用于推送每日精读笔记的本地或远程接收地址"
+                />
+                <input
+                  type="text"
+                  value={form.imcp_url}
+                  onChange={(e) =>
+                    setForm((f) => ({ ...f, imcp_url: e.target.value }))
+                  }
+                  placeholder="选填"
+                  className={INPUT_CLS}
+                />
+              </div>
+            </div>
+          </section>
+
+          {/* 3b. iPad Remote Access (Tailscale & LAN) */}
+          <section className="space-y-2.5 seam-t pt-5">
+            <div className="flex items-center gap-1.5">
+              <Smartphone className="size-3.5 text-primary" />
+              <h3 className="text-xs font-medium text-foreground">
+                iPad 异地与局域网连接
+              </h3>
+            </div>
+
+            <div className="rounded-lg border bg-background/50 p-3 space-y-2 text-xs">
+              <div className="flex items-center justify-between gap-2">
+                <span className="shrink-0 text-muted-foreground">
+                  Tailscale 异地地址
+                </span>
+                {serverState?.tailscale_url ? (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      void copyRemoteUrl(serverState.tailscale_url ?? "")
+                    }
+                    className="inline-flex min-w-0 items-center gap-1.5 rounded bg-primary/10 px-2 py-0.5 font-mono text-[11px] text-primary transition-smooth hover:bg-primary/18"
+                  >
+                    <span className="truncate">{serverState.tailscale_url}</span>
+                    {copiedUrl === serverState.tailscale_url ? (
+                      <Check className="size-3 shrink-0" />
+                    ) : (
+                      <Copy className="size-3 shrink-0" />
+                    )}
+                  </button>
+                ) : (
+                  <span className="text-[11px] text-muted-foreground">
+                    未检测到 Tailscale（电脑与 iPad 登录同一 Tailscale 后自动显示）
+                  </span>
+                )}
+              </div>
+
+              {serverState?.lan_url && (
+                <div className="flex items-center justify-between gap-2">
+                  <span className="shrink-0 text-muted-foreground">
+                    同 Wi-Fi 局域网地址
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => void copyRemoteUrl(serverState.lan_url ?? "")}
+                    className="inline-flex min-w-0 items-center gap-1.5 rounded bg-secondary px-2 py-0.5 font-mono text-[11px] text-foreground transition-smooth hover:bg-muted"
+                  >
+                    <span className="truncate">{serverState.lan_url}</span>
+                    {copiedUrl === serverState.lan_url ? (
+                      <Check className="size-3 shrink-0 text-primary" />
+                    ) : (
+                      <Copy className="size-3 shrink-0 text-muted-foreground" />
+                    )}
+                  </button>
+                </div>
+              )}
+
+              <p className="text-[11px] leading-relaxed text-muted-foreground/80">
+                在 iPad Safari 打开上方地址，点「分享 → 添加到主屏幕」即可全屏无地址栏使用。若首次连不上，双击根目录 allow-ipad-firewall.ps1 放行 8000 端口即可。
+              </p>
+            </div>
+          </section>
+
+          {/* 4. Collapsible Local Components & Custom Binaries */}
+          <section className="seam-t pt-4">
+            <button
+              type="button"
+              onClick={() => setAdvancedOpen((v) => !v)}
+              className="inline-flex items-center gap-1.5 text-xs text-muted-foreground transition-smooth hover:text-foreground"
+            >
+              {advancedOpen ? (
+                <ChevronDown className="size-3.5" />
+              ) : (
+                <ChevronRight className="size-3.5" />
+              )}
+              <span>
+                本地扩展组件（已就绪 {installedToolsCount}/{TOOL_SPECS.length}）
+              </span>
+            </button>
+
+            {advancedOpen && serverState && (
+              <div className="mt-3 space-y-3">
+                <div className="flex flex-wrap items-center gap-2">
+                  {TOOL_SPECS.map((t) => {
+                    const ok = Boolean(serverState.tools[t.key]);
+                    return (
+                      <Tooltip key={t.key}>
+                        <TooltipTrigger asChild>
+                          <span
+                            className={cn(
+                              "inline-flex cursor-default items-center gap-1 rounded px-2 py-1 text-[11px]",
+                              ok
+                                ? "bg-primary/10 text-primary"
+                                : "bg-secondary/60 text-muted-foreground",
+                            )}
+                          >
+                            {ok && <CircleCheck className="size-3 shrink-0" />}
+                            <span>{t.label}</span>
+                          </span>
+                        </TooltipTrigger>
+                        <TooltipContent side="top" className="max-w-60 text-xs">
+                          {t.tip}（{ok ? "本机已检测到" : "本机未安装，不影响常规看片"}）
+                        </TooltipContent>
+                      </Tooltip>
+                    );
+                  })}
+                </div>
+
+                <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+                  <input
+                    type="text"
+                    value={form.ffmpeg_bin}
+                    onChange={(e) =>
+                      setForm((f) => ({ ...f, ffmpeg_bin: e.target.value }))
+                    }
+                    placeholder="FFmpeg 路径（选填）"
+                    className={INPUT_CLS}
+                  />
+                  <input
+                    type="text"
+                    value={form.ffsubsync_bin}
+                    onChange={(e) =>
+                      setForm((f) => ({ ...f, ffsubsync_bin: e.target.value }))
+                    }
+                    placeholder="ffsubsync 路径（选填）"
+                    className={INPUT_CLS}
+                  />
+                  <input
+                    type="text"
+                    value={form.ytdlp_bin}
+                    onChange={(e) =>
+                      setForm((f) => ({ ...f, ytdlp_bin: e.target.value }))
+                    }
+                    placeholder="yt-dlp 路径（选填）"
+                    className={INPUT_CLS}
+                  />
+                </div>
+              </div>
+            )}
+          </section>
+        </div>
+      )}
+
+      <footer className="flex h-14 shrink-0 items-center justify-end gap-2 seam-t px-6">
+        <button
+          type="button"
+          onClick={onClose}
+          className="h-8 rounded-md px-3 text-xs text-muted-foreground transition-smooth hover:bg-muted hover:text-foreground"
+        >
+          取消
+        </button>
+        <button
+          type="button"
+          disabled={loading || saving}
+          onClick={() => void handleSave()}
+          data-ocid="settings.save.button"
+          className="inline-flex h-8 items-center gap-1.5 rounded-md bg-primary px-4 text-xs font-medium text-primary-foreground transition-smooth hover:opacity-90 disabled:opacity-50"
+        >
+          {saving && <Loader2 className="size-3.5 animate-spin" />}
+          <span>保存</span>
+        </button>
+      </footer>
+    </>
+  );
+}
+
+export function SettingsDialog() {
+  const open = useSession((s) => s.settingsOpen);
+  const setOpen = useSession((s) => s.setOpen);
+
+  return (
+    <Dialog open={open} onOpenChange={(v) => setOpen("settingsOpen", v)}>
+      <DialogContent
+        showCloseButton={false}
+        className="source-dialog flex h-[min(580px,85vh)] max-w-xl flex-col gap-0 overflow-hidden border-0 p-0 sm:max-w-xl"
+        data-ocid="settings.dialog"
+      >
+        {open && <SettingsBody onClose={() => setOpen("settingsOpen", false)} />}
+      </DialogContent>
+    </Dialog>
+  );
+}

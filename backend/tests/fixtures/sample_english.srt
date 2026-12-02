@@ -1,0 +1,9 @@
+1
+00:00:01,250 --> 00:00:04,600
+<i>Let's go over the architecture notes before the afternoon meeting.</i>
+下午开会前我们先过一遍架构笔记吧。
+
+2
+00:00:05,100 --> 00:00:08,900
+如果你有任何疑问，随时打断我就好。
+Feel free to jump in whenever something doesn't add up.

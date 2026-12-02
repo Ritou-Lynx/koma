@@ -1,0 +1,52 @@
+# Secrets & local environment config
+.env
+.env.*
+!.env.example
+backend/.env
+
+# Python virtual environment & bytecode
+backend/.venv/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Local runtime data, SQLite databases, downloaded media & caches
+backend/.data/
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+*.log
+*.echo.cache.json
+
+# Node / Frontend build artifacts
+frontend/node_modules/
+node_modules/
+frontend/dist/
+dist/
+
+# Local media files & design archives
+media/*.mp4
+media/*.mkv
+media/*.webm
+media/*.mov
+media/*.avi
+media/*.ass
+media/*.srt
+media/*.vtt
+.tmp_pages/
+.tools/
+.echo-*/
+import-design/
+ui-design-draft/
+*.zip
+
+# OS & editor metadata
+.DS_Store
+._*
+Thumbs.db
+*.lnk
