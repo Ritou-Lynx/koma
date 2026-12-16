@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import os
 import shutil
+import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Optional
@@ -50,8 +51,23 @@ def _ensure_bundled_ffmpeg() -> Optional[str]:
     return None
 
 
+def _runtime_script_dirs() -> list[Path]:
+    """Script directories of the interpreter running this app (dev venv or bundled runtime)."""
+    exe_dir = Path(sys.executable).resolve().parent
+    candidates = [
+        exe_dir / "Scripts",
+        exe_dir,
+        WORKSPACE_ROOT / "runtime" / "python" / "Scripts",
+    ]
+    unique: list[Path] = []
+    for path in candidates:
+        if path not in unique:
+            unique.append(path)
+    return unique
+
+
 def resolve_bin(env_key: str, default_name: str) -> Optional[str]:
-    """Resolve an executable path via .env override, backend .venv, bundled bin, or system PATH."""
+    """Resolve an executable path via .env override, backend .venv, bundled runtime, bundled bin, or system PATH."""
     override = os.getenv(env_key, "").strip()
     if override:
         expanded = os.path.expandvars(os.path.expanduser(override))
@@ -64,6 +80,12 @@ def resolve_bin(env_key: str, default_name: str) -> Optional[str]:
     for venv_sub in ("Scripts", "bin"):
         for suffix in (".exe", ""):
             candidate = BACKEND_ROOT / ".venv" / venv_sub / f"{default_name}{suffix}"
+            if candidate.exists() and candidate.is_file():
+                return str(candidate.resolve())
+
+    for script_dir in _runtime_script_dirs():
+        for suffix in (".exe", ""):
+            candidate = script_dir / f"{default_name}{suffix}"
             if candidate.exists() and candidate.is_file():
                 return str(candidate.resolve())
 
@@ -174,12 +196,25 @@ class Settings:
         (self.data_dir / "articles").mkdir(parents=True, exist_ok=True)
         try:
             self.grammar_dir.mkdir(parents=True, exist_ok=True)
+            self._seed_grammar_if_needed()
         except OSError:
             pass
         try:
             self.media_root.mkdir(parents=True, exist_ok=True)
         except OSError:
             pass
+
+    def _seed_grammar_if_needed(self) -> None:
+        """Populate an empty grammar library with bundled seed data (installed release / dev repo)."""
+        if (self.grammar_dir / "index.json").is_file():
+            return
+        for seed_dir in (
+            WORKSPACE_ROOT / "seed" / "grammar",
+            WORKSPACE_ROOT / "packaging" / "seed" / "grammar",
+        ):
+            if (seed_dir / "index.json").is_file():
+                shutil.copytree(seed_dir, self.grammar_dir, dirs_exist_ok=True)
+                return
 
     def resolved_feishu_inbox_dir(self) -> Optional[Path]:
         raw = self.feishu_study_dir.strip()

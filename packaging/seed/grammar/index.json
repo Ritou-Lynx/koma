@@ -1,0 +1,6993 @@
+{
+  "format": "bluebook-clusters-v1",
+  "updated_at": "2026-12-06T16:21:45.823670+00:00",
+  "total_clusters": 184,
+  "clusters": [
+    {
+      "cluster_id": "n5-bb-unit-737-01",
+      "level": "N5",
+      "category": "名词、指示词",
+      "title": "名词1＋は＋名词2＋です · 名词1＋は＋名词2＋でした · 名词1＋は＋名词2＋だ 等 5 项",
+      "summary": "",
+      "file": "clusters/n5-bb-unit-737-01.md",
+      "patterns": [
+        "です",
+        "ではありません",
+        "でした",
+        "ではありませんでした",
+        "ではない",
+        "だった",
+        "ではなかった",
+        "ですか",
+        "でしたか"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n5-bb-unit-737-01-n1",
+          "label": "名词1＋は＋名词2＋です：在不造成误解的情况下，「名词…",
+          "is_exception": true
+        },
+        {
+          "id": "n5-bb-unit-737-01-n2",
+          "label": "名词1＋は＋名词2＋でした：「ではありませんでした」在…",
+          "is_exception": true
+        },
+        {
+          "id": "n5-bb-unit-737-01-n3",
+          "label": "名词1＋は＋名词2＋だ：此句型中「ではない」在口语中也…",
+          "is_exception": true
+        },
+        {
+          "id": "n5-bb-unit-737-01-n4",
+          "label": "名词1＋は＋名词2＋だった：「ではなかった」在口语中也…",
+          "is_exception": true
+        },
+        {
+          "id": "n5-bb-unit-737-01-n5",
+          "label": "名词1＋は＋名词2＋ですか：日语疑问句的特征之一是句末…",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n5-bb-unit-737-02",
+      "level": "N5",
+      "category": "名词、指示词",
+      "title": "名词1＋は＋名词2＋で、名词3です · これ、それ、あれ、どれ · この、その、あの、どの 等 5 项",
+      "summary": "",
+      "file": "clusters/n5-bb-unit-737-02.md",
+      "patterns": [
+        "です",
+        "これ",
+        "それ",
+        "あれ",
+        "どれ",
+        "この",
+        "その",
+        "あの",
+        "どの",
+        "ここ"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n5-bb-unit-737-02-n1",
+          "label": "名词1＋は＋名词2＋で、名词：前后两个短句的主语是一致的",
+          "is_exception": false
+        },
+        {
+          "id": "n5-bb-unit-737-02-n3",
+          "label": "この、その、あの、どの：连体词必须后续名词才能构成独立…",
+          "is_exception": false
+        },
+        {
+          "id": "n5-bb-unit-737-02-n4",
+          "label": "ここ、そこ、あそこ、どこ：可以用「～はどこですか」的形…",
+          "is_exception": false
+        },
+        {
+          "id": "n5-bb-unit-737-02-n5",
+          "label": "こう、そう、ああ、どう：「そう」除了上述用法外，后续否…",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n5-bb-unit-737-03",
+      "level": "N5",
+      "category": "名词、指示词",
+      "title": "こちら、そちら、あちら、どちら · こんな、そんな、あんな、どんな · 基数词 等 5 项",
+      "summary": "",
+      "file": "clusters/n5-bb-unit-737-03.md",
+      "patterns": [
+        "こちら",
+        "そちら",
+        "あちら",
+        "どちら",
+        "こんな",
+        "そんな",
+        "あんな",
+        "どんな",
+        "よん｜14",
+        "じゅうよん｜60"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n5-bb-unit-737-03-n1",
+          "label": "こちら、そちら、あちら、どち：「こちら、そちら、あちら…",
+          "is_exception": true
+        },
+        {
+          "id": "n5-bb-unit-737-03-c2",
+          "label": "こんな、そんな、あんな、どん 接续：1こんな/そんな/…",
+          "is_exception": false
+        },
+        {
+          "id": "n5-bb-unit-737-03-n6",
+          "label": "序数词：常用助数词表课程,行政科室楼房层数次数,回数,…",
+          "is_exception": true
+        }
+      ]
+    },
+    {
+      "cluster_id": "n5-bb-unit-901-04",
+      "level": "N5",
+      "category": "动词",
+      "title": "三类动词的区分 · 自动词和他动词 · 动词「ます形」及敬体形 等 5 项",
+      "summary": "",
+      "file": "clusters/n5-bb-unit-901-04.md",
+      "patterns": [
+        "朝シャワー",
+        "浴びました",
+        "帰りました",
+        "わたし",
+        "おじいさん",
+        "く散歩",
+        "します",
+        "バス",
+        "見て漢字",
+        "覚えます"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n5-bb-unit-901-04-n1",
+          "label": "三类动词的区分：日语中有些动词满足以上II类动词的规则…",
+          "is_exception": false
+        },
+        {
+          "id": "n5-bb-unit-901-04-n5",
+          "label": "动词「た形」：和「て形」一样，「行く」这个词的「た形」…",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n5-bb-unit-901-05",
+      "level": "N5",
+      "category": "动词",
+      "title": "动词「ない形」 · 动词敬体形和普通形 · する 等 6 项",
+      "summary": "",
+      "file": "clusters/n5-bb-unit-901-05.md",
+      "patterns": [
+        "する",
+        "できる",
+        "ある",
+        "いる"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n5-bb-unit-901-05-n1",
+          "label": "动词「ない形」：周尾是「う」的动尾是将词尾变成「わ」耐…",
+          "is_exception": false
+        },
+        {
+          "id": "n5-bb-unit-901-05-n3",
+          "label": "する：虽然「する」的意思写为“做”，但是随着前面宾语的…",
+          "is_exception": false
+        },
+        {
+          "id": "n5-bb-unit-901-05-n4",
+          "label": "できる：「できる」前面用「が」",
+          "is_exception": false
+        },
+        {
+          "id": "n5-bb-unit-901-05-n5",
+          "label": "ある：「ある」通常用于无意识的物体，否定形式为「ない」…",
+          "is_exception": false
+        },
+        {
+          "id": "n5-bb-unit-901-05-n6",
+          "label": "いる：「いる」指有意识、有生命的生物的存在",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n5-bb-unit-555-06",
+      "level": "N5",
+      "category": "な形容词、い",
+      "title": "な形容词普通形 · な形容词敬体形 · な形容词＋名词 等 5 项",
+      "summary": "",
+      "file": "clusters/n5-bb-unit-555-06.md",
+      "patterns": [
+        "暇だ",
+        "遊び",
+        "行きません",
+        "きれいだった",
+        "あまり好き",
+        "ない(じゃない)",
+        "嫌いじゃな",
+        "った",
+        "わたし",
+        "きれいじゃない"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n5-bb-unit-555-06-n1",
+          "label": "な形容词普通形：「では」的口定形式为「じゃ」.因此否定…",
+          "is_exception": false
+        },
+        {
+          "id": "n5-bb-unit-555-06-n2",
+          "label": "な形容词敬体形：句型中出现的「では」在日型中都能换成「…",
+          "is_exception": false
+        },
+        {
+          "id": "n5-bb-unit-555-06-n3",
+          "label": "な形容词＋名词：仓形容词简体形的过去时也可以修饰名词，…",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n5-bb-unit-555-07",
+      "level": "N5",
+      "category": "な形容词、い",
+      "title": "い形容词普通形 · い形容词敬体形 · い形容词＋名词 等 5 项",
+      "summary": "",
+      "file": "clusters/n5-bb-unit-555-07.md",
+      "patterns": [
+        "つまらない",
+        "テスト",
+        "あまり難しくない",
+        "忙し",
+        "った",
+        "ケーキ",
+        "美味しくな",
+        "ここ",
+        "撮って",
+        "いい"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n5-bb-unit-555-07-n1",
+          "label": "い形容词普通形：「いい」的变形比较特别，不仅词尾变化，…",
+          "is_exception": false
+        },
+        {
+          "id": "n5-bb-unit-555-07-n2",
+          "label": "い形容词敬体形：い形容词的活用变形发生在い形容词本身，…",
+          "is_exception": false
+        },
+        {
+          "id": "n5-bb-unit-555-07-n3",
+          "label": "い形容词＋名词：い形容词简体形的过去时（い形容词词干＋…",
+          "is_exception": false
+        },
+        {
+          "id": "n5-bb-unit-555-07-n4",
+          "label": "い形容词「て形」：竟板形容词和归形容词可以在同一句话中…",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n5-bb-unit-625-08",
+      "level": "N5",
+      "category": "疑问词",
+      "title": "いくつ · いつ · 誰 等 6 项",
+      "summary": "",
+      "file": "clusters/n5-bb-unit-625-08.md",
+      "patterns": [
+        "いくつ",
+        "いつ",
+        "どの人",
+        "どなた",
+        "どの方",
+        "どう",
+        "いかが",
+        "なぜ",
+        "どうして",
+        "なんで"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n5-bb-unit-625-08-n3",
+          "label": "誰：当对方用「誰/どなた/どの人/どの方＋が…か」光同…",
+          "is_exception": false
+        },
+        {
+          "id": "n5-bb-unit-625-08-n4",
+          "label": "どう：「いかが」是「どう」的礼说法,但是在「どう」的第…",
+          "is_exception": true
+        },
+        {
+          "id": "n5-bb-unit-625-08-n5",
+          "label": "何：暗「なに」的场合:一般「何后筐「が」「を」「から」…",
+          "is_exception": false
+        },
+        {
+          "id": "n5-bb-unit-625-08-n6",
+          "label": "なぜ：「なんで」多用于口语表达",
+          "is_exception": true
+        }
+      ]
+    },
+    {
+      "cluster_id": "n5-bb-degree-compare-09",
+      "level": "N5",
+      "category": "比较",
+      "title": "どのぐらい · くらい",
+      "summary": "",
+      "file": "clusters/n5-bb-degree-compare-09.md",
+      "patterns": [
+        "どのぐらい",
+        "どれぐらい",
+        "くらい",
+        "ぐでらい"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n5-bb-degree-compare-09-n2",
+          "label": "くらい：「～くらい/ぐらい」表示程度的用法,详见N3第…",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n5-bb-unit-561-10",
+      "level": "N5",
+      "category": "格助词",
+      "title": "主格助词：が、の · 宾格助词：が、を · 领格助词：が、の 等 5 项",
+      "summary": "",
+      "file": "clusters/n5-bb-unit-561-10.md",
+      "patterns": [
+        "から"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n5-bb-unit-561-10-n4",
+          "label": "カ：从初级阶段的学习开始,就要特别注意「が」与「は」的…",
+          "is_exception": true
+        },
+        {
+          "id": "n5-bb-unit-561-10-c5",
+          "label": "から 接续：名词＋から",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n5-bb-unit-561-11",
+      "level": "N5",
+      "category": "格助词",
+      "title": "で · と · に 等 5 项",
+      "summary": "",
+      "file": "clusters/n5-bb-unit-561-11.md",
+      "patterns": [
+        "ここ",
+        "撮って",
+        "いい",
+        "大きな声",
+        "話さない",
+        "ください",
+        "ヘナイフ",
+        "パン",
+        "Aわたし",
+        "おじいさん"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n5-bb-unit-561-11-c1",
+          "label": "で 接续：名词/数量語＋で",
+          "is_exception": false
+        },
+        {
+          "id": "n5-bb-unit-561-11-n2",
+          "label": "と：1句中的「一緒に」可省略,可参考第1个例句",
+          "is_exception": true
+        },
+        {
+          "id": "n5-bb-unit-561-11-n3",
+          "label": "に：3因为「に」前一般为具体时间,所以像「每年、每月、…",
+          "is_exception": true
+        },
+        {
+          "id": "n5-bb-unit-561-11-n4",
+          "label": "の：1「の」的此种用法不一定翻译成汉内的“……的”",
+          "is_exception": false
+        },
+        {
+          "id": "n5-bb-unit-561-11-n5",
+          "label": "へ：1注意此种用法和「に」的区别",
+          "is_exception": true
+        }
+      ]
+    },
+    {
+      "cluster_id": "n5-bb-unit-561-12",
+      "level": "N5",
+      "category": "格助词",
+      "title": "まで · を",
+      "summary": "",
+      "file": "clusters/n5-bb-unit-561-12.md",
+      "patterns": [
+        "まで"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n5-bb-unit-561-12-n1",
+          "label": "まで：与「から」连用,构成「～から～てまで的形式,表示…",
+          "is_exception": false
+        },
+        {
+          "id": "n5-bb-unit-561-12-n2",
+          "label": "を：1此种情况下.「を」后的动词为他动词",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n5-bb-unit-702-13",
+      "level": "N5",
+      "category": "并列助词、提",
+      "title": "と · や · か 等 6 项",
+      "summary": "",
+      "file": "clusters/n5-bb-unit-702-13.md",
+      "patterns": [
+        "など"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n5-bb-unit-702-13-n1",
+          "label": "と：用来表示完全列举，一般在列举的事物数目不超过3个时…",
+          "is_exception": false
+        },
+        {
+          "id": "n5-bb-unit-702-13-n2",
+          "label": "や：相对于「と」的完全列举，「や」为不完全列举，一般在…",
+          "is_exception": false
+        },
+        {
+          "id": "n5-bb-unit-702-13-n3",
+          "label": "か：并列助词「と」「や」都没有表示选择的意思",
+          "is_exception": false
+        },
+        {
+          "id": "n5-bb-unit-702-13-n4",
+          "label": "も：1　此用法的「も」出现在肯定句中表示全盘肯定,出现…",
+          "is_exception": false
+        },
+        {
+          "id": "n5-bb-unit-702-13-n5",
+          "label": "は：「は」和「が」的区别",
+          "is_exception": true
+        }
+      ]
+    },
+    {
+      "cluster_id": "n5-bb-dake-shika-14",
+      "level": "N5",
+      "category": "限定",
+      "title": "しか～ない · だけ · しかし",
+      "summary": "",
+      "file": "clusters/n5-bb-dake-shika-14.md",
+      "patterns": [
+        "しか",
+        "ない",
+        "だけ",
+        "しかし"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n5-bb-dake-shika-14-n1",
+          "label": "しか～ない：此句型含有说话人感觉不满意的语感，所以一般…",
+          "is_exception": false
+        },
+        {
+          "id": "n5-bb-dake-shika-14-n2",
+          "label": "だけ：此句型包含说话人不满的语气很少，更多的用于描述客…",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n5-bb-unit-275-15",
+      "level": "N5",
+      "category": "接续助词、终",
+      "title": "が · も · けれども · から",
+      "summary": "",
+      "file": "clusters/n5-bb-unit-275-15.md",
+      "patterns": [
+        "でも",
+        "けれども",
+        "けど",
+        "けれど",
+        "から"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n5-bb-unit-275-15-n2",
+          "label": "も：?「～ても」表示让步,前项的条件不会对后项造成影响",
+          "is_exception": false
+        },
+        {
+          "id": "n5-bb-unit-275-15-n3",
+          "label": "けれども：「けれども/けど/けれど意思跟表示転折的「が…",
+          "is_exception": true
+        },
+        {
+          "id": "n5-bb-unit-275-15-n4",
+          "label": "から：「から提不的主因、理由主要是说话人的主观理由,因…",
+          "is_exception": false
+        },
+        {
+          "id": "n5-bb-unit-275-15-c5",
+          "label": "接续：い形容词词干＋くて / 名词/な形容词词干＋で",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n5-bb-unit-275-16",
+      "level": "N5",
+      "category": "接续助词、终",
+      "title": "それに · それとも · それか 等 5 项",
+      "summary": "",
+      "file": "clusters/n5-bb-unit-275-16.md",
+      "patterns": [
+        "それに",
+        "それとも",
+        "それか",
+        "それで"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n5-bb-unit-275-16-n1",
+          "label": "それに：「それに」表示并列或累加",
+          "is_exception": false
+        },
+        {
+          "id": "n5-bb-unit-275-16-n2",
+          "label": "それとも：「それとも」只用于选择疑问句",
+          "is_exception": true
+        },
+        {
+          "id": "n5-bb-unit-275-16-n4",
+          "label": "それで：「それで」表示前后句之间的因果关系",
+          "is_exception": false
+        },
+        {
+          "id": "n5-bb-unit-275-16-n5",
+          "label": "か：可以用「～ですか、てですか」或者「～ますか、～てま…",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n5-bb-unit-275-17",
+      "level": "N5",
+      "category": "接续助词、终",
+      "title": "ね · よ · わ · かな",
+      "summary": "",
+      "file": "clusters/n5-bb-unit-275-17.md",
+      "patterns": [
+        "かな",
+        "かしら"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n5-bb-unit-275-17-n3",
+          "label": "わ：女性用语，用在句末可以使语气委婉、柔和",
+          "is_exception": false
+        },
+        {
+          "id": "n5-bb-unit-275-17-n4",
+          "label": "かな：「かな」用于句末,表示疑惑和不确定的态度;多用言…",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n5-bb-cause-18",
+      "level": "N5",
+      "category": "原因",
+      "title": "ので · あまり",
+      "summary": "",
+      "file": "clusters/n5-bb-cause-18.md",
+      "patterns": [
+        "ので",
+        "あまり"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n5-bb-cause-18-n1",
+          "label": "ので：「ので」提示的原因、理由比较客观,因此后项不能用…",
+          "is_exception": true
+        },
+        {
+          "id": "n5-bb-cause-18-n2",
+          "label": "あまり：「あまり的口语说法久「あんまり」",
+          "is_exception": true
+        }
+      ]
+    },
+    {
+      "cluster_id": "n5-bb-concession-19",
+      "level": "N5",
+      "category": "逆接",
+      "title": "ながら · とても",
+      "summary": "",
+      "file": "clusters/n5-bb-concession-19.md",
+      "patterns": [
+        "ながら",
+        "とても"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n5-bb-concession-19-c1",
+          "label": "ながら 接续：动词「ます形」＋ながら",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n5-bb-unit-683-20",
+      "level": "N5",
+      "category": "接尾词、副词",
+      "title": "時間＋すぎ · たち · 中 等 5 项",
+      "summary": "",
+      "file": "clusters/n5-bb-unit-683-20.md",
+      "patterns": [
+        "すぎ",
+        "まえ",
+        "たち",
+        "がた",
+        "ずつ"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n5-bb-unit-683-20-n2",
+          "label": "たち：「がた」的尊敬语气更强,因此只能接在表示第二、第…",
+          "is_exception": true
+        },
+        {
+          "id": "n5-bb-unit-683-20-n4",
+          "label": "人：两个人和两个人和特殊说法,即「ひとり」「ふたり」",
+          "is_exception": false
+        },
+        {
+          "id": "n5-bb-unit-683-20-n5",
+          "label": "ずつ：「ずつ」表示“等比例地分发”和“以相同的数量或程…",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n5-bb-unit-683-21",
+      "level": "N5",
+      "category": "接尾词、副词",
+      "title": "少し · ぜんぜん · ほとんど 等 5 项",
+      "summary": "",
+      "file": "clusters/n5-bb-unit-683-21.md",
+      "patterns": [
+        "少し",
+        "ぜんぜん",
+        "ほとんど",
+        "いつも",
+        "どうぞ"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n5-bb-unit-683-21-n5",
+          "label": "どうぞ：「どうぞ」表示请对方式某事,后面往往接尊敬的表…",
+          "is_exception": true
+        }
+      ]
+    },
+    {
+      "cluster_id": "n5-bb-unit-683-22",
+      "level": "N5",
+      "category": "接尾词、副词",
+      "title": "やっと · ぜひ · そろそろ",
+      "summary": "",
+      "file": "clusters/n5-bb-unit-683-22.md",
+      "patterns": [
+        "やっと",
+        "ぜひ",
+        "そろそろ"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n5-bb-unit-683-22-n1",
+          "label": "やっと：「やっと」表示经过艰苦的努力或是漫苦的时间,愿…",
+          "is_exception": false
+        },
+        {
+          "id": "n5-bb-unit-683-22-n2",
+          "label": "ぜひ：「ぜひ」用于自身时表示非定要做某事的强烈希望,用…",
+          "is_exception": false
+        },
+        {
+          "id": "n5-bb-unit-683-22-n3",
+          "label": "そろそろ：「そろそろる」表示时间上的迫近,即到时间该做…",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n5-bb-time-23",
+      "level": "N5",
+      "category": "时间",
+      "title": "をください · ください · くださいませんか · とき",
+      "summary": "",
+      "file": "clusters/n5-bb-time-23.md",
+      "patterns": [
+        "をください",
+        "ください",
+        "ないでください",
+        "くださいませんか",
+        "ないでくださいませんか",
+        "とき"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n5-bb-time-23-n1",
+          "label": "をください：更礼貌的说法是「～をくださいませんか」",
+          "is_exception": false
+        },
+        {
+          "id": "n5-bb-time-23-n2",
+          "label": "ください：虽然表示礼貌的请求，但因其本身也带有命令的口…",
+          "is_exception": true
+        },
+        {
+          "id": "n5-bb-time-23-n3",
+          "label": "くださいませんか：此句型是「～ください/ないでください…",
+          "is_exception": false
+        },
+        {
+          "id": "n5-bb-time-23-c4",
+          "label": "とき 接续：动词普通形/い形容词普通形 / な形容词词…",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n5-bb-unit-480-24",
+      "level": "N5",
+      "category": "常用表达方式",
+      "title": "ませんか · ましょうか · ましょう 等 5 项",
+      "summary": "",
+      "file": "clusters/n5-bb-unit-480-24.md",
+      "patterns": [
+        "ませんか",
+        "ましょうか",
+        "ましょう",
+        "たい",
+        "がほしい"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n5-bb-unit-480-24-c1",
+          "label": "ませんか 接续：动词「ます形」＋ませんか",
+          "is_exception": false
+        },
+        {
+          "id": "n5-bb-unit-480-24-n2",
+          "label": "ましょうか：2此种用法和「ますか」的语法意义基本相同",
+          "is_exception": false
+        },
+        {
+          "id": "n5-bb-unit-480-24-c3",
+          "label": "ましょう 接续：动词「ます形＋ましょう",
+          "is_exception": false
+        },
+        {
+          "id": "n5-bb-unit-480-24-n4",
+          "label": "たい：疑问句「～たいですか」可以用在第二、第三人称上",
+          "is_exception": false
+        },
+        {
+          "id": "n5-bb-unit-480-24-n5",
+          "label": "がほしい：同“てたいですか」一样.「～がほしいですか」…",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n5-bb-unit-480-25",
+      "level": "N5",
+      "category": "常用表达方式",
+      "title": "だろう · にする · になる 等 5 项",
+      "summary": "",
+      "file": "clusters/n5-bb-unit-480-25.md",
+      "patterns": [
+        "だろう",
+        "でしょう",
+        "にする",
+        "くする",
+        "になる",
+        "くなる",
+        "いる",
+        "ある"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n5-bb-unit-480-25-n1",
+          "label": "だろう：「でしょう」是「だろう」的礼貌用法",
+          "is_exception": false
+        },
+        {
+          "id": "n5-bb-unit-480-25-n2",
+          "label": "にする：「～にする」还可以表示选择",
+          "is_exception": false
+        },
+        {
+          "id": "n5-bb-unit-480-25-n3",
+          "label": "になる：与「てにする/くする」强调人为的作用相比てにな…",
+          "is_exception": false
+        },
+        {
+          "id": "n5-bb-unit-480-25-n4",
+          "label": "いる：此种用法前接持续性动词",
+          "is_exception": false
+        },
+        {
+          "id": "n5-bb-unit-480-25-n5",
+          "label": "ある：「～てある」表示动作完成后形面的某种状态",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n5-bb-unit-480-26",
+      "level": "N5",
+      "category": "常用表达方式",
+      "title": "もう～ · まだ～ · ほうが～ 等 5 项",
+      "summary": "",
+      "file": "clusters/n5-bb-unit-480-26.md",
+      "patterns": [
+        "もう",
+        "まだ",
+        "ほうが",
+        "前に"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n5-bb-unit-480-26-n1",
+          "label": "もう～：1这种情况下「もう」的声调为①",
+          "is_exception": false
+        },
+        {
+          "id": "n5-bb-unit-480-26-n2",
+          "label": "まだ～：1除了名词句和表示存在的动词「ある/いる」之外…",
+          "is_exception": false
+        },
+        {
+          "id": "n5-bb-unit-480-26-n3",
+          "label": "ほうが～：「～ほうが」表示做出选择.后面常接「いい」等…",
+          "is_exception": false
+        },
+        {
+          "id": "n5-bb-unit-480-26-n4",
+          "label": "前に：“后项动词即使是过去时,r前に」前面的动词也要用…",
+          "is_exception": false
+        },
+        {
+          "id": "n5-bb-unit-480-26-n5",
+          "label": "场合：「場合」前项大多是负事情况或不希望出利的事情,较…",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n5-bb-unit-480-27",
+      "level": "N5",
+      "category": "常用表达方式",
+      "title": "から · あとで · ほかに(は) 等 5 项",
+      "summary": "",
+      "file": "clusters/n5-bb-unit-480-27.md",
+      "patterns": [
+        "から",
+        "あとで",
+        "ほかに",
+        "とどちらが",
+        "がいちばん"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n5-bb-unit-480-27-n1",
+          "label": "から：「～てから」前后两个动作之间的同隔时间不能太长",
+          "is_exception": true
+        },
+        {
+          "id": "n5-bb-unit-480-27-n2",
+          "label": "あとで：「～てあとで」前后两个动作之间的间隔时间可长可短",
+          "is_exception": false
+        },
+        {
+          "id": "n5-bb-unit-480-27-c3",
+          "label": "ほかに(は) 接续：名词＋の＋ほかに(は)",
+          "is_exception": false
+        },
+        {
+          "id": "n5-bb-unit-480-27-n4",
+          "label": "と～とどちらが～か：「～とてとどちらが<てか」属于选择…",
+          "is_exception": true
+        },
+        {
+          "id": "n5-bb-unit-480-27-n5",
+          "label": "で～がいちばん～：「～で～がいちばん～」表示限定的范围…",
+          "is_exception": true
+        }
+      ]
+    },
+    {
+      "cluster_id": "n5-bb-seq-28",
+      "level": "N5",
+      "category": "句型",
+      "title": "やる · 补格助词：から、で、と、に、へ、まで、より、を · ところで",
+      "summary": "",
+      "file": "clusters/n5-bb-seq-28.md",
+      "patterns": [
+        "やる",
+        "まで",
+        "より",
+        "ところで"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n5-bb-seq-28-n1",
+          "label": "やる：「やる」只有他动词的用法，但是「を」前面通常不接…",
+          "is_exception": true
+        },
+        {
+          "id": "n5-bb-seq-28-n3",
+          "label": "ところで：「ところで」用在转移话题,常用在段落开头或是…",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n4-bb-unit-634-01",
+      "level": "N4",
+      "category": "助动词",
+      "title": "ず(に) · たがる · がる 等 5 项",
+      "summary": "",
+      "file": "clusters/n4-bb-unit-634-01.md",
+      "patterns": [
+        "たがる",
+        "がる"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n4-bb-unit-634-01-n1",
+          "label": "ず(に)：「～ず」表示否定，主要用于书面语，相当「～な…",
+          "is_exception": false
+        },
+        {
+          "id": "n4-bb-unit-634-01-n2",
+          "label": "たがる：「～たがる」表示第三人称的要求或愿望;第一人称…",
+          "is_exception": false
+        },
+        {
+          "id": "n4-bb-unit-634-01-n3",
+          "label": "がる：「～がる」按Ⅰ类动词活用规则变化，其否定形式是「…",
+          "is_exception": false
+        },
+        {
+          "id": "n4-bb-unit-634-01-n4",
+          "label": "命令助动词「れ：注竟命令句主要用于上级对下级或者长辈对…",
+          "is_exception": false
+        },
+        {
+          "id": "n4-bb-unit-634-01-n5",
+          "label": "禁止助动词「な」：「な」用在句末,表示禁止做某事,语气…",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n4-bb-hearsay-guess-02",
+      "level": "N4",
+      "category": "推测",
+      "title": "そうだ · ようだ · みたいだ",
+      "summary": "",
+      "file": "clusters/n4-bb-hearsay-guess-02.md",
+      "patterns": [
+        "そうだ",
+        "ようだ",
+        "みたいだ"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n4-bb-hearsay-guess-02-n1",
+          "label": "そうだ：1「～てそうだ」表示间接获得的信息,因此不能用…",
+          "is_exception": true
+        },
+        {
+          "id": "n4-bb-hearsay-guess-02-c2",
+          "label": "ようだ 接续：动词普通形/い形容词普通形 / な形容词…",
+          "is_exception": false
+        },
+        {
+          "id": "n4-bb-hearsay-guess-02-c3",
+          "label": "みたいだ 接续：动词普通形/い形容词普通形 / な形容…",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n4-bb-voice-03",
+      "level": "N4",
+      "category": "变形",
+      "title": "らしい · 可能助动词「れる · 使役助动词「せる 等 5 项",
+      "summary": "",
+      "file": "clusters/n4-bb-voice-03.md",
+      "patterns": [
+        "らしい",
+        "れる",
+        "られる",
+        "せる",
+        "させる",
+        "される",
+        "させられる"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n4-bb-voice-03-n1",
+          "label": "らしい：1　「～らしい」常与副词「どうも」「どうやら」…",
+          "is_exception": false
+        },
+        {
+          "id": "n4-bb-voice-03-n2",
+          "label": "可能助动词「れる：表示具有某种能力或可能力,前面的助词…",
+          "is_exception": false
+        },
+        {
+          "id": "n4-bb-voice-03-n3",
+          "label": "使役助动词「せる：使役表示让某人去做某事，在实际的使用…",
+          "is_exception": false
+        },
+        {
+          "id": "n4-bb-voice-03-c4",
+          "label": "被动助动词「れる 接续：Ⅰ类动词「ない形」＋れる / …",
+          "is_exception": false
+        },
+        {
+          "id": "n4-bb-voice-03-n5",
+          "label": "使役被动助动词「される：使役被动表示受到强迫而做某事",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n4-bb-voice-04",
+      "level": "N4",
+      "category": "变形",
+      "title": "かもしれない · はずだ · ことができる 等 5 项",
+      "summary": "",
+      "file": "clusters/n4-bb-voice-04.md",
+      "patterns": [
+        "かもしれない",
+        "はずだ",
+        "はずがない",
+        "ことができる",
+        "くれる",
+        "くださる",
+        "てくださる"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n4-bb-voice-04-n1",
+          "label": "かもしれない：「～かもしれない」表示说话人的推测,但是…",
+          "is_exception": false
+        },
+        {
+          "id": "n4-bb-voice-04-n2",
+          "label": "はずだ：「～はず」表示说话人根据某种情理或经验,推断完…",
+          "is_exception": false
+        },
+        {
+          "id": "n4-bb-voice-04-n3",
+          "label": "ことができる：「～ことができる」表示可以做某事;其否定…",
+          "is_exception": false
+        },
+        {
+          "id": "n4-bb-voice-04-n4",
+          "label": "くれる：「くれる」表示的人给自己或己方的人某物,主语是…",
+          "is_exception": false
+        },
+        {
+          "id": "n4-bb-voice-04-n5",
+          "label": "くれる：「～くれる」表示的人为自己或己方的人做某事",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n4-bb-unit-464-05",
+      "level": "N4",
+      "category": "补助动词、形",
+      "title": "ておく · いく · くる 等 5 项",
+      "summary": "",
+      "file": "clusters/n4-bb-unit-464-05.md",
+      "patterns": [
+        "ておく",
+        "とく",
+        "いく",
+        "くる",
+        "しまう",
+        "ちゃう",
+        "みる"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n4-bb-unit-464-05-n1",
+          "label": "ておく：「～ておく/とく」表示事先做好某事「～とく」多…",
+          "is_exception": true
+        },
+        {
+          "id": "n4-bb-unit-464-05-n2",
+          "label": "いく：1「～てていく」表示空间上远去的状态",
+          "is_exception": false
+        },
+        {
+          "id": "n4-bb-unit-464-05-n3",
+          "label": "くる：1「～ててくる」表示“去就来”即做完某个动作之后…",
+          "is_exception": false
+        },
+        {
+          "id": "n4-bb-unit-464-05-n4",
+          "label": "しまう：「～てしまう」表示动作已经结束,常与「もう等副…",
+          "is_exception": true
+        },
+        {
+          "id": "n4-bb-unit-464-05-n5",
+          "label": "みる：「～ててみる」表示裳武人革事",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n4-bb-unit-464-06",
+      "level": "N4",
+      "category": "补助动词、形",
+      "title": "もの · こと · ということ · の",
+      "summary": "",
+      "file": "clusters/n4-bb-unit-464-06.md",
+      "patterns": [
+        "もの",
+        "こと",
+        "ということ",
+        "んです"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n4-bb-unit-464-06-n1",
+          "label": "もの：指代什么物品要从上下文判断,不用意指代事情",
+          "is_exception": false
+        },
+        {
+          "id": "n4-bb-unit-464-06-n2",
+          "label": "こと：「～こと」属于形式体言",
+          "is_exception": false
+        },
+        {
+          "id": "n4-bb-unit-464-06-n3",
+          "label": "ということ：表示内容，主要用于归纳较长的句子",
+          "is_exception": false
+        },
+        {
+          "id": "n4-bb-unit-464-06-n4",
+          "label": "の：「～の/んです」用于句末,表示强调说明或者提出说明…",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n4-bb-concession-07",
+      "level": "N4",
+      "category": "逆接",
+      "title": "のに · なくてもいい · もし～ても · かわりに",
+      "summary": "",
+      "file": "clusters/n4-bb-concession-07.md",
+      "patterns": [
+        "のに",
+        "なくてもいい",
+        "もし",
+        "ても",
+        "かわりに"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n4-bb-concession-07-n1",
+          "label": "のに：「こてのに」表示因为结果与预想的不同而感到大的心情",
+          "is_exception": true
+        },
+        {
+          "id": "n4-bb-concession-07-n2",
+          "label": "なくてもいい：「～なくてもいい」表示不必做某事,意思相…",
+          "is_exception": false
+        },
+        {
+          "id": "n4-bb-concession-07-n3",
+          "label": "もし～ても：「もしてても」表示表示即使前项成立,也不能…",
+          "is_exception": true
+        },
+        {
+          "id": "n4-bb-concession-07-n4",
+          "label": "かわりに：1表示代替某人替某事",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n4-bb-unit-471-08",
+      "level": "N4",
+      "category": "许可、禁止和",
+      "title": "もいい · もかまわない · はいけない 等 5 项",
+      "summary": "",
+      "file": "clusters/n4-bb-unit-471-08.md",
+      "patterns": [
+        "もいい",
+        "もかまわない",
+        "はいけない",
+        "すぎる",
+        "だす"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n4-bb-unit-471-08-n1",
+          "label": "もいい：「～ててもいい」表示许可.常用「～てもいいです…",
+          "is_exception": false
+        },
+        {
+          "id": "n4-bb-unit-471-08-n2",
+          "label": "もかまわない：「～てもかまわない」表示窟门、容锅前项行为",
+          "is_exception": false
+        },
+        {
+          "id": "n4-bb-unit-471-08-n3",
+          "label": "はいけない：「～てはいけない」表示禁止,通常用于上对下…",
+          "is_exception": false
+        },
+        {
+          "id": "n4-bb-unit-471-08-n4",
+          "label": "すぎる：「～すぎる」的活用法I类动词的活用一致",
+          "is_exception": false
+        },
+        {
+          "id": "n4-bb-unit-471-08-n5",
+          "label": "だす：「～てだす」还有“……出来”的意思",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n4-bb-unit-471-09",
+      "level": "N4",
+      "category": "许可、禁止和",
+      "title": "つづける · やすい · にくい 等 5 项",
+      "summary": "",
+      "file": "clusters/n4-bb-unit-471-09.md",
+      "patterns": [
+        "つづける",
+        "やすい",
+        "にくい",
+        "…さ"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n4-bb-unit-471-09-n1",
+          "label": "つづける：「～つづける」表示动作或状面的持续,前面的动…",
+          "is_exception": false
+        },
+        {
+          "id": "n4-bb-unit-471-09-n2",
+          "label": "やすい：「～やすい」可以看作是「～にくい」的反义表达,…",
+          "is_exception": false
+        },
+        {
+          "id": "n4-bb-unit-471-09-n3",
+          "label": "にくい：「～にくい」多表示从事物或事情本身性质而言,不…",
+          "is_exception": false
+        },
+        {
+          "id": "n4-bb-unit-471-09-n4",
+          "label": "方：「～方」表示某种方法,通常都会构成固定搭配",
+          "is_exception": false
+        },
+        {
+          "id": "n4-bb-unit-471-09-n5",
+          "label": "…さ：形容词词干接「～てさ」,可构成表示程度的名词",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n4-bb-condition-10",
+      "level": "N4",
+      "category": "条件",
+      "title": "なければならない · ななくてはならない · たら 等 5 项",
+      "summary": "",
+      "file": "clusters/n4-bb-condition-10.md",
+      "patterns": [
+        "なければならない",
+        "なければいけない",
+        "ななくてはならない",
+        "なくてはいけない",
+        "たら",
+        "なら",
+        "によると",
+        "によれば"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n4-bb-condition-10-n1",
+          "label": "なければならない：「～なければ」的口语形式是「なきゃ」",
+          "is_exception": true
+        },
+        {
+          "id": "n4-bb-condition-10-n2",
+          "label": "ななくてはならない：「～なくてはならない」在口语中也可…",
+          "is_exception": true
+        },
+        {
+          "id": "n4-bb-condition-10-c3",
+          "label": "たら 接续：动词「た形」 / い形容词词干＋かった＋ら…",
+          "is_exception": false
+        },
+        {
+          "id": "n4-bb-condition-10-c4",
+          "label": "なら 接续：动词普通形（＋の/ん） / い形容词普通形…",
+          "is_exception": false
+        },
+        {
+          "id": "n4-bb-condition-10-n5",
+          "label": "によると：「～によると/によれば」表示传闻的出处或信息…",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n4-bb-time-11",
+      "level": "N4",
+      "category": "时间",
+      "title": "うちに · (さ)せてください",
+      "summary": "",
+      "file": "clusters/n4-bb-time-11.md",
+      "patterns": [
+        "うちに",
+        "ないうちに",
+        "せてください",
+        "せないでください"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n4-bb-time-11-n1",
+          "label": "うちに：1「こうちに」表示在某时间内做某事:或者在某某…",
+          "is_exception": false
+        },
+        {
+          "id": "n4-bb-time-11-n2",
+          "label": "(さ)せてください：「て(さ)せてください」表示请求对…",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n4-bb-tokoro-12",
+      "level": "N4",
+      "category": "辨析",
+      "title": "ところ · ているところだ · たところだ",
+      "summary": "",
+      "file": "clusters/n4-bb-tokoro-12.md",
+      "patterns": [
+        "ところ",
+        "ているところだ",
+        "たところだ"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n4-bb-tokoro-12-n1",
+          "label": "ところ：「てこところ」接在动词辞書形后面表示现在处在动…",
+          "is_exception": false
+        },
+        {
+          "id": "n4-bb-tokoro-12-n2",
+          "label": "ているところだ：「～ているところだ」表示动作正在进行的…",
+          "is_exception": false
+        },
+        {
+          "id": "n4-bb-tokoro-12-n3",
+          "label": "たところだ：「～たところだ」表示动作或变化刚刚结束的阶…",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n4-bb-bakari-13",
+      "level": "N4",
+      "category": "辨析",
+      "title": "ばかり · ばかり · たばかり",
+      "summary": "",
+      "file": "clusters/n4-bb-bakari-13.md",
+      "patterns": [
+        "ばかり",
+        "たばかり"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n4-bb-bakari-13-n1",
+          "label": "ばかり：「～ばかり」表示除此以外没有同的,用于描述是多…",
+          "is_exception": false
+        },
+        {
+          "id": "n4-bb-bakari-13-n2",
+          "label": "ばかり：「～てばかり表示某种行为或状态反复出现,说话人…",
+          "is_exception": false
+        },
+        {
+          "id": "n4-bb-bakari-13-n3",
+          "label": "たばかり：「～たところだ」只能用于眼前刚刚做完的事情,…",
+          "is_exception": true
+        }
+      ]
+    },
+    {
+      "cluster_id": "n4-bb-unit-812-14",
+      "level": "N4",
+      "category": "时间和举例等",
+      "title": "までに · でも · とか 等 5 项",
+      "summary": "",
+      "file": "clusters/n4-bb-unit-812-14.md",
+      "patterns": [
+        "までに",
+        "でも",
+        "とか"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n4-bb-unit-812-14-n1",
+          "label": "までに：「～までに」放在表示时间的名词或表示状况的短句…",
+          "is_exception": true
+        },
+        {
+          "id": "n4-bb-unit-812-14-n2",
+          "label": "でも：「～てでも」在这种情况下表示举例,虽然除了举例来…",
+          "is_exception": false
+        },
+        {
+          "id": "n4-bb-unit-812-14-n3",
+          "label": "とか：「～てとか」接在名词之后,用于举出典型的例子,暗…",
+          "is_exception": false
+        },
+        {
+          "id": "n4-bb-unit-812-14-n4",
+          "label": "疑问词＋か：疑问词＋か」常构成固定搭配,如「いつか」(…",
+          "is_exception": false
+        },
+        {
+          "id": "n4-bb-unit-812-14-n5",
+          "label": "疑问词＋も：「疑问词＋でも」用于肯定句中,表示无一例外",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n4-bb-unit-812-15",
+      "level": "N4",
+      "category": "时间和举例等",
+      "title": "または · たり · L",
+      "summary": "",
+      "file": "clusters/n4-bb-unit-812-15.md",
+      "patterns": [
+        "または",
+        "たり"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n4-bb-unit-812-15-n1",
+          "label": "または：「または」表示两者之间随便贵一个都可以",
+          "is_exception": false
+        },
+        {
+          "id": "n4-bb-unit-812-15-n2",
+          "label": "たり：用「～たり(など)する」的形式,只举出一个代表性…",
+          "is_exception": true
+        },
+        {
+          "id": "n4-bb-unit-812-15-n3",
+          "label": "L：此句型可以用来列举两个或者两个以上的原因，暗示还有…",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n4-bb-degree-compare-16",
+      "level": "N4",
+      "category": "比较",
+      "title": "ほど～ない · より",
+      "summary": "",
+      "file": "clusters/n4-bb-degree-compare-16.md",
+      "patterns": [
+        "ほど",
+        "ない",
+        "より"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n4-bb-degree-compare-16-n1",
+          "label": "ほど～ない：「～ほどてない」表示比较的双土有着共性的属…",
+          "is_exception": false
+        },
+        {
+          "id": "n4-bb-degree-compare-16-n2",
+          "label": "より：「～より|的前项表示比较的基准,后项为重点要捕述…",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n4-bb-unit-860-17",
+      "level": "N4",
+      "category": "比较、程度、",
+      "title": "のうち · つもりだ · たつもりで",
+      "summary": "",
+      "file": "clusters/n4-bb-unit-860-17.md",
+      "patterns": [
+        "のうち",
+        "つもりだ",
+        "たつもりで"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n4-bb-unit-860-17-n1",
+          "label": "のうち：「～のうち」表示限定光,与「～のなか意思相近",
+          "is_exception": true
+        },
+        {
+          "id": "n4-bb-unit-860-17-n2",
+          "label": "つもりだ：「～つもり」表示打算做某事的意志,可以用于第…",
+          "is_exception": false
+        },
+        {
+          "id": "n4-bb-unit-860-17-c3",
+          "label": "たつもりで 接续：动词「た形」＋つもりで",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n4-bb-unit-004-18",
+      "level": "N4",
+      "category": "条件、目的和",
+      "title": "ば · と · もし 等 5 项",
+      "summary": "",
+      "file": "clusters/n4-bb-unit-004-18.md",
+      "patterns": [
+        "もし",
+        "といい",
+        "ため"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n4-bb-unit-004-18-c1",
+          "label": "ば 接续：Ⅰ类动词把词尾改为同行「え段」假名＋ば / …",
+          "is_exception": false
+        },
+        {
+          "id": "n4-bb-unit-004-18-c2",
+          "label": "と 接续：动词辞書形/い形容词辞書形 / な形容词词干…",
+          "is_exception": false
+        },
+        {
+          "id": "n4-bb-unit-004-18-n3",
+          "label": "もし：「もし」多用于句首，后面接表示假设的句子，常与「…",
+          "is_exception": false
+        },
+        {
+          "id": "n4-bb-unit-004-18-n4",
+          "label": "といい：「～といい」常用于表示说的情况可能与预期不符，…",
+          "is_exception": false
+        },
+        {
+          "id": "n4-bb-unit-004-18-n5",
+          "label": "ため(に)：1　「～ため(に)」的后项大多是消极的结果…",
+          "is_exception": true
+        }
+      ]
+    },
+    {
+      "cluster_id": "n4-bb-unit-004-19",
+      "level": "N4",
+      "category": "条件、目的和",
+      "title": "よう(に) · ようになる · ようにする 等 5 项",
+      "summary": "",
+      "file": "clusters/n4-bb-unit-004-19.md",
+      "patterns": [
+        "よう",
+        "ようになる",
+        "ようにする",
+        "うとする",
+        "ではなく"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n4-bb-unit-004-19-n1",
+          "label": "よう(に)：「～よう(に)」表示将某种状态作为目标,并…",
+          "is_exception": false
+        },
+        {
+          "id": "n4-bb-unit-004-19-n2",
+          "label": "ようになる：「～ようになる」表示某种状态转变化,从不可…",
+          "is_exception": true
+        },
+        {
+          "id": "n4-bb-unit-004-19-n3",
+          "label": "ようにする：「～ようにする」表示为了实现某事状态而做或…",
+          "is_exception": false
+        },
+        {
+          "id": "n4-bb-unit-004-19-n4",
+          "label": "(よ)うとする：「て(よ)うとする」前面接动注意志形,…",
+          "is_exception": false
+        },
+        {
+          "id": "n4-bb-unit-004-19-n5",
+          "label": "ではなく：「～ではなく」表示否定前项,肯定后项;口语中…",
+          "is_exception": true
+        }
+      ]
+    },
+    {
+      "cluster_id": "n4-bb-unit-004-20",
+      "level": "N4",
+      "category": "条件、目的和",
+      "title": "ちっとも～ない · おもに",
+      "summary": "",
+      "file": "clusters/n4-bb-unit-004-20.md",
+      "patterns": [
+        "ちっとも",
+        "ない",
+        "おもに"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n4-bb-unit-004-20-n1",
+          "label": "ちっとも～ない：「ちっともてない」表示完全否定",
+          "is_exception": false
+        },
+        {
+          "id": "n4-bb-unit-004-20-n2",
+          "label": "おもに：「おもに」用于表示大部分的情况",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n4-bb-unit-310-21",
+      "level": "N4",
+      "category": "决定、依据和",
+      "title": "ないで · なくて · がする 等 5 项",
+      "summary": "",
+      "file": "clusters/n4-bb-unit-310-21.md",
+      "patterns": [
+        "ないで",
+        "なくて",
+        "がする",
+        "ないか",
+        "かどうか"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n4-bb-unit-310-21-n1",
+          "label": "ないで：「～ないで」表示在没有发生前项的情况下就发生了…",
+          "is_exception": false
+        },
+        {
+          "id": "n4-bb-unit-310-21-n2",
+          "label": "なくて：「～なくて」表示前后事项的并列,只不示前项是表…",
+          "is_exception": true
+        },
+        {
+          "id": "n4-bb-unit-310-21-n3",
+          "label": "がする：「～がする」接在表示触党、触觉等类型的名词后,…",
+          "is_exception": false
+        },
+        {
+          "id": "n4-bb-unit-310-21-n4",
+          "label": "か～ないか：「～てかてないか」表示做或不做某事的两种选择",
+          "is_exception": false
+        },
+        {
+          "id": "n4-bb-unit-310-21-n5",
+          "label": "かどうか：「～かどうか」表示选择疑问,与「～かてないか…",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n4-bb-unit-310-22",
+      "level": "N4",
+      "category": "决定、依据和",
+      "title": "だい · ことがある · という · (よ)うと思う",
+      "summary": "",
+      "file": "clusters/n4-bb-unit-310-22.md",
+      "patterns": [
+        "だい",
+        "かい",
+        "ことがある",
+        "という",
+        "うと思う"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n4-bb-unit-310-22-n1",
+          "label": "だい：「～だい/かい」表示疑问,是男子的口语表示方式",
+          "is_exception": true
+        },
+        {
+          "id": "n4-bb-unit-310-22-n2",
+          "label": "ことがある：1「～てことがある」前面接动词过去时的时候…",
+          "is_exception": false
+        },
+        {
+          "id": "n4-bb-unit-310-22-n3",
+          "label": "という：1「～という」前面接名物的时候,常用来表示事物…",
+          "is_exception": false
+        },
+        {
+          "id": "n4-bb-unit-310-22-n4",
+          "label": "(よ)うと思う：「て(よ)うと思う」用于婉转地表达出自…",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n4-bb-giving-23",
+      "level": "N4",
+      "category": "授受",
+      "title": "あげる · あげる · もらう 等 6 项",
+      "summary": "",
+      "file": "clusters/n4-bb-giving-23.md",
+      "patterns": [
+        "あげる",
+        "さしあげる",
+        "てさしあげる",
+        "もらう",
+        "いただく",
+        "ていただく",
+        "やる"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n4-bb-giving-23-n1",
+          "label": "あげる：「あげる」表示自己或己方的人给的人东西,主语是…",
+          "is_exception": true
+        },
+        {
+          "id": "n4-bb-giving-23-n2",
+          "label": "あげる：「～てあげる」表示自己或己方的人为的人做某事,…",
+          "is_exception": false
+        },
+        {
+          "id": "n4-bb-giving-23-n3",
+          "label": "もらう：「もらう」表示自己从别人那里获得东西,主语是自…",
+          "is_exception": false
+        },
+        {
+          "id": "n4-bb-giving-23-n4",
+          "label": "もらう：「～てもらう」一般用于平斐及家庭人员之周.「-…",
+          "is_exception": false
+        },
+        {
+          "id": "n4-bb-giving-23-n5",
+          "label": "やる：「やる」表示自己把东西给地位比自己低的人或者是动…",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n4-bb-keigo-24",
+      "level": "N4",
+      "category": "敬语",
+      "title": "いらっしゃる · 見える · おいでになる 等 5 项",
+      "summary": "",
+      "file": "clusters/n4-bb-keigo-24.md",
+      "patterns": [
+        "いらっしゃる",
+        "見える",
+        "お見えになる",
+        "おいでになる",
+        "お越しになる",
+        "おっしゃる"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n4-bb-keigo-24-n1",
+          "label": "いらっしゃる：「いらっしゃる」是「いる」、「行く」和「…",
+          "is_exception": false
+        },
+        {
+          "id": "n4-bb-keigo-24-n2",
+          "label": "見える：「見える/お見えになる」是「来る」的尊他语",
+          "is_exception": false
+        },
+        {
+          "id": "n4-bb-keigo-24-n3",
+          "label": "おいでになる：「おいでになる」是「来る」「行く」「いる…",
+          "is_exception": false
+        },
+        {
+          "id": "n4-bb-keigo-24-n4",
+          "label": "お越しになる：「お越しになる」是「来る」的尊他语",
+          "is_exception": false
+        },
+        {
+          "id": "n4-bb-keigo-24-n5",
+          "label": "おっしゃる：「おっしゃる」是「言う」的尊他语",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n4-bb-keigo-25",
+      "level": "N4",
+      "category": "敬语",
+      "title": "ご存知です · ご覧になる · ご覧ください 等 5 项",
+      "summary": "",
+      "file": "clusters/n4-bb-keigo-25.md",
+      "patterns": [
+        "ご存知です",
+        "ご覧になる",
+        "ご覧ください",
+        "召す",
+        "あがる"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n4-bb-keigo-25-n2",
+          "label": "ご覧になる：「ご覧になる,是「見る」和「読む」的尊他语",
+          "is_exception": false
+        },
+        {
+          "id": "n4-bb-keigo-25-n3",
+          "label": "ご覧ください：「ご覧ください」は「見てください」の尊他语",
+          "is_exception": false
+        },
+        {
+          "id": "n4-bb-keigo-25-n4",
+          "label": "召す：「石す」是「食べる」「飲な」「着る」的尊他语",
+          "is_exception": false
+        },
+        {
+          "id": "n4-bb-keigo-25-n5",
+          "label": "あがる：「あがる」是「食べる」「飲む」的尊他语",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n4-bb-keigo-26",
+      "level": "N4",
+      "category": "敬语",
+      "title": "召し上がる · お · お 等 5 项",
+      "summary": "",
+      "file": "clusters/n4-bb-keigo-26.md",
+      "patterns": [
+        "召し上がる",
+        "なさる",
+        "になる",
+        "いたす",
+        "おる"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n4-bb-keigo-26-n1",
+          "label": "召し上がる：「如し上がる,是「食べる」和「飲む」的尊他语",
+          "is_exception": false
+        },
+        {
+          "id": "n4-bb-keigo-26-n2",
+          "label": "お：表达对尊长等的行为的敬意「～なさる」接「ます」的形…",
+          "is_exception": false
+        },
+        {
+          "id": "n4-bb-keigo-26-c3",
+          "label": "お 接续：お＋Ⅰ类动词、Ⅱ类动词「ます形」＋になる /…",
+          "is_exception": false
+        },
+        {
+          "id": "n4-bb-keigo-26-n4",
+          "label": "いたす：「いたす」基「する」的自憎番",
+          "is_exception": false
+        },
+        {
+          "id": "n4-bb-keigo-26-n5",
+          "label": "おる：「おる」是「いる」的自谦语",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n4-bb-keigo-27",
+      "level": "N4",
+      "category": "敬语",
+      "title": "参る · 申す · 申し上げる 等 5 项",
+      "summary": "",
+      "file": "clusters/n4-bb-keigo-27.md",
+      "patterns": [
+        "参る",
+        "申す",
+        "申し上げる",
+        "存じている",
+        "存じあげる"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n4-bb-keigo-27-n1",
+          "label": "参る：「参る」是「行く」和「来る」的自层午",
+          "is_exception": false
+        },
+        {
+          "id": "n4-bb-keigo-27-n2",
+          "label": "申す：「申す」是「言う」的自层午",
+          "is_exception": false
+        },
+        {
+          "id": "n4-bb-keigo-27-n3",
+          "label": "申し上げる：『申し上げる」的自层程度比「申す」高",
+          "is_exception": false
+        },
+        {
+          "id": "n4-bb-keigo-27-n4",
+          "label": "存じている：「存じている」是「知っている」的自民午",
+          "is_exception": false
+        },
+        {
+          "id": "n4-bb-keigo-27-n5",
+          "label": "存じあげる：「存じ上げる」是「知っている」的自展和贵",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n4-bb-keigo-28",
+      "level": "N4",
+      "category": "敬语",
+      "title": "お目にかかる · ご覧いただく · 拝見する 等 5 项",
+      "summary": "",
+      "file": "clusters/n4-bb-keigo-28.md",
+      "patterns": [
+        "お目にかかる",
+        "ご覧いただく",
+        "拝見する",
+        "拝借する",
+        "うかがう"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n4-bb-keigo-28-n1",
+          "label": "お目にかかる：「お目にかかる」是「会う」的自菩午",
+          "is_exception": false
+        },
+        {
+          "id": "n4-bb-keigo-28-n2",
+          "label": "ご覧いただく：「ご覧いただく」是「見てもらう」的自层午",
+          "is_exception": false
+        },
+        {
+          "id": "n4-bb-keigo-28-n3",
+          "label": "拝見する：「拝見する」是「見る」的自谦语",
+          "is_exception": false
+        },
+        {
+          "id": "n4-bb-keigo-28-n4",
+          "label": "拝借する：「拝借する」是「借りる」的自民遗",
+          "is_exception": false
+        },
+        {
+          "id": "n4-bb-keigo-28-n5",
+          "label": "うかがう：「うかがう」是「行く」「来る」「聞く」「訪ね…",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n4-bb-keigo-29",
+      "level": "N4",
+      "category": "敬语",
+      "title": "お · お · おる 等 5 项",
+      "summary": "",
+      "file": "clusters/n4-bb-keigo-29.md",
+      "patterns": [
+        "する",
+        "ごといたす",
+        "おる",
+        "ございます",
+        "でございます"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n4-bb-keigo-29-n1",
+          "label": "お：「お/ごてする」是「～する」的自谦表达,表示自己做…",
+          "is_exception": false
+        },
+        {
+          "id": "n4-bb-keigo-29-n2",
+          "label": "お：「お/ごといたす」的自谦程度比「お/ごとする」更高…",
+          "is_exception": false
+        },
+        {
+          "id": "n4-bb-keigo-29-n3",
+          "label": "おる：「～ておる」是「～ている」的自谦表达",
+          "is_exception": false
+        },
+        {
+          "id": "n4-bb-keigo-29-n4",
+          "label": "ございます：「～ございます」比してある」秋气更客散也更…",
+          "is_exception": false
+        },
+        {
+          "id": "n4-bb-keigo-29-n5",
+          "label": "でございます：「～でございます」比「～です/である」秋…",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n4-bb-seq-30",
+      "level": "N4",
+      "category": "句型",
+      "title": "まま · ちょうだい",
+      "summary": "",
+      "file": "clusters/n4-bb-seq-30.md",
+      "patterns": [
+        "まま",
+        "ちょうだい"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n4-bb-seq-30-n1",
+          "label": "まま：「～まま」表示在前一个动作或状态没有发生改变的情…",
+          "is_exception": false
+        },
+        {
+          "id": "n4-bb-seq-30-n2",
+          "label": "ちょうだい：「～てちょうだい」表示向对方提出某种请求;…",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n3-bb-time-01",
+      "level": "N3",
+      "category": "时间",
+      "title": "間に · たび(に) · て以来",
+      "summary": "",
+      "file": "clusters/n3-bb-time-01.md",
+      "patterns": [
+        "間に",
+        "たび",
+        "て以来"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n3-bb-time-01-c1",
+          "label": "間に 接续：名词＋の } ＋間に",
+          "is_exception": false
+        },
+        {
+          "id": "n3-bb-time-01-n2",
+          "label": "たび(に)：表示每当进行前项动作、行访时,总是伴随着后…",
+          "is_exception": false
+        },
+        {
+          "id": "n3-bb-time-01-n3",
+          "label": "て以来：一般不用在刚刚发生不久的事",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n3-bb-dake-shika-02",
+      "level": "N3",
+      "category": "限定",
+      "title": "上に · たきり～ない · だけでなく 等 5 项",
+      "summary": "",
+      "file": "clusters/n3-bb-dake-shika-02.md",
+      "patterns": [
+        "上に",
+        "たきり",
+        "ない",
+        "だけでなく",
+        "だけでは",
+        "しかた",
+        "てしようがない",
+        "てしょうがない"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n3-bb-dake-shika-02-n1",
+          "label": "上に：该句型前后项必须是同一性质的，即前后项同为积极因…",
+          "is_exception": false
+        },
+        {
+          "id": "n3-bb-dake-shika-02-n2",
+          "label": "たきり～ない：「～きり通常后続否定表達形式",
+          "is_exception": false
+        },
+        {
+          "id": "n3-bb-dake-shika-02-n3",
+          "label": "だけでなく：相当チキ「～てばかりでなく」",
+          "is_exception": false
+        },
+        {
+          "id": "n3-bb-dake-shika-02-n4",
+          "label": "だけでは：「～だけでは」后项多为负而评价,常和副词「た…",
+          "is_exception": true
+        },
+        {
+          "id": "n3-bb-dake-shika-02-n5",
+          "label": "しかた(が)ない：用于表达说话人的某种感情、感情",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n3-bb-dake-shika-03",
+      "level": "N3",
+      "category": "限定",
+      "title": "てもしかたがない · いただけますか",
+      "summary": "",
+      "file": "clusters/n3-bb-dake-shika-03.md",
+      "patterns": [
+        "てもしかたがない",
+        "てもしようがない",
+        "いただけますか"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n3-bb-dake-shika-03-n1",
+          "label": "てもしかたがない：表示“即使……也无济于事”在口语中「…",
+          "is_exception": true
+        },
+        {
+          "id": "n3-bb-dake-shika-03-n2",
+          "label": "いただけますか：「～ていただけないでしょうか」是比して…",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n3-bb-cause-04",
+      "level": "N3",
+      "category": "原因",
+      "title": "おかげで · せいで · によって",
+      "summary": "",
+      "file": "clusters/n3-bb-cause-04.md",
+      "patterns": [
+        "おかげで",
+        "おかげだ",
+        "せいで",
+        "せいだ",
+        "せいか",
+        "によって",
+        "により",
+        "による"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n3-bb-cause-04-n1",
+          "label": "おかげで：「～おかげで」有时也可用于不好的结果,表示反…",
+          "is_exception": false
+        },
+        {
+          "id": "n3-bb-cause-04-n2",
+          "label": "せいで：「～てせいか」表示并不＋分确定的原因",
+          "is_exception": false
+        },
+        {
+          "id": "n3-bb-cause-04-n3",
+          "label": "によって：1　「～によって/により」用在句中中顿，「～…",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n3-bb-voice-05",
+      "level": "N3",
+      "category": "变形",
+      "title": "恐れがある · きる · みせる 等 6 项",
+      "summary": "",
+      "file": "clusters/n3-bb-voice-05.md",
+      "patterns": [
+        "恐れがある",
+        "きる",
+        "きれる",
+        "きれない",
+        "みせる",
+        "れる",
+        "になれる",
+        "できる"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n3-bb-voice-05-n1",
+          "label": "恐れがある：「和恐れがある」可能用于不好的事情发生的可…",
+          "is_exception": false
+        },
+        {
+          "id": "n3-bb-voice-05-n2",
+          "label": "きる：1「～きれる」表示“能够完成……”是「～きる」的…",
+          "is_exception": true
+        },
+        {
+          "id": "n3-bb-voice-05-n3",
+          "label": "みせる：表示做某动作给对方看或表示决心、意志",
+          "is_exception": false
+        },
+        {
+          "id": "n3-bb-voice-05-n4",
+          "label": "(ら)れる(自发态)：能构成自发态的动词大多是和情感有…",
+          "is_exception": false
+        },
+        {
+          "id": "n3-bb-voice-05-c5",
+          "label": "お 接续：お＋Ⅰ类动词、Ⅱ类动词「ます形」＋になれる …",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n3-bb-condition-06",
+      "level": "N3",
+      "category": "条件",
+      "title": "から言うと · からすると · から見ると 等 5 项",
+      "summary": "",
+      "file": "clusters/n3-bb-condition-06.md",
+      "patterns": [
+        "から言うと",
+        "から言えば",
+        "から言って",
+        "からすると",
+        "からすれば",
+        "から見ると",
+        "から見れば",
+        "から見て",
+        "さえば",
+        "たら"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n3-bb-condition-06-n1",
+          "label": "から言うと：不能直接用「人物名词＋から言うと」",
+          "is_exception": true
+        },
+        {
+          "id": "n3-bb-condition-06-n2",
+          "label": "からすると：和「とから言うと」用法相同",
+          "is_exception": false
+        },
+        {
+          "id": "n3-bb-condition-06-n3",
+          "label": "から見ると：与「～から言うと」「～からすると意思相近,…",
+          "is_exception": false
+        },
+        {
+          "id": "n3-bb-condition-06-n4",
+          "label": "さえば：表示只要具备了该条件，某件事情就能成立",
+          "is_exception": true
+        },
+        {
+          "id": "n3-bb-condition-06-n5",
+          "label": "たら：相当于「ンてと言ったら」.常用于口语",
+          "is_exception": true
+        }
+      ]
+    },
+    {
+      "cluster_id": "n3-bb-condition-07",
+      "level": "N3",
+      "category": "条件",
+      "title": "たらどうですか · ならない · はならない 等 6 项",
+      "summary": "",
+      "file": "clusters/n3-bb-condition-07.md",
+      "patterns": [
+        "たらどうですか",
+        "ならない",
+        "はならない",
+        "というと",
+        "といえば",
+        "といったら",
+        "ねばならない",
+        "ねばならぬ",
+        "ばよかった",
+        "なければよかった"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n3-bb-condition-07-n1",
+          "label": "たらどうですか：「～たらどうですか」有时也可以说成「～…",
+          "is_exception": false
+        },
+        {
+          "id": "n3-bb-condition-07-n2",
+          "label": "ならない：一般前接表示情感.感觉、欲望等方面的词语,如…",
+          "is_exception": false
+        },
+        {
+          "id": "n3-bb-condition-07-n3",
+          "label": "はならない：该句型和「～ならない」句型的区别",
+          "is_exception": true
+        },
+        {
+          "id": "n3-bb-condition-07-n4",
+          "label": "というと：】「何かと言えば/何かと言うと」是固定用法,…",
+          "is_exception": false
+        },
+        {
+          "id": "n3-bb-condition-07-n5",
+          "label": "ねばならない：是「～なければならない」的书面语",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n3-bb-concession-08",
+      "level": "N3",
+      "category": "逆接",
+      "title": "くせに · たとえ · といっても 等 5 项",
+      "summary": "",
+      "file": "clusters/n3-bb-concession-08.md",
+      "patterns": [
+        "くせに",
+        "たとえ",
+        "たといい",
+        "ても",
+        "といっても",
+        "として",
+        "としての",
+        "としても",
+        "に関して",
+        "に関しても"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n3-bb-concession-08-n1",
+          "label": "くせに：「～くせに」表示指责、抱急、不满的语气很强",
+          "is_exception": false
+        },
+        {
+          "id": "n3-bb-concession-08-n2",
+          "label": "たとえ：「たとえ/たとい是副词,表示“即使(……也………",
+          "is_exception": false
+        },
+        {
+          "id": "n3-bb-concession-08-n3",
+          "label": "といっても：即对前项叙述的内容，后项补充说明实际还达不…",
+          "is_exception": false
+        },
+        {
+          "id": "n3-bb-concession-08-n4",
+          "label": "として：1「～てとしての后续名词作定语使用",
+          "is_exception": false
+        },
+        {
+          "id": "n3-bb-concession-08-n5",
+          "label": "に関して(は)7：类似于「～について」.不过「～てに関…",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n3-bb-concession-09",
+      "level": "N3",
+      "category": "逆接",
+      "title": "にしろ～にしろ · のに",
+      "summary": "",
+      "file": "clusters/n3-bb-concession-09.md",
+      "patterns": [
+        "にしろ",
+        "にせよ",
+        "にしても",
+        "のに"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n3-bb-concession-09-n1",
+          "label": "にしろ～にしろ：举出具有相反和对立意义的两个事物，表示…",
+          "is_exception": false
+        },
+        {
+          "id": "n3-bb-concession-09-n2",
+          "label": "のに：「～のに」的后项常用「使う/かかる/必要だ/不可…",
+          "is_exception": true
+        }
+      ]
+    },
+    {
+      "cluster_id": "n3-bb-degree-compare-10",
+      "level": "N3",
+      "category": "比较",
+      "title": "くらい · というほどではない · に比べ(て) 等 5 项",
+      "summary": "",
+      "file": "clusters/n3-bb-degree-compare-10.md",
+      "patterns": [
+        "くらい",
+        "ぐでらい",
+        "というほどではない",
+        "というほどでもない",
+        "に比べ",
+        "と比べ",
+        "ほど"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n3-bb-degree-compare-10-n1",
+          "label": "くらい：1表示动作或状态的程度,可以用「～ほど」夫挨",
+          "is_exception": false
+        },
+        {
+          "id": "n3-bb-degree-compare-10-n2",
+          "label": "というほどではない：表示程度并非那么高",
+          "is_exception": false
+        },
+        {
+          "id": "n3-bb-degree-compare-10-n3",
+          "label": "に比べ(て)：和「～てと比较して意思相同",
+          "is_exception": false
+        },
+        {
+          "id": "n3-bb-degree-compare-10-n4",
+          "label": "ば～ほど：表示随着前项的变化,后项也相应地发生变化.注…",
+          "is_exception": true
+        },
+        {
+          "id": "n3-bb-degree-compare-10-n5",
+          "label": "ほど：3这时候不使用「～ぐらい,」替换使用",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n3-bb-koto-11",
+      "level": "N3",
+      "category": "辨析",
+      "title": "ことか · ことだ · ことにする 等 5 项",
+      "summary": "",
+      "file": "clusters/n3-bb-koto-11.md",
+      "patterns": [
+        "ことか",
+        "ことだ",
+        "ことにする",
+        "ことになっている",
+        "こととなっている",
+        "ことになる"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n3-bb-koto-11-c1",
+          "label": "ことか 接续：动词普通形 / い形容词普通形 / な形…",
+          "is_exception": false
+        },
+        {
+          "id": "n3-bb-koto-11-n2",
+          "label": "ことだ：「～ことだ用于提出忠告或建议等",
+          "is_exception": false
+        },
+        {
+          "id": "n3-bb-koto-11-n3",
+          "label": "ことにする：「～ことにしている」表示个人志民“坚持……”",
+          "is_exception": false
+        },
+        {
+          "id": "n3-bb-koto-11-n4",
+          "label": "ことになっている：玉句型具有客观性.面「～ことにする/…",
+          "is_exception": false
+        },
+        {
+          "id": "n3-bb-koto-11-c5",
+          "label": "ことになる 接续：动词辞書形「ない形」＋ことになる ；…",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n3-bb-koto-12",
+      "level": "N3",
+      "category": "辨析",
+      "title": "ことはない · たことにする · ということだ",
+      "summary": "",
+      "file": "clusters/n3-bb-koto-12.md",
+      "patterns": [
+        "ことはない",
+        "こともない",
+        "たことにする",
+        "ということだ"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n3-bb-koto-12-n1",
+          "label": "ことはない：相当于「～する必要はない」.用于说话人对对…",
+          "is_exception": false
+        },
+        {
+          "id": "n3-bb-koto-12-n2",
+          "label": "たことにする：该句型表示将某事按照与事实相反的情况处理",
+          "is_exception": false
+        },
+        {
+          "id": "n3-bb-koto-12-n3",
+          "label": "ということだ：1相当于传闻助动词「～そうだ」.但是「～…",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n3-bb-bakari-13",
+      "level": "N3",
+      "category": "辨析",
+      "title": "たばかりだ · ばかりだ",
+      "summary": "",
+      "file": "clusters/n3-bb-bakari-13.md",
+      "patterns": [
+        "たばかりだ",
+        "ばかりだ"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n3-bb-bakari-13-n1",
+          "label": "たばかりだ：「～たばかりだ|的动作行为结束后间隔时间可…",
+          "is_exception": false
+        },
+        {
+          "id": "n3-bb-bakari-13-n2",
+          "label": "ばかりだ：「～ばかりだ」一般接在表示变化的动词之后,和…",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n3-bb-mono-14",
+      "level": "N3",
+      "category": "辨析",
+      "title": "もの · ものだ～",
+      "summary": "",
+      "file": "clusters/n3-bb-mono-14.md",
+      "patterns": [
+        "もの",
+        "もん",
+        "ものだ"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n3-bb-mono-14-n1",
+          "label": "もの：多用于对自己进行为进行辩解,常和「だって」呼应使用",
+          "is_exception": false
+        },
+        {
+          "id": "n3-bb-mono-14-c2",
+          "label": "ものだ～ 接续：1动词普通形 / い形容词辞書形 / …",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n3-bb-wake-15",
+      "level": "N3",
+      "category": "辨析",
+      "title": "わけがない · わけだ · わけではない · わけにはいかない",
+      "summary": "",
+      "file": "clusters/n3-bb-wake-15.md",
+      "patterns": [
+        "わけがない",
+        "わけはない",
+        "わけだ",
+        "わけではない",
+        "わけでもない",
+        "わけにはいかない"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n3-bb-wake-15-n1",
+          "label": "わけがない：表示说话人主观上的一种强烈的否定",
+          "is_exception": false
+        },
+        {
+          "id": "n3-bb-wake-15-n2",
+          "label": "わけだ：1表示根据某既定事实,做出理所当然的结论.常和…",
+          "is_exception": false
+        },
+        {
+          "id": "n3-bb-wake-15-c3",
+          "label": "わけではない 接续：动词普通形/い形容词普通形 / な…",
+          "is_exception": false
+        },
+        {
+          "id": "n3-bb-wake-15-n4",
+          "label": "わけにはいかない：表示从一般常识、社会共识或过去的经验…",
+          "is_exception": true
+        }
+      ]
+    },
+    {
+      "cluster_id": "n3-bb-keigo-16",
+      "level": "N3",
+      "category": "敬语",
+      "title": "お · ていらっしゃる · お · (さ)せていただく",
+      "summary": "",
+      "file": "clusters/n3-bb-keigo-16.md",
+      "patterns": [
+        "です",
+        "ていらっしゃる",
+        "ておいでになる",
+        "いただく",
+        "せていただく"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n3-bb-keigo-16-n1",
+          "label": "お：用法比较受限制，常用于一些固定的用法",
+          "is_exception": true
+        },
+        {
+          "id": "n3-bb-keigo-16-c2",
+          "label": "ていらっしゃる 接续：动词「て形」 / い形容词词干＋…",
+          "is_exception": false
+        },
+        {
+          "id": "n3-bb-keigo-16-c3",
+          "label": "お 接续：お＋I类动词、II类动词「ます形」＋いただく…",
+          "is_exception": false
+        },
+        {
+          "id": "n3-bb-keigo-16-c4",
+          "label": "(さ)せていただく 接续：I类动词「な→形」＋せていた…",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n3-bb-seq-17",
+      "level": "N3",
+      "category": "句型",
+      "title": "間 · あがる · いい · 方(で)",
+      "summary": "",
+      "file": "clusters/n3-bb-seq-17.md",
+      "patterns": [
+        "あがる",
+        "いい",
+        "よい"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n3-bb-seq-17-c1",
+          "label": "間 接续：动词普通形 / 名词＋の}＋間",
+          "is_exception": false
+        },
+        {
+          "id": "n3-bb-seq-17-c2",
+          "label": "あがる 接续：动词「ます形」＋あがる",
+          "is_exception": false
+        },
+        {
+          "id": "n3-bb-seq-17-n3",
+          "label": "いい：「～いい/よい」具能用于表示积极评价的客合",
+          "is_exception": false
+        },
+        {
+          "id": "n3-bb-seq-17-c4",
+          "label": "方(で) 接续：动词普通形/い形容词辞書形} / な形…",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n3-bb-seq-18",
+      "level": "N3",
+      "category": "句型",
+      "title": "方だ · 上で(の) · 上で(は) · うちは",
+      "summary": "",
+      "file": "clusters/n3-bb-seq-18.md",
+      "patterns": [
+        "方だ",
+        "上で",
+        "上での",
+        "うちは"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n3-bb-seq-18-n1",
+          "label": "方だ：既可用于好的事态，也可用于不好的事态",
+          "is_exception": false
+        },
+        {
+          "id": "n3-bb-seq-18-n2",
+          "label": "上で(の)：「～上での」后续名词作定语使用.另外「～上…",
+          "is_exception": false
+        },
+        {
+          "id": "n3-bb-seq-18-n3",
+          "label": "上で(は)：「-上での」丘付名应作定番使用",
+          "is_exception": false
+        },
+        {
+          "id": "n3-bb-seq-18-n4",
+          "label": "うちは：「～うちは」后面是在这个期间内持续的状态，「～…",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n3-bb-seq-19",
+      "level": "N3",
+      "category": "句型",
+      "title": "がかり · がたい · おきに · か何か",
+      "summary": "",
+      "file": "clusters/n3-bb-seq-19.md",
+      "patterns": [
+        "がかり",
+        "がたい",
+        "おきに",
+        "か何か"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n3-bb-seq-19-c1",
+          "label": "がかり 接续：名词＋がかり",
+          "is_exception": false
+        },
+        {
+          "id": "n3-bb-seq-19-n2",
+          "label": "がたい：常见的力「信じがたい(人以置信)/许しがたい(…",
+          "is_exception": true
+        },
+        {
+          "id": "n3-bb-seq-19-n3",
+          "label": "おきに：在表示某种时间轴或一段距离上的一个点的时候,可…",
+          "is_exception": false
+        },
+        {
+          "id": "n3-bb-seq-19-n4",
+          "label": "か何か：「～こか何か」是指示与其类似、同类的事物时使用",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n3-bb-seq-20",
+      "level": "N3",
+      "category": "句型",
+      "title": "から～にかけて · こそ · こと · ことに",
+      "summary": "",
+      "file": "clusters/n3-bb-seq-20.md",
+      "patterns": [
+        "から",
+        "にかけて",
+        "こそ",
+        "こと",
+        "ことに"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n3-bb-seq-20-n1",
+          "label": "から～にかけて：表示时间、空间的起点和终点不是很明确，…",
+          "is_exception": false
+        },
+        {
+          "id": "n3-bb-seq-20-n2",
+          "label": "こそ：「～こそ」表示强调",
+          "is_exception": false
+        },
+        {
+          "id": "n3-bb-seq-20-n3",
+          "label": "こと：1多用于书面造てこと」注意思相当手「～なさいji…",
+          "is_exception": false
+        },
+        {
+          "id": "n3-bb-seq-20-n4",
+          "label": "ことに：「～ことに」前面常使用表示感情状态的词,如「驚…",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n3-bb-seq-21",
+      "level": "N3",
+      "category": "句型",
+      "title": "最中に · さえ · じゃん · 上",
+      "summary": "",
+      "file": "clusters/n3-bb-seq-21.md",
+      "patterns": [
+        "最中に",
+        "さえ",
+        "じゃん",
+        "じゃない",
+        "じゃないの",
+        "じゃないか"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n3-bb-seq-21-n1",
+          "label": "最中に：用「～最中に、～こた」表示正在做前项时,突然发…",
+          "is_exception": false
+        },
+        {
+          "id": "n3-bb-seq-21-n2",
+          "label": "さえ：「～てさえ」相当于「も」.「～でさえ」相当于「～…",
+          "is_exception": false
+        },
+        {
+          "id": "n3-bb-seq-21-c3",
+          "label": "じゃん 接续：1动词普通形(＋ん) } / な形容词词…",
+          "is_exception": false
+        },
+        {
+          "id": "n3-bb-seq-21-n4",
+          "label": "上：「～上の」后续名词作定语使用",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n3-bb-seq-22",
+      "level": "N3",
+      "category": "句型",
+      "title": "ずとも · (は)する · そうにない · たって",
+      "summary": "",
+      "file": "clusters/n3-bb-seq-22.md",
+      "patterns": [
+        "ずとも",
+        "する",
+        "そうにない",
+        "そうもない",
+        "たって",
+        "だって"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n3-bb-seq-22-n1",
+          "label": "ずとも：后面多为「わかる/いい等,意思相当于「～なくて…",
+          "is_exception": false
+        },
+        {
+          "id": "n3-bb-seq-22-n2",
+          "label": "(は)する：一般用于感叹经过的时间或花费的费用超出预想",
+          "is_exception": false
+        },
+        {
+          "id": "n3-bb-seq-22-n3",
+          "label": "そうにない：⑪「～そうにない/そうもない」前面只能后接…",
+          "is_exception": true
+        },
+        {
+          "id": "n3-bb-seq-22-n4",
+          "label": "たって：与否定句相当应时,相当于「～ても/でも」",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n3-bb-seq-23",
+      "level": "N3",
+      "category": "句型",
+      "title": "たまえ · だろうか · だらけ · っけ",
+      "summary": "",
+      "file": "clusters/n3-bb-seq-23.md",
+      "patterns": [
+        "たまえ",
+        "だろうか",
+        "だらけ",
+        "っけ"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n3-bb-seq-23-n1",
+          "label": "たまえ：「～てたまえ)是口语,主要用于下级、晩非或在朋…",
+          "is_exception": true
+        },
+        {
+          "id": "n3-bb-seq-23-c2",
+          "label": "だろうか 接续：动词普通形 / い形容词普通形}＋だろ…",
+          "is_exception": false
+        },
+        {
+          "id": "n3-bb-seq-23-n3",
+          "label": "だらけ：惯用搭配有「ごみだらけ/借人金だらけ/箇だらけ…",
+          "is_exception": false
+        },
+        {
+          "id": "n3-bb-seq-23-n4",
+          "label": "っけ：「～っけ」是终助词，用于关系亲密的熟人、朋友之间…",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n3-bb-seq-24",
+      "level": "N3",
+      "category": "句型",
+      "title": "って · つもり · で · ごらん",
+      "summary": "",
+      "file": "clusters/n3-bb-seq-24.md",
+      "patterns": [
+        "って",
+        "つもり",
+        "ごらん"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n3-bb-seq-24-n1",
+          "label": "って：是「～という」的口语表达形式",
+          "is_exception": true
+        },
+        {
+          "id": "n3-bb-seq-24-n2",
+          "label": "つもり：表示说话人自己那样认为，未必与别人的想法或事实…",
+          "is_exception": false
+        },
+        {
+          "id": "n3-bb-seq-24-n3",
+          "label": "で：表示原｝闷或依据",
+          "is_exception": false
+        },
+        {
+          "id": "n3-bb-seq-24-n4",
+          "label": "ごらん：「ご覧」是「見ること」的敬衝ててごらん」相当手…",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n3-bb-seq-25",
+      "level": "N3",
+      "category": "句型",
+      "title": "済む · たまらない · ては · ではないか",
+      "summary": "",
+      "file": "clusters/n3-bb-seq-25.md",
+      "patterns": [
+        "済む",
+        "で済む",
+        "たまらない",
+        "ては",
+        "ではないか"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n3-bb-seq-25-n1",
+          "label": "済む：该句型的否定形式为「～て済むことではない」",
+          "is_exception": false
+        },
+        {
+          "id": "n3-bb-seq-25-n2",
+          "label": "たまらない：「～たまらない源手苑週「堪る(忍受)」的否…",
+          "is_exception": false
+        },
+        {
+          "id": "n3-bb-seq-25-n3",
+          "label": "ては：l表示动作的反复",
+          "is_exception": false
+        },
+        {
+          "id": "n3-bb-seq-25-n4",
+          "label": "ではないか：「～じゃないか」是「～ではないか」的口语表现",
+          "is_exception": true
+        }
+      ]
+    },
+    {
+      "cluster_id": "n3-bb-seq-26",
+      "level": "N3",
+      "category": "句型",
+      "title": "(の)ではないか · ほしい · やってくれないか · よかった",
+      "summary": "",
+      "file": "clusters/n3-bb-seq-26.md",
+      "patterns": [
+        "ではないか",
+        "ほしい",
+        "やってくれないか",
+        "よかった",
+        "なくてよかった"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n3-bb-seq-26-n1",
+          "label": "(の)ではないか：更礼角的说法逢「て(の)ではないでし…",
+          "is_exception": false
+        },
+        {
+          "id": "n3-bb-seq-26-n2",
+          "label": "ほしい：1相当于「～ンてもらいたい」,希望的动作对象用…",
+          "is_exception": false
+        },
+        {
+          "id": "n3-bb-seq-26-n4",
+          "label": "よかった：「よかった昼「いい」的过去时,但是表达的是说…",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n3-bb-seq-27",
+      "level": "N3",
+      "category": "句型",
+      "title": "というのは · というものは · (や)といった · とおり(に)",
+      "summary": "",
+      "file": "clusters/n3-bb-seq-27.md",
+      "patterns": [
+        "というのは",
+        "とは",
+        "というものは",
+        "といった",
+        "とおり",
+        "とおりの",
+        "どおり",
+        "どおりの"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n3-bb-seq-27-n1",
+          "label": "というのは：l表示对事物的定义",
+          "is_exception": false
+        },
+        {
+          "id": "n3-bb-seq-27-n2",
+          "label": "というものは：「～というものは」一般用于普遍真理、公认…",
+          "is_exception": false
+        },
+        {
+          "id": "n3-bb-seq-27-n3",
+          "label": "(や)といった：前面常和助词「～や」呼应使用,和「やて…",
+          "is_exception": false
+        },
+        {
+          "id": "n3-bb-seq-27-n4",
+          "label": "とおり(に)：「～ことおりの后续名词作定造使用,注意前…",
+          "is_exception": true
+        }
+      ]
+    },
+    {
+      "cluster_id": "n3-bb-seq-28",
+      "level": "N3",
+      "category": "句型",
+      "title": "とされている · と(は)反対に · ないかな · 直す",
+      "summary": "",
+      "file": "clusters/n3-bb-seq-28.md",
+      "patterns": [
+        "とされている",
+        "反対に",
+        "ないかな",
+        "直す"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n3-bb-seq-28-n1",
+          "label": "とされている：相当于「～と見られている」",
+          "is_exception": false
+        },
+        {
+          "id": "n3-bb-seq-28-n2",
+          "label": "と(は)反対に：用于比较两个对照性的事物それとは反对に…",
+          "is_exception": false
+        },
+        {
+          "id": "n3-bb-seq-28-n3",
+          "label": "ないかな：前接表示动作、变化示动人的否定形.表示说话人…",
+          "is_exception": false
+        },
+        {
+          "id": "n3-bb-seq-28-n4",
+          "label": "直す：表示对前面的行为结果不满意，所以重新做一次",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n3-bb-seq-29",
+      "level": "N3",
+      "category": "句型",
+      "title": "なにしろから · なんか · において · にかわって",
+      "summary": "",
+      "file": "clusters/n3-bb-seq-29.md",
+      "patterns": [
+        "なにしろから",
+        "なんか",
+        "なんて",
+        "において",
+        "における",
+        "にかわって",
+        "にかわり"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n3-bb-seq-29-n1",
+          "label": "なにしろから：多用此形式陈述理由",
+          "is_exception": false
+        },
+        {
+          "id": "n3-bb-seq-29-n2",
+          "label": "なんか：1是「など」的口语形式",
+          "is_exception": true
+        },
+        {
+          "id": "n3-bb-seq-29-n3",
+          "label": "において：「～においての/における」上玉＋名词作定语使用",
+          "is_exception": false
+        },
+        {
+          "id": "n3-bb-seq-29-n4",
+          "label": "にかわって：表示代替前者做某事",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n3-bb-seq-30",
+      "level": "N3",
+      "category": "句型",
+      "title": "に対して · について · につれて · にて",
+      "summary": "",
+      "file": "clusters/n3-bb-seq-30.md",
+      "patterns": [
+        "に対して",
+        "に対する",
+        "について",
+        "についての",
+        "につれて",
+        "につれ",
+        "にて"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n3-bb-seq-30-n1",
+          "label": "に対して：1「～に対する/に対しての」后续名词作定语使用",
+          "is_exception": false
+        },
+        {
+          "id": "n3-bb-seq-30-n2",
+          "label": "について：「～についての」后续名词作定语使用「～につい…",
+          "is_exception": true
+        },
+        {
+          "id": "n3-bb-seq-30-n3",
+          "label": "につれて：表示随着前项发生变化,后项也相应地发生变化",
+          "is_exception": false
+        },
+        {
+          "id": "n3-bb-seq-30-n4",
+          "label": "にて：l表示事情发生的场所，主要用于郑重的书信等，是书…",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n3-bb-seq-31",
+      "level": "N3",
+      "category": "句型",
+      "title": "にとって · には · ぬめ · の",
+      "summary": "",
+      "file": "clusters/n3-bb-seq-31.md",
+      "patterns": [
+        "にとって",
+        "には",
+        "ぬめ"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n3-bb-seq-31-n1",
+          "label": "にとって：「～にとって」句型可以后续副助词「は」「も」…",
+          "is_exception": false
+        },
+        {
+          "id": "n3-bb-seq-31-n2",
+          "label": "には：「～には」的前项表示目的，后项表示达到这个目的所…",
+          "is_exception": false
+        },
+        {
+          "id": "n3-bb-seq-31-n3",
+          "label": "ぬめ：「ぬ/ん」是否定助动词，其中「ぬ」是书面语，「ん…",
+          "is_exception": true
+        },
+        {
+          "id": "n3-bb-seq-31-n4",
+          "label": "の：1送电週,语气比终助词「か」和柔和",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n3-bb-seq-32",
+      "level": "N3",
+      "category": "句型",
+      "title": "の話では · ぶり · べき · 向きだ",
+      "summary": "",
+      "file": "clusters/n3-bb-seq-32.md",
+      "patterns": [
+        "の話では",
+        "ぶり",
+        "べき",
+        "べきだ",
+        "べきではない",
+        "向きだ",
+        "向きに",
+        "向きの"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n3-bb-seq-32-n1",
+          "label": "の話では：常和「～そうだ/ということだ/とのことだ/ん…",
+          "is_exception": false
+        },
+        {
+          "id": "n3-bb-seq-32-n2",
+          "label": "ぶり：1接在表示时间的名词后，表示隔了一段时间之后重新…",
+          "is_exception": false
+        },
+        {
+          "id": "n3-bb-seq-32-n3",
+          "label": "べき：「～べきだ」表示说话人认为理应如此或有义务这样做…",
+          "is_exception": false
+        },
+        {
+          "id": "n3-bb-seq-32-n4",
+          "label": "向きだ：相当于「～に適している」",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n3-bb-seq-33",
+      "level": "N3",
+      "category": "句型",
+      "title": "向けだ · やら～やら · ようがない · ように",
+      "summary": "",
+      "file": "clusters/n3-bb-seq-33.md",
+      "patterns": [
+        "向けだ",
+        "向けに",
+        "向けの",
+        "やら",
+        "ようがない",
+        "ようもない",
+        "ように"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n3-bb-seq-33-n1",
+          "label": "向けだ：「～向けだ」用于结句",
+          "is_exception": false
+        },
+        {
+          "id": "n3-bb-seq-33-n2",
+          "label": "やら～やら：所举出的事例多为消极内容,带有「たいへん」…",
+          "is_exception": false
+        },
+        {
+          "id": "n3-bb-seq-33-n3",
+          "label": "ようがない：「よう」接在动词「ます形」后,表示做某事的…",
+          "is_exception": false
+        },
+        {
+          "id": "n3-bb-seq-33-n4",
+          "label": "ように：1　表示希望、要求",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n3-bb-seq-34",
+      "level": "N3",
+      "category": "句型",
+      "title": "ようになっている · ように見える · を込めて · を～として",
+      "summary": "",
+      "file": "clusters/n3-bb-seq-34.md",
+      "patterns": [
+        "ようになっている",
+        "ように見える",
+        "を込めて",
+        "として",
+        "とする",
+        "とした"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n3-bb-seq-34-n1",
+          "label": "ようになっている：表示某种状态的变化正在进行，井且可能…",
+          "is_exception": false
+        },
+        {
+          "id": "n3-bb-seq-34-n2",
+          "label": "ように見える：沐音表示11二人觉得或表面看土去是那样",
+          "is_exception": false
+        },
+        {
+          "id": "n3-bb-seq-34-n3",
+          "label": "を込めて：有「心/願い/愛を込めて等常用的表達方式「～…",
+          "is_exception": false
+        },
+        {
+          "id": "n3-bb-seq-34-n4",
+          "label": "を～として：「～を～とする/とした」后续名词",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n3-bb-seq-35",
+      "level": "N3",
+      "category": "句型",
+      "title": "をはじめ(として) · んじゃない · もよろしいでしょうか · お",
+      "summary": "",
+      "file": "clusters/n3-bb-seq-35.md",
+      "patterns": [
+        "をはじめ",
+        "をはじめとする",
+        "んじゃない",
+        "もよろしいでしょうか",
+        "願う"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n3-bb-seq-35-n1",
+          "label": "をはじめ(として)：「～をはじめ(として)用在作中作中…",
+          "is_exception": false
+        },
+        {
+          "id": "n3-bb-seq-35-n2",
+          "label": "んじゃない：1是「～のではないか」的口语表达方式",
+          "is_exception": true
+        },
+        {
+          "id": "n3-bb-seq-35-c3",
+          "label": "もよろしいでしょうか 接续：动词「て形」＋もよろしいで…",
+          "is_exception": false
+        },
+        {
+          "id": "n3-bb-seq-35-c4",
+          "label": "お 接续：お＋Ⅰ类动词、Ⅱ类动词「ます形」＋願う / …",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n2-bb-cause-01",
+      "level": "N2",
+      "category": "原因",
+      "title": "あまり(に) · からこそ · からといって 等 5 项",
+      "summary": "",
+      "file": "clusters/n2-bb-cause-01.md",
+      "patterns": [
+        "あまり",
+        "からこそ",
+        "からといって",
+        "からには",
+        "につき"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n2-bb-cause-01-c1",
+          "label": "あまり(に) 接续：動辞書形 / ナ形語幹＋な / 名…",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-cause-01-n2",
+          "label": "からこそ：一般不用于表示负面的原因",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-cause-01-n3",
+          "label": "からといって：相当チキ「～だけの理由で」,前项提出这个…",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-cause-01-n4",
+          "label": "からには：「～以上は」「～上は意思相同",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-cause-01-n5",
+          "label": "につき：有“平均分配”的意思",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n2-bb-voice-02",
+      "level": "N2",
+      "category": "变形",
+      "title": "得る · かねる · っこない",
+      "summary": "",
+      "file": "clusters/n2-bb-voice-02.md",
+      "patterns": [
+        "得る",
+        "得ない",
+        "かねる",
+        "かねない",
+        "っこない"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n2-bb-voice-02-n1",
+          "label": "得る：1①「～得る」表示可能性,而不表示能力",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-voice-02-n2",
+          "label": "かねる：1①包含了“即使想做某事也很难做到”的意思",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-voice-02-n3",
+          "label": "っこない：一般用于口语，表示对某件事发生的可能性进行强…",
+          "is_exception": true
+        }
+      ]
+    },
+    {
+      "cluster_id": "n2-bb-dake-shika-03",
+      "level": "N2",
+      "category": "限定",
+      "title": "限り(は) · 限りでは · きり 等 5 项",
+      "summary": "",
+      "file": "clusters/n2-bb-dake-shika-03.md",
+      "patterns": [
+        "限り",
+        "限りでは",
+        "きり",
+        "きりだ",
+        "だけあって",
+        "だけに",
+        "だけのことはある",
+        "としか言いようがない"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n2-bb-dake-shika-03-n1",
+          "label": "限り(は)：1表示达到极限,惯用表示有「力の限り(用尽…",
+          "is_exception": true
+        },
+        {
+          "id": "n2-bb-dake-shika-03-n2",
+          "label": "限りでは：常与「見る(看见)」「知る(知的)」「聞く(…",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-dake-shika-03-n3",
+          "label": "きり：表示限定时,相当チチ「～だけ」",
+          "is_exception": true
+        },
+        {
+          "id": "n2-bb-dake-shika-03-n4",
+          "label": "だけあって：1表示对其身傍、地位、经历等相称,后项对其…",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-dake-shika-03-n5",
+          "label": "としか言いようがない：是「～しかてない」和「動ます形＋…",
+          "is_exception": true
+        }
+      ]
+    },
+    {
+      "cluster_id": "n2-bb-dake-shika-04",
+      "level": "N2",
+      "category": "限定",
+      "title": "ない限り · に限って · に限って 等 5 项",
+      "summary": "",
+      "file": "clusters/n2-bb-dake-shika-04.md",
+      "patterns": [
+        "ない限り",
+        "に限って",
+        "に限り",
+        "のみならず",
+        "ほか",
+        "ない",
+        "よりほか",
+        "ほかしかたがない"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n2-bb-dake-shika-04-n1",
+          "label": "ない限り：相当チチ「～なければ」",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-dake-shika-04-n2",
+          "label": "に限って：1「～てに限って」「～に限り」用在句中中顿,…",
+          "is_exception": true
+        },
+        {
+          "id": "n2-bb-dake-shika-04-n3",
+          "label": "に限って：2包含“其他时候一般都不怎么发生的情况，偏偏…",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-dake-shika-04-n4",
+          "label": "のみならず：相当チチ「ンだけでなく」,可与「ただ」呼应…",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-dake-shika-04-n5",
+          "label": "ほか(は)ない：号こしかてない」相同,包含“虽然心里不…",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n2-bb-dake-shika-05",
+      "level": "N2",
+      "category": "限定",
+      "title": "お · (さ)せていただけませんか · (さ)せてやっていただけませんか · いただけるとありがたいんですが",
+      "summary": "",
+      "file": "clusters/n2-bb-dake-shika-05.md",
+      "patterns": [
+        "いただけませんか",
+        "せていただけませんか",
+        "せてやっていただけませんか",
+        "いただけるとありがたいんですが"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n2-bb-dake-shika-05-c1",
+          "label": "お 接续：お＋動1、動2ます形 / ご＋動3語幹 } …",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-dake-shika-05-n2",
+          "label": "(さ)せていただけませんか：表示委婉的请求，自谦语的固…",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-dake-shika-05-n3",
+          "label": "(さ)せてやっていただけませ：常用来请求对方将某件事交…",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-dake-shika-05-n4",
+          "label": "いただけるとありがたいんです：汪意委婉地向对方表示自己…",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n2-bb-hearsay-guess-06",
+      "level": "N2",
+      "category": "推测",
+      "title": "がちだ · かのようだ · っぽい · に違いない",
+      "summary": "",
+      "file": "clusters/n2-bb-hearsay-guess-06.md",
+      "patterns": [
+        "がちだ",
+        "かのようだ",
+        "っぽい",
+        "に違いない"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n2-bb-hearsay-guess-06-n1",
+          "label": "がちだ：汪后①表示容易发生某种负面的、消极的事情",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-hearsay-guess-06-n2",
+          "label": "かのようだ：包含了“黑然实际上不是表样,但是表现得就像…",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-hearsay-guess-06-n3",
+          "label": "っぽい：接在名词和丫形容词的后面表示具有前面的名词或形…",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-hearsay-guess-06-n4",
+          "label": "に違いない：表示说话人根据事实做出非常肯定的判断.与「…",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n2-bb-condition-07",
+      "level": "N2",
+      "category": "条件",
+      "title": "かというと · かと思えば · ことにはならない 等 5 项",
+      "summary": "",
+      "file": "clusters/n2-bb-condition-07.md",
+      "patterns": [
+        "かというと",
+        "かといえば",
+        "かと思えば",
+        "ことにはならない",
+        "てからでないと",
+        "てからでなければ",
+        "と思うと",
+        "と思ったら"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n2-bb-condition-07-c1",
+          "label": "かというと 接续：动词普通形/イ形すのしぶと/イ形とう…",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-condition-07-c2",
+          "label": "かと思えば 接续：1動辞書形・た形/名＋かと思えば ；…",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-condition-07-n3",
+          "label": "ことにはならない：一般用在句末结句",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-condition-07-n4",
+          "label": "てからでないと：前项是后项实现的前提条件",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-condition-07-n5",
+          "label": "(か)と思うと：注育①表示前项的事情发生以后，紧接着发…",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n2-bb-condition-08",
+      "level": "N2",
+      "category": "条件",
+      "title": "としたら · ないことには · ならともかく 等 5 项",
+      "summary": "",
+      "file": "clusters/n2-bb-condition-08.md",
+      "patterns": [
+        "としたら",
+        "とすれば",
+        "とすると",
+        "ないことには",
+        "ならともかく",
+        "にしたら",
+        "にすれば",
+        "にしても",
+        "にほかならない"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n2-bb-condition-08-n1",
+          "label": "としたら：可以表示假定条件或既定条件，后项可以表示自然…",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-condition-08-n2",
+          "label": "ないことには：后项与否定的表达方式呼应使用，前项是后项…",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-condition-08-n3",
+          "label": "ならともかく：表示如果是前项的情况，还可以理解或者还情…",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-condition-08-n4",
+          "label": "「人-～にしたら：接在表示人物的名词后面，表示站在他人…",
+          "is_exception": true
+        },
+        {
+          "id": "n2-bb-condition-08-n5",
+          "label": "にほかならない：1强调“除此之外,没有其他”",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n2-bb-condition-09",
+      "level": "N2",
+      "category": "条件",
+      "title": "も～なら～も～だ · ようでは · ようなら(ば)",
+      "summary": "",
+      "file": "clusters/n2-bb-condition-09.md",
+      "patterns": [
+        "なら",
+        "ようでは",
+        "ようなら",
+        "ようだったら",
+        "ようであれば"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n2-bb-condition-09-n1",
+          "label": "も～なら～も～だ：表示A、B双方都不像样,都不好",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-condition-09-n2",
+          "label": "ようでは：后项一般接不好的,与期望相反的事物,或者接「…",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-condition-09-n3",
+          "label": "ようなら(ば)：是「～ようだ」的假定形「ようだったら」…",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n2-bb-time-10",
+      "level": "N2",
+      "category": "时间",
+      "title": "か～ないかのうちに · 際は · 次第 等 5 项",
+      "summary": "",
+      "file": "clusters/n2-bb-time-10.md",
+      "patterns": [
+        "ないかのうちに",
+        "際は",
+        "際に",
+        "次第だ",
+        "次第で",
+        "たとたん"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n2-bb-time-10-n1",
+          "label": "か～ないかのうちに：使用同一个动词的肯定和否定形式",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-time-10-n2",
+          "label": "際は：语气比「～とき」更书面,并且带有“契机、契机”的…",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-time-10-n3",
+          "label": "次第：前项一般是表示事情的自然经过或实际情况，后项是有…",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-time-10-n4",
+          "label": "次第だ：2　解释事情发展至此的原委和经过,属于书面语",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-time-10-n5",
+          "label": "たとたん(に)：前项刚一发生接着就发生了后项，后项多是…",
+          "is_exception": true
+        }
+      ]
+    },
+    {
+      "cluster_id": "n2-bb-time-11",
+      "level": "N2",
+      "category": "时间",
+      "title": "ついでに · に際して",
+      "summary": "",
+      "file": "clusters/n2-bb-time-11.md",
+      "patterns": [
+        "ついでに",
+        "に際して",
+        "に際し"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n2-bb-time-11-n1",
+          "label": "ついでに：主要是做前项的事情,顺便做后项的事情",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-time-11-n2",
+          "label": "に際して：包含“以某件事情妨契机”的意思,属于书面语",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n2-bb-mono-12",
+      "level": "N2",
+      "category": "辨析",
+      "title": "からいいようなものの · というものだ · というものではない 等 5 项",
+      "summary": "",
+      "file": "clusters/n2-bb-mono-12.md",
+      "patterns": [
+        "からいいようなものの",
+        "というものだ",
+        "というものではない",
+        "というものでもない",
+        "ものか",
+        "もんか",
+        "ものがある"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n2-bb-mono-12-n1",
+          "label": "からいいようなものの：子王竟包含了“虽然这次避免了某种…",
+          "is_exception": true
+        },
+        {
+          "id": "n2-bb-mono-12-n2",
+          "label": "というものだ：表示对事物的本质特征进行评价、断定、解说等",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-mono-12-n3",
+          "label": "というものではない：表示说法人认为某个想法或说法并不全…",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-mono-12-n4",
+          "label": "ものか：表示说法人再也不做某事的强烈注意志",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-mono-12-n5",
+          "label": "ものがある：表示具有某种因素,让说话人有某种感觉",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n2-bb-mono-13",
+      "level": "N2",
+      "category": "辨析",
+      "title": "ものだから · ものではない · ものなら · ものの",
+      "summary": "",
+      "file": "clusters/n2-bb-mono-13.md",
+      "patterns": [
+        "ものだから",
+        "ものではない",
+        "ものなら",
+        "ものの"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n2-bb-mono-13-n1",
+          "label": "ものだから：口语中还可以「(だって)てもんだから」,用…",
+          "is_exception": true
+        },
+        {
+          "id": "n2-bb-mono-13-n2",
+          "label": "ものではない：是「～ものだ」的第一般用法,即表示一般常…",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-mono-13-n3",
+          "label": "ものなら：l表示虽然是可能性很小，儿乎无法实现的事情，…",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-mono-13-n4",
+          "label": "ものの：「ことはいうものの」妨惯用句型,表示“虽说……”",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n2-bb-concession-14",
+      "level": "N2",
+      "category": "逆接",
+      "title": "代わりに · つつ(も) · つつある 等 5 项",
+      "summary": "",
+      "file": "clusters/n2-bb-concession-14.md",
+      "patterns": [
+        "代わりに",
+        "つつ",
+        "つつある",
+        "といっても言い過ぎではない",
+        "ながら"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n2-bb-concession-14-n1",
+          "label": "代わりに：1接名词时,表示代替某人去做某事",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-concession-14-n2",
+          "label": "つつ(も)：1相当「～ながら」,表示进行一个动作的同时…",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-concession-14-n3",
+          "label": "つつある：表，J七某个动作正在进行中，或者某个变化在不…",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-concession-14-c4",
+          "label": "有といっても過言ではない 接续：文の普通形＋といっても…",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-concession-14-n5",
+          "label": "ながら(も)：相当「～けれども/が」",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n2-bb-concession-15",
+      "level": "N2",
+      "category": "逆接",
+      "title": "にかけては · にしろ · につけ 等 5 项",
+      "summary": "",
+      "file": "clusters/n2-bb-concession-15.md",
+      "patterns": [
+        "にかけては",
+        "にかけても",
+        "にしろ",
+        "にせよ",
+        "にしても",
+        "につけ",
+        "につけては",
+        "につけても",
+        "にもかかわらず",
+        "わりに"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n2-bb-concession-15-n1",
+          "label": "にかけては：相当于「～についていえば、一番いい」",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-concession-15-n2",
+          "label": "にしろ：1常与「どんなに/いくら等词搭配使用,与「～て…",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-concession-15-n3",
+          "label": "につけ：1常与「見る/聞く/考える」等动词搭配使用,后…",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-concession-15-n4",
+          "label": "にもかかわらず：后项的结果与根据前项的事实做出的推测不…",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-concession-15-n5",
+          "label": "わりに(は)：表示由前项应该理所当然地预想到某个结果，…",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n2-bb-koto-16",
+      "level": "N2",
+      "category": "辨析",
+      "title": "ことから · ことだから · ということだ 等 5 项",
+      "summary": "",
+      "file": "clusters/n2-bb-koto-16.md",
+      "patterns": [
+        "ことから",
+        "ことだから",
+        "ということだ",
+        "とかいうことだ",
+        "とかいう話だ",
+        "ないことはない",
+        "ないこともない"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n2-bb-koto-16-n1",
+          "label": "ことから：可以表示前项是后项的原因（如第一和第二个例句…",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-koto-16-n2",
+          "label": "ことだから：一般接在表示人物的名词后面，表示该人物具有…",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-koto-16-n3",
+          "label": "ということだ：1「～と在这里表示“事情”",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-koto-16-n4",
+          "label": "(〈②)とかいうことだ：2表示传闻，虽然说话人不是很清…",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-koto-16-n5",
+          "label": "ないことはない：表示并不是完全没有某种可能性",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n2-bb-bakari-17",
+      "level": "N2",
+      "category": "辨析",
+      "title": "たいばかりに · てばかりはいられない · ばかりか · ばかりに",
+      "summary": "",
+      "file": "clusters/n2-bb-bakari-17.md",
+      "patterns": [
+        "たいばかりに",
+        "ほしいばかりに",
+        "てばかりはいられない",
+        "てばかりもいられない",
+        "ばかりか",
+        "ばかりに"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n2-bb-bakari-17-n1",
+          "label": "たいばかりに：表示为了实现某种急切的愿望而不辞辛劳去做…",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-bakari-17-n2",
+          "label": "てばかりはいられない：常与表示感情的词搭配使用，包含了…",
+          "is_exception": true
+        },
+        {
+          "id": "n2-bb-bakari-17-n3",
+          "label": "ばかりか：类似于「～だけでなく」「～のみならず」「～ば…",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-bakari-17-n4",
+          "label": "ばかりに：后项多表示意料之外的、不好的结果",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n2-bb-tokoro-18",
+      "level": "N2",
+      "category": "辨析",
+      "title": "たところ · たところが · たところで 等 5 项",
+      "summary": "",
+      "file": "clusters/n2-bb-tokoro-18.md",
+      "patterns": [
+        "たところ",
+        "たところが",
+        "たところで",
+        "ところだった",
+        "ところに",
+        "ところへ"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n2-bb-tokoro-18-n1",
+          "label": "たところ：相当手「～たら」",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-tokoro-18-n2",
+          "label": "たところが：表示逆接时,一定要用「～たところが」的形式…",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-tokoro-18-n3",
+          "label": "たところで：该句型表示即便像前项那样也未必能达到期待的…",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-tokoro-18-n4",
+          "label": "ところだった：可以用「もう少しで/あやうく」等来加强造…",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-tokoro-18-n5",
+          "label": "ところに：表示正在做某事情发生了另外一件事情,多是出乎…",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n2-bb-tokoro-19",
+      "level": "N2",
+      "category": "辨析",
+      "title": "ところを · ところを見ると",
+      "summary": "",
+      "file": "clusters/n2-bb-tokoro-19.md",
+      "patterns": [
+        "ところを",
+        "ところを見ると"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n2-bb-tokoro-19-n1",
+          "label": "ところを：1后项的动词很有限,多是「見られる(被看见)…",
+          "is_exception": true
+        },
+        {
+          "id": "n2-bb-tokoro-19-n2",
+          "label": "ところを見ると：2前项提出某个事实，说话人根据这一事实…",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n2-bb-progression-20",
+      "level": "N2",
+      "category": "伴随",
+      "title": "っぱなし · とともに · まま(に)",
+      "summary": "",
+      "file": "clusters/n2-bb-progression-20.md",
+      "patterns": [
+        "っぱなし",
+        "とともに",
+        "まま"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n2-bb-progression-20-n1",
+          "label": "っぱなし：1常用「立ちっぱなし(一直站着)」「座りっぱ…",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-progression-20-n2",
+          "label": "とともに：注煮表示随着前项的变化，后项也随着发生变化，…",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-progression-20-n3",
+          "label": "まま(に)：1可以搭配的词很有限.多为惯用表达,如「足…",
+          "is_exception": true
+        }
+      ]
+    },
+    {
+      "cluster_id": "n2-bb-degree-compare-21",
+      "level": "N2",
+      "category": "比较",
+      "title": "というより · どころか · に限らず · はもちろん",
+      "summary": "",
+      "file": "clusters/n2-bb-degree-compare-21.md",
+      "patterns": [
+        "というより",
+        "どころか",
+        "に限らず",
+        "はもちろん",
+        "はもとより"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n2-bb-degree-compare-21-n1",
+          "label": "というより：名词和ナ形后面不接「だ」,直接接「というよ…",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-degree-compare-21-n2",
+          "label": "どころか：注竞后项内容多与前项叙述的事实相反，从根本仁…",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-degree-compare-21-n3",
+          "label": "に限らず：表示不局限于某个范围之内,后项常与「～も」等…",
+          "is_exception": true
+        },
+        {
+          "id": "n2-bb-degree-compare-21-n4",
+          "label": "はもちろん：「～はもとより」比「～はもちろん」更书面化",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n2-bb-keigo-22",
+      "level": "N2",
+      "category": "敬语",
+      "title": "お · お",
+      "summary": "",
+      "file": "clusters/n2-bb-keigo-22.md",
+      "patterns": [
+        "願えませんか",
+        "申し上げる"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n2-bb-keigo-22-c1",
+          "label": "お 接续：お＋動1、動2ます形 / ご＋動3語幹 } …",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-keigo-22-n2",
+          "label": "お：使用范围比较小,常见「お願い申し上げます」、「お詫…",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n2-bb-seq-23",
+      "level": "N2",
+      "category": "句型",
+      "title": "あげく(に) · 以上(は) · (よ)うではないか · 上は",
+      "summary": "",
+      "file": "clusters/n2-bb-seq-23.md",
+      "patterns": [
+        "あげく",
+        "うではないか",
+        "うじゃないか",
+        "上は"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n2-bb-seq-23-n1",
+          "label": "あげく(に)：后项的形果一般带有消极的意义.除了「～て…",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-seq-23-n2",
+          "label": "以上(は)：汪意后项常接表示决心、义务、建议、推量等表…",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-seq-23-n3",
+          "label": "(よ)うではないか：包含强烈的呼吁.号召的质气.「て(…",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-seq-23-n4",
+          "label": "上は：与「～以上(は)的用法相同.“既然……”的川气比…",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n2-bb-seq-24",
+      "level": "N2",
+      "category": "句型",
+      "title": "甲斐があって · がきっかけで · が契機で · かけだ",
+      "summary": "",
+      "file": "clusters/n2-bb-seq-24.md",
+      "patterns": [
+        "甲斐があって",
+        "甲斐がある",
+        "甲斐がない",
+        "甲斐もなく",
+        "がきっかけで",
+        "がきっかけになって",
+        "をきっかけに",
+        "をきっかけとして",
+        "が契機で",
+        "が契機になって"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n2-bb-seq-24-n1",
+          "label": "甲斐があって：「～かいがなく/かいもなく是「～かいがな…",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-seq-24-n2",
+          "label": "がきっかけで：「～がきっかけで/がきっかけになって」有…",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-seq-24-n3",
+          "label": "が契機で：与包含「きっかけ」的几个句型意思相同，属于书…",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-seq-24-n4",
+          "label": "かけだ：汪意①既可以表示具体的动作做到一半没有结束（如…",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n2-bb-seq-25",
+      "level": "N2",
+      "category": "句型",
+      "title": "からして · 気味 · げ · ことなく",
+      "summary": "",
+      "file": "clusters/n2-bb-seq-25.md",
+      "patterns": [
+        "からして",
+        "ことなく"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n2-bb-seq-25-n1",
+          "label": "からして：汪忿表／J之某一事物包含多个因素，仅从其中一…",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-seq-25-n2",
+          "label": "気味：一般用于说话人自己的感觉，并且多用于表示不好的事情",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-seq-25-n3",
+          "label": "げ：「～げ」表示从人或事物的外观上加以判断,给人以某种…",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-seq-25-n4",
+          "label": "ことなく：相当于「～ないで/ずに」,属于书面语",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n2-bb-seq-26",
+      "level": "N2",
+      "category": "句型",
+      "title": "ごとに · 且ことは～が · ざるを得ない · 末(に)",
+      "summary": "",
+      "file": "clusters/n2-bb-seq-26.md",
+      "patterns": [
+        "ごとに",
+        "且ことは",
+        "ざるを得ない"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n2-bb-seq-26-n1",
+          "label": "ごとに：表示反复出现的完整的事情的每一次",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-seq-26-n2",
+          "label": "且ことは～が：表示虽然承认前项，但并不能给予肯定，后项…",
+          "is_exception": true
+        },
+        {
+          "id": "n2-bb-seq-26-n3",
+          "label": "ざるを得ない：属于书面语，表示除此之外另lJ无他法包含…",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-seq-26-n4",
+          "label": "末(に)：包含“经过一番· ·一最后终于……”的意思，…",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n2-bb-seq-27",
+      "level": "N2",
+      "category": "句型",
+      "title": "有>ずにすむ · ずにはいられない · でも · (の)ではあるまいか",
+      "summary": "",
+      "file": "clusters/n2-bb-seq-27.md",
+      "patterns": [
+        "ないですむ",
+        "なくてすむ",
+        "ずにはいられない",
+        "ないではいられない",
+        "でも",
+        "ではあるまいか"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n2-bb-seq-27-n1",
+          "label": "有>ずにすむ：可以表示’ ‘不必做原本预定要做的事情”…",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-seq-27-n2",
+          "label": "ずにはいられない：表示控制不住做某事的心情或如果不做某…",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-seq-27-n3",
+          "label": "でも：表示为了达到某一目的l耐采取强硬的手段，后项表达…",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-seq-27-n4",
+          "label": "(の)ではあるまいか：说话人委婉地表达自己的主张,比て…",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n2-bb-seq-28",
+      "level": "N2",
+      "category": "句型",
+      "title": "てはいられない · はじめて · ではすまされない · てまで",
+      "summary": "",
+      "file": "clusters/n2-bb-seq-28.md",
+      "patterns": [
+        "てはいられない",
+        "はじめて",
+        "ではすまされない",
+        "てまで"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n2-bb-seq-28-n1",
+          "label": "てはいられない：表示迫于某种情况，不能再继续以前的状态…",
+          "is_exception": true
+        },
+        {
+          "id": "n2-bb-seq-28-n2",
+          "label": "はじめて：经过前项的事情之后，对过去没有在意的事情有了…",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-seq-28-n3",
+          "label": "ではすまされない：表示某项事情是不能迁就的、不被允许的",
+          "is_exception": true
+        },
+        {
+          "id": "n2-bb-seq-28-n4",
+          "label": "てまで：为达到某种目的，甚至不惜做出超乎寻常的事情",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n2-bb-seq-29",
+      "level": "N2",
+      "category": "句型",
+      "title": "とか · とかで · どころではない · とは限らない",
+      "summary": "",
+      "file": "clusters/n2-bb-seq-29.md",
+      "patterns": [
+        "とか",
+        "とかいう",
+        "とかで",
+        "どころではない",
+        "とは限らない"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n2-bb-seq-29-n1",
+          "label": "とか：1表示把听达的内容传达给别人,但是对传达给内容不…",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-seq-29-n2",
+          "label": "とかで：3”表示从别人那里听到的某种原因、理由,常用于…",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-seq-29-n3",
+          "label": "どころではない：强调目前没有时间、金钱或精力去做某事‘…",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-seq-29-n4",
+          "label": "とは限らない：有时和「～からといって|」搭配使用,表示…",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n2-bb-seq-30",
+      "level": "N2",
+      "category": "句型",
+      "title": "ないではない · なくはない · にあたって · に応じて(は)",
+      "summary": "",
+      "file": "clusters/n2-bb-seq-30.md",
+      "patterns": [
+        "ないではない",
+        "ないでもない",
+        "なくはない",
+        "なくもない",
+        "にあたって",
+        "にあたり",
+        "に応じて",
+        "に応じ"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n2-bb-seq-30-n1",
+          "label": "ないではない：与「～ないことはない/ないこともない」相同",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-seq-30-n2",
+          "label": "なくはない：接名词时，一般接在表示心情或意志等的名词后…",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-seq-30-n3",
+          "label": "にあたって：「～にあたって/にあたり用在句中中顿「～に…",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-seq-30-n4",
+          "label": "に応じて(は)：表示根据前项，后项会发生变化，包含“如…",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n2-bb-seq-31",
+      "level": "N2",
+      "category": "句型",
+      "title": "に(は)かかわらず · にかかわる · に限る · に決まっている",
+      "summary": "",
+      "file": "clusters/n2-bb-seq-31.md",
+      "patterns": [
+        "かかわらず",
+        "かかわりなく",
+        "にかかわる",
+        "に限る",
+        "に決まっている"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n2-bb-seq-31-n1",
+          "label": "に(は)かかわらず：接名词时,一般接表示天气、性别、年…",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-seq-31-n2",
+          "label": "にかかわる：表示前后两项之间的关联，多用于直接结句的场合",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-seq-31-n3",
+          "label": "に限る：相当チチ「～のが一番いい」,一般是被普遍认可的…",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-seq-31-n4",
+          "label": "に決まっている：类似于「～に違いない」",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n2-bb-seq-32",
+      "level": "N2",
+      "category": "句型",
+      "title": "に加えて · に応えて · に先立って · に従って",
+      "summary": "",
+      "file": "clusters/n2-bb-seq-32.md",
+      "patterns": [
+        "に加えて",
+        "に加え",
+        "に応えて",
+        "に応え",
+        "に先立って",
+        "に先立ち",
+        "に従って",
+        "に従い"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n2-bb-seq-32-n1",
+          "label": "に加えて：「～に加えて」常常和「～も」呼应使用,构成「…",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-seq-32-n2",
+          "label": "に応えて：常接在r要望/要求/期待」等词的后面,表示响…",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-seq-32-n3",
+          "label": "に先立って：表示在前项之前先做好后项,属于书面村てに先…",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-seq-32-n4",
+          "label": "に従って：1前面经常为表示人指示、规则注意义的名词,包…",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n2-bb-seq-33",
+      "level": "N2",
+      "category": "句型",
+      "title": "にしては · に過ぎない · に相違ない · に沿って",
+      "summary": "",
+      "file": "clusters/n2-bb-seq-33.md",
+      "patterns": [
+        "にしては",
+        "に過ぎない",
+        "に相違ない",
+        "に沿って",
+        "に沿い"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n2-bb-seq-33-n1",
+          "label": "にしては：表示后项与前项叙述的事实不成比例，即从前项的…",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-seq-33-n2",
+          "label": "に過ぎない：表示程度轻,常「ただ/ほんの」等呼应使用",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-seq-33-n3",
+          "label": "に相違ない：表示说话人非常用把握,常用于书面语,与「～…",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-seq-33-n4",
+          "label": "に沿って：「～に沿って」用在句中中顿:「～に沿った」后…",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n2-bb-seq-34",
+      "level": "N2",
+      "category": "句型",
+      "title": "に伴って · に反して · に基づいて · にわたって",
+      "summary": "",
+      "file": "clusters/n2-bb-seq-34.md",
+      "patterns": [
+        "に伴って",
+        "に伴い",
+        "に反して",
+        "に反し",
+        "に基づいて",
+        "に基づき",
+        "にわたって",
+        "にわたり"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n2-bb-seq-34-n1",
+          "label": "に伴って：司干面语,表示随着前项发生的变化,连带着发生…",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-seq-34-n2",
+          "label": "に反して：多与「期待/予想/予想/命令/意思」等词搭配…",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-seq-34-n3",
+          "label": "に基づいて：「～に基づいて/に基づき」用在句中中顿:「…",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-seq-34-n4",
+          "label": "にわたって：弹週“时同之广,范围之”",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n2-bb-seq-35",
+      "level": "N2",
+      "category": "句型",
+      "title": "抜きで · 抜きでは · 抜く · のもとで",
+      "summary": "",
+      "file": "clusters/n2-bb-seq-35.md",
+      "patterns": [
+        "抜きで",
+        "抜きに",
+        "を抜きにして",
+        "は抜きにして",
+        "抜きでは",
+        "抜きには",
+        "を抜きにしては",
+        "抜く",
+        "のもとで",
+        "のもとに"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n2-bb-seq-35-n1",
+          "label": "抜きで：包含省去一般情况下会有的东西?的意思「は抜きに…",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-seq-35-n2",
+          "label": "抜きでは：「～て抜きでは/抜きには/を抜きにしては」后…",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-seq-35-n3",
+          "label": "抜く：包含“克服困难坚持到最后”的意思",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-seq-35-n4",
+          "label": "のもとで：“表示抽象的意义，包含’ ‘在某人的影响力涉…",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n2-bb-seq-36",
+      "level": "N2",
+      "category": "句型",
+      "title": "の名のもとに · はともかく(として) · は別として · まい",
+      "summary": "",
+      "file": "clusters/n2-bb-seq-36.md",
+      "patterns": [
+        "の名のもとに",
+        "はともかく",
+        "は別として",
+        "まい",
+        "まいか"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n2-bb-seq-36-n1",
+          "label": "の名のもとに：2属于「～のもとに」句型面的一种",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-seq-36-n2",
+          "label": "はともかく(として)：表示先考虑后项，而不考虑前项",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-seq-36-n3",
+          "label": "は別として：号ごは别にして」相同",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-seq-36-n4",
+          "label": "まい：1相当于「～ないようにしよう/ないつもりだ」,表…",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n2-bb-seq-37",
+      "level": "N2",
+      "category": "句型",
+      "title": "もかまわず · も当然だ · も～ば～も · やら～やら",
+      "summary": "",
+      "file": "clusters/n2-bb-seq-37.md",
+      "patterns": [
+        "もかまわず",
+        "も当然だ",
+        "やら"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n2-bb-seq-37-n1",
+          "label": "もかまわず：第二个例人的「人目もかまわず是惯用表达,表…",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-seq-37-n2",
+          "label": "も当然だ：说话人站在旁观者的立场，根据前项的事实或理由…",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-seq-37-n3",
+          "label": "も～ば～も：列举多个事项或多种属性",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-seq-37-n4",
+          "label": "やら～やら：从几项中列举两项，包含“又是这样，又是那样…",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n2-bb-seq-38",
+      "level": "N2",
+      "category": "句型",
+      "title": "ようで · をかねて · を中心に(して) · を通じて",
+      "summary": "",
+      "file": "clusters/n2-bb-seq-38.md",
+      "patterns": [
+        "ようで",
+        "をかねて",
+        "を中心に",
+        "を中心として",
+        "を通じて",
+        "を通して"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n2-bb-seq-38-n1",
+          "label": "ようで：后项多与「実は/本当は/实际は」等搭配使用,表…",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-seq-38-n2",
+          "label": "をかねて：表示在做某事的同时兼顾了另外一个目的",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-seq-38-n3",
+          "label": "を中心に(して)：后面接名词时,可以用「～を中心とする…",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-seq-38-n4",
+          "label": "を通じて：1接在时间名词的后面,表示整个期间",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n2-bb-seq-39",
+      "level": "N2",
+      "category": "句型",
+      "title": "を問わず · を除いて(は) · をめぐでって · をもとに(して)",
+      "summary": "",
+      "file": "clusters/n2-bb-seq-39.md",
+      "patterns": [
+        "を問わず",
+        "は問わず",
+        "を除いて",
+        "を除き",
+        "をめぐでって",
+        "をめでぐり",
+        "をもとに"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n2-bb-seq-39-n1",
+          "label": "を問わず：前面经常接表示正反意叉的名应或者包含程度差昇…",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-seq-39-n2",
+          "label": "を除いて(は)：司手面语,用法类似「～のほか」",
+          "is_exception": false
+        },
+        {
+          "id": "n2-bb-seq-39-n3",
+          "label": "をめぐでって：使用范围有一定限制,后项多与「議論する/…",
+          "is_exception": true
+        },
+        {
+          "id": "n2-bb-seq-39-n4",
+          "label": "をもとに(して)：用法类似「～に基づいて」「～てをもと…",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n1-bb-cause-01",
+      "level": "N1",
+      "category": "原因",
+      "title": "あっての · 以外の何ものでもない · いかんで 等 5 项",
+      "summary": "",
+      "file": "clusters/n1-bb-cause-01.md",
+      "patterns": [
+        "あっての",
+        "以外の何ものでもない",
+        "いかんで",
+        "いかんでは",
+        "いかんによっては",
+        "いかんにかかっている",
+        "いかんだ",
+        "ゆえ",
+        "ゆえの",
+        "ようによっては"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n1-bb-cause-01-n1",
+          "label": "あっての：前项和后项是不同的名词",
+          "is_exception": true
+        },
+        {
+          "id": "n1-bb-cause-01-n2",
+          "label": "以外の何ものでもない：用在句末.强调「～はてです」句型…",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-cause-01-n3",
+          "label": "いかんで：该句型用在句中，表示中顿",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-cause-01-n4",
+          "label": "(が)ゆえ(に)：「～ゆえ(に)后接动词形容词、副词.…",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-cause-01-n5",
+          "label": "ようによっては：常用「考えようによっては」「やりように…",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n1-bb-condition-02",
+      "level": "N1",
+      "category": "条件",
+      "title": "いざとなると · が最後 · でもしたら 等 5 项",
+      "summary": "",
+      "file": "clusters/n1-bb-condition-02.md",
+      "patterns": [
+        "いざとなると",
+        "いざとなれば",
+        "いざとなったら",
+        "が最後",
+        "たら最後",
+        "でもしたら",
+        "もどうにもならない",
+        "てもどうなるものでもない",
+        "とあって"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n1-bb-condition-02-n1",
+          "label": "いざとなると：「いざとなると|的后项多描述事情的后事情…",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-condition-02-n2",
+          "label": "が最後：表示“某事一旦发生就必定……”的意思，后续为说…",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-condition-02-n3",
+          "label": "でもしたら：用于举出某个不好的例子，带有“万一发生某种…",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-condition-02-n4",
+          "label": "もどうにもならない：用法与「～てもしかたがない」相同",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-condition-02-n5",
+          "label": "とあって：由于前项的特殊情况，所以出现了后项的现象",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n1-bb-condition-03",
+      "level": "N1",
+      "category": "条件",
+      "title": "とあっては · とあれば · といったらありはしない 等 5 项",
+      "summary": "",
+      "file": "clusters/n1-bb-condition-03.md",
+      "patterns": [
+        "とあっては",
+        "とあれば",
+        "といったらありはしない",
+        "といったらありゃしない",
+        "といったらない",
+        "ったらない",
+        "ったらありゃしない"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n1-bb-condition-03-n1",
+          "label": "とあっては：后项常用「～なければならない」「～ないわけ…",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-condition-03-n2",
+          "label": "とあれば：后接名词和形容効厅时.「だ」可以省略",
+          "is_exception": true
+        },
+        {
+          "id": "n1-bb-condition-03-n4",
+          "label": "といったらありはしない：后接动词和名词时，常用表示程度…",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-condition-03-n5",
+          "label": "ったらない：「～といったらありはしない」的口语形式是「…",
+          "is_exception": true
+        }
+      ]
+    },
+    {
+      "cluster_id": "n1-bb-condition-04",
+      "level": "N1",
+      "category": "条件",
+      "title": "ときたら · ともなると · ならいざしらず 等 6 项",
+      "summary": "",
+      "file": "clusters/n1-bb-condition-04.md",
+      "patterns": [
+        "ときたら",
+        "ともなると",
+        "ともなれば",
+        "ならいざしらず",
+        "あたらない",
+        "にかかったら",
+        "にかかっては",
+        "にかかると",
+        "ナ形",
+        "であれば"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n1-bb-condition-04-n1",
+          "label": "ときたら：前面多接续人名，后项为否定、责难的内容",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-condition-04-n2",
+          "label": "ともなると：注竟前面常用表示年龄、时间、作用、事情等名…",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-condition-04-n3",
+          "label": "ならいざしらず：汪百① J村于对某个行为的批判",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-condition-04-n4",
+          "label": "に(は)あたらない：常用「驚く」「非難する」等动词",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-condition-04-n5",
+          "label": "にかかったら：侄食前面多甩表示人或老人的言行的名词，指…",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n1-bb-dake-shika-05",
+      "level": "N1",
+      "category": "限定",
+      "title": "限りだ · (ひととり)～だけでなく · だけましだ 等 5 项",
+      "summary": "",
+      "file": "clusters/n1-bb-dake-shika-05.md",
+      "patterns": [
+        "限りだ",
+        "だけでなく",
+        "のみならず",
+        "だけましだ",
+        "ただ",
+        "のみだ",
+        "たらきりがない",
+        "ばきりがない"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n1-bb-dake-shika-05-n1",
+          "label": "限りだ：常用「うれしい寂しい」「義ましい」「残念な」「…",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-dake-shika-05-n2",
+          "label": "(ひととり)～だけでなく：「ひとり」表示强调,可以省略",
+          "is_exception": true
+        },
+        {
+          "id": "n1-bb-dake-shika-05-n3",
+          "label": "だけましだ：该句型多用于评价已经发生的某件不好的事情，…",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-dake-shika-05-n4",
+          "label": "ただ～のみだ：「ただ」强调没有其他办法，只能如此",
+          "is_exception": true
+        },
+        {
+          "id": "n1-bb-dake-shika-05-n5",
+          "label": "たらきりがない：汪声该句型表示“若说起某事，话就长了”…",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n1-bb-dake-shika-06",
+      "level": "N1",
+      "category": "限定",
+      "title": "てしかるべきだ · ならでは · (ただ)～のみならず · を限りに",
+      "summary": "",
+      "file": "clusters/n1-bb-dake-shika-06.md",
+      "patterns": [
+        "てしかるべきだ",
+        "ならでは",
+        "ならではの",
+        "のみならず",
+        "のみか",
+        "を限りに"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n1-bb-dake-shika-06-n1",
+          "label": "てしかるべきだ：意思与「て(する)のが当然だ」「て(す…",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-dake-shika-06-n2",
+          "label": "ならでは：该句型多表示积极的含义",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-dake-shika-06-n3",
+          "label": "(ただ)～のみならず：「ただ」表示强调.后面多与「も」…",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-dake-shika-06-n4",
+          "label": "を限りに：常用「今日」「今回」「今月」等表示时间的词",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n1-bb-time-07",
+      "level": "N1",
+      "category": "时间",
+      "title": "ごとき · ごとき · てからというもの",
+      "summary": "",
+      "file": "clusters/n1-bb-time-07.md",
+      "patterns": [
+        "ごとき",
+        "ごとく",
+        "ごとし",
+        "てからというもの"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n1-bb-time-07-n1",
+          "label": "ごとき：「～ごとき」用法与「～ような」相同,可以直接作…",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-time-07-n2",
+          "label": "ごとき：用来描写别人时，表示轻视、否定",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-time-07-n3",
+          "label": "てからというもの：后项是对已经发生的变化的描述，常用过…",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n1-bb-koto-08",
+      "level": "N1",
+      "category": "辨析",
+      "title": "ことだし · に越したことはない · までだ",
+      "summary": "",
+      "file": "clusters/n1-bb-koto-08.md",
+      "patterns": [
+        "ことだし",
+        "に越したことはない",
+        "までだ",
+        "までのことだ"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n1-bb-koto-08-n1",
+          "label": "ことだし：后项多用判断、决定、要求、号召等表达方式.加…",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-koto-08-c2",
+          "label": "に越したことはない 接续：動辞書形 / イ形 / ナ形…",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-koto-08-n3",
+          "label": "までだ：用于解释某个行为的目的",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n1-bb-voice-09",
+      "level": "N1",
+      "category": "变形",
+      "title": "そびれる · と言えなくもない · ないではない 等 5 项",
+      "summary": "",
+      "file": "clusters/n1-bb-voice-09.md",
+      "patterns": [
+        "そびれる",
+        "と言えなくもない",
+        "ないではない",
+        "ないでもない",
+        "ないものでもない",
+        "なくはない",
+        "なくもない"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n1-bb-voice-09-n1",
+          "label": "そびれる：「動ます形＋そびれる」柳成复合动词",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-voice-09-n2",
+          "label": "と言えなくもない：用双重的否定表示消极的肯定",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-voice-09-n3",
+          "label": "ないではない：用双重的否定表示消极的肯定",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-voice-09-n4",
+          "label": "ないものでもない：意思呈「～なくもない,」相同",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-voice-09-n5",
+          "label": "なくはない：常用「言える」「考える」「思う」「認める感…",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n1-bb-voice-10",
+      "level": "N1",
+      "category": "变形",
+      "title": "べくもない · ものと思われる · を余儀なくさせる · を余儀なくされる",
+      "summary": "",
+      "file": "clusters/n1-bb-voice-10.md",
+      "patterns": [
+        "べくもない",
+        "ものと思われる",
+        "を余儀なくさせる",
+        "を余儀なくされる"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n1-bb-voice-10-n1",
+          "label": "べくもない：是比较生硬的文言体的表达方式",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-voice-10-n2",
+          "label": "ものと思われる：一般用在比较严肃的会话或文章中",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-voice-10-n3",
+          "label": "を余儀なくさせる：「余儀ない」是一个形容词,意思是“无…",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-voice-10-n4",
+          "label": "を余儀なくされる：「余儀ない」是一个形容词.意思是“无…",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n1-bb-tokoro-11",
+      "level": "N1",
+      "category": "辨析",
+      "title": "たところで · というところだ · ところを 等 6 项",
+      "summary": "",
+      "file": "clusters/n1-bb-tokoro-11.md",
+      "patterns": [
+        "たところで",
+        "というところだ",
+        "といったところだ",
+        "ところを",
+        "としたって",
+        "としたところで",
+        "にしたところで",
+        "にしたって",
+        "に負うところが多い",
+        "に負うところが大きい"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n1-bb-tokoro-11-n1",
+          "label": "たところで：常与「いくら」「どんなに」「たとえ今更」等…",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-tokoro-11-n2",
+          "label": "というところだ：前面常用表示程度、数量、级别的词",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-tokoro-11-n3",
+          "label": "ところを：后面常用寒暄用语，如「お邪魔してすみません」…",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-tokoro-11-n4",
+          "label": "としたって：「～としたって」「～にしたって」是「～とし…",
+          "is_exception": true
+        },
+        {
+          "id": "n1-bb-tokoro-11-n5",
+          "label": "に負うところが多い：「負う」在语法中注意思是“得益于……",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n1-bb-concession-12",
+      "level": "N1",
+      "category": "逆接",
+      "title": "ても差し支えない · といえども · とはいえ 等 5 项",
+      "summary": "",
+      "file": "clusters/n1-bb-concession-12.md",
+      "patterns": [
+        "ても差し支えない",
+        "といえども",
+        "とはいえ",
+        "とまではいかないが",
+        "とまではいかないとしても",
+        "とまでは言わないが",
+        "とまでは言わないとしても"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n1-bb-concession-12-n1",
+          "label": "ても差し支えない：意思「-ててもかまわない」相同「～て…",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-concession-12-n2",
+          "label": "といえども：后接名词形容动词时.「だ」可以省略",
+          "is_exception": true
+        },
+        {
+          "id": "n1-bb-concession-12-n3",
+          "label": "とはいえ：多表示后项的结果与前项的情况不一致",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-concession-12-n4",
+          "label": "とまではいかないが：前项的程度比后项高",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-concession-12-n5",
+          "label": "とまでは言わないが：「～言わないが」在句型中的意思是“…",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n1-bb-concession-13",
+      "level": "N1",
+      "category": "逆接",
+      "title": "ながらに · ながらも · にあって(は) 等 5 项",
+      "summary": "",
+      "file": "clusters/n1-bb-concession-13.md",
+      "patterns": [
+        "ながらに",
+        "ながらの",
+        "ながらも",
+        "にあって",
+        "にあっても",
+        "に至っても",
+        "もさることながら"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n1-bb-concession-13-n1",
+          "label": "ながらに：常用「居る」「生まれる」「生きる」等动词和「…",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-concession-13-n2",
+          "label": "ながらも：意思号「～けれども/が」相同",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-concession-13-n3",
+          "label": "にあって(は)：常用表示时间、机会、场所、状况、场合的…",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-concession-13-n4",
+          "label": "に至っても：后面常用「まだ」「なお」「いまだに」等副词",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-concession-13-n5",
+          "label": "もさることながら：常用「AもさることながらBJ的形式,…",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n1-bb-bakari-14",
+      "level": "N1",
+      "category": "辨析",
+      "title": "とばかりに · んばかりに",
+      "summary": "",
+      "file": "clusters/n1-bb-bakari-14.md",
+      "patterns": [
+        "とばかりに",
+        "んばかりに",
+        "んばかりの",
+        "んばかりだ"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n1-bb-bakari-14-n1",
+          "label": "とばかりに：后接名词,形容动词的时候,可以夫控「だ」",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-bakari-14-n2",
+          "label": "んばかりに：「てんばかりに」后面后接动词.形容词、副词…",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n1-bb-seq-15",
+      "level": "N1",
+      "category": "句型",
+      "title": "いかんにかかっている · いかんにかかわらず · いざ～となると · 今ひとつ～(ない)",
+      "summary": "",
+      "file": "clusters/n1-bb-seq-15.md",
+      "patterns": [
+        "いかんにかかっている",
+        "いかんだ",
+        "いかんにかかわらず",
+        "いかんによらず",
+        "いかんをとわず",
+        "いざ",
+        "となると",
+        "今ひとつ"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n1-bb-seq-15-n1",
+          "label": "いかんにかかっている：该句型用在句末",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-15-n2",
+          "label": "いかんにかかわらず：「いかん」的汉字写作「如何」.冲动…",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-15-n3",
+          "label": "いざ～となると：和动词原形一起使用,表示一旦要付诸实际…",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-15-n4",
+          "label": "今ひとつ～(ない)：该句型也可以用「今ー-こない」前形式",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n1-bb-seq-16",
+      "level": "N1",
+      "category": "句型",
+      "title": "言わずもがな · (よ)うが · (よ)うが～まいが · (よ)うとも",
+      "summary": "",
+      "file": "clusters/n1-bb-seq-16.md",
+      "patterns": [
+        "言わずもがな",
+        "うが",
+        "うと",
+        "まいが",
+        "まいと",
+        "うとも",
+        "くとも"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n1-bb-seq-16-n1",
+          "label": "言わずもがな：1①「言わずもがなだ」用在句末,意思是“…",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-16-n2",
+          "label": "(よ)うが：后项多用「～つもりだ/たい/変わらない/変…",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-16-n3",
+          "label": "(よ)うが～まいが：和句型前后使用同一动词,前面后接动…",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-16-n4",
+          "label": "(よ)うとも：常与「どんなに」「いくら」「たとえ「誰」…",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n1-bb-seq-17",
+      "level": "N1",
+      "category": "句型",
+      "title": "(よ)うにも～ない · か否か · かたがた · かたわら",
+      "summary": "",
+      "file": "clusters/n1-bb-seq-17.md",
+      "patterns": [
+        "うにも",
+        "ない",
+        "か否か",
+        "かたがた",
+        "かたわら"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n1-bb-seq-17-n1",
+          "label": "(よ)うにも～ない：前后为同一动词重复时,后项要用动词…",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-17-n2",
+          "label": "か否か：是比较生硬的书面用语一般不用在口语中",
+          "is_exception": true
+        },
+        {
+          "id": "n1-bb-seq-17-n3",
+          "label": "かたがた：是比较正式的表达方式,意思与「～を兼ねて」相同",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-17-n4",
+          "label": "かたわら：常指主要的职业和副业的关系",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n1-bb-seq-18",
+      "level": "N1",
+      "category": "句型",
+      "title": "がてら · が早いか · からある · 嫌いがある",
+      "summary": "",
+      "file": "clusters/n1-bb-seq-18.md",
+      "patterns": [
+        "がてら",
+        "が早いか",
+        "からある",
+        "からする",
+        "からの",
+        "嫌いがある"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n1-bb-seq-18-n1",
+          "label": "がてら：「～てがてら」的后面多用一些表示移动性的动词,…",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-18-n2",
+          "label": "が早いか：后项多是以表示过去的时「た」希东的句子,用来…",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-18-n3",
+          "label": "からある：「～からある」前面多用表示数量、长度、大小、…",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-18-n4",
+          "label": "嫌いがある：多指某个人的某种不好的特征，表示消极的意思",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n1-bb-seq-19",
+      "level": "N1",
+      "category": "句型",
+      "title": "極まる · こととて · ことなしに · ことのないよう",
+      "summary": "",
+      "file": "clusters/n1-bb-seq-19.md",
+      "patterns": [
+        "極まる",
+        "極まりない",
+        "こととて",
+        "ことなしに",
+        "ことのないよう"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n1-bb-seq-19-n1",
+          "label": "極まる：「極まる」「極まりない」晶然形式上像反义词,但…",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-19-n2",
+          "label": "こととて：汪意①是比较正式的表达方式",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-19-n3",
+          "label": "ことなしに：1意思与「～がなくては/がなければ相同,后…",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-19-n4",
+          "label": "ことのないよう：用法与「～ことがないように相同",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n1-bb-seq-20",
+      "level": "N1",
+      "category": "句型",
+      "title": "こともあって · 始末だ · ずくめ · ずじまいだ",
+      "summary": "",
+      "file": "clusters/n1-bb-seq-20.md",
+      "patterns": [
+        "こともあって",
+        "始末だ",
+        "ずくめ",
+        "ずじまいだ"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n1-bb-seq-20-n1",
+          "label": "こともあって：列举其中某一方而的原1月，后项多是对某个…",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-20-n2",
+          "label": "始末だ：多表示不好的结果",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-20-n3",
+          "label": "ずくめ：「ずくめ」后面后接名词引用「の」.可作定语修饰…",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-20-n4",
+          "label": "ずじまいだ：原本想做的事情因为某种原因未能实现，表达一…",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n1-bb-seq-21",
+      "level": "N1",
+      "category": "句型",
+      "title": "ずにはおかない · ずにはすまない · 術がない · (で)すら",
+      "summary": "",
+      "file": "clusters/n1-bb-seq-21.md",
+      "patterns": [
+        "ずにはおかない",
+        "ないではおかない",
+        "ずにはすまない",
+        "ないではすまない",
+        "術がない",
+        "すら"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n1-bb-seq-21-n1",
+          "label": "ずにはおかない：「～ずにはおかない」的用法与「～ないで…",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-21-n2",
+          "label": "ずにはすまない：「～ずにはすまない」的用法与「～ないで…",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-21-n3",
+          "label": "術がない：「術」在句型中注意思是“方法”",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-21-n4",
+          "label": "(で)すら：「すら」前面的助词「で」可以省略",
+          "is_exception": true
+        }
+      ]
+    },
+    {
+      "cluster_id": "n1-bb-seq-22",
+      "level": "N1",
+      "category": "句型",
+      "title": "そばから · だに · ためしがない · たりとも",
+      "summary": "",
+      "file": "clusters/n1-bb-seq-22.md",
+      "patterns": [
+        "そばから",
+        "だに",
+        "ためしがない",
+        "たりとも"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n1-bb-seq-22-n1",
+          "label": "そばから：「そば」的本意是“在券边”这里指刚刚做出了前…",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-22-n2",
+          "label": "だに：「だに」是文语助动词,意思相当于「も/すら/さえ」",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-22-n3",
+          "label": "ためしがない：该句型多用于描述某人的行为或某种情况，暗…",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-22-n4",
+          "label": "たりとも：前面常用最小的数量同",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n1-bb-seq-23",
+      "level": "N1",
+      "category": "句型",
+      "title": "たる · つ～つ · であれ · であれ～であれ",
+      "summary": "",
+      "file": "clusters/n1-bb-seq-23.md",
+      "patterns": [
+        "たる",
+        "たるもの",
+        "であれ",
+        "であろうと",
+        "だろうが"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n1-bb-seq-23-n1",
+          "label": "たる：前面常用表示职业、身傍、地位的名词.如,「政治家…",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-23-n2",
+          "label": "つ～つ：前后一般是意义相对或者相反的词",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-23-n3",
+          "label": "であれ：四常号「たとえ」「どんな」「何等词连用",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-23-n4",
+          "label": "であれ～であれ：列举互为对照，井列，或者类似的内容四后…",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n1-bb-seq-24",
+      "level": "N1",
+      "category": "句型",
+      "title": "ではあるまいし · でなくてなんだろう · てはかなわない · ては～ては",
+      "summary": "",
+      "file": "clusters/n1-bb-seq-24.md",
+      "patterns": [
+        "ではあるまいし",
+        "じゃあるまいし",
+        "でなくてなんだろう",
+        "てはかなわない",
+        "ては"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n1-bb-seq-24-n1",
+          "label": "ではあるまいし：「～じゃあるまいし」是「～ではあるまい…",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-24-n2",
+          "label": "でなくてなんだろう：该句型多用在句末，表示说话人强烈的…",
+          "is_exception": true
+        },
+        {
+          "id": "n1-bb-seq-24-n3",
+          "label": "てはかなわない：「～かなわない在句型中注意思是「>我慢…",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-24-n4",
+          "label": "ては～ては：使用相同的动词,按照相同顺序反复出现,如「…",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n1-bb-seq-25",
+      "level": "N1",
+      "category": "句型",
+      "title": "憧らない · はやりきれない · てまで · も知らない",
+      "summary": "",
+      "file": "clusters/n1-bb-seq-25.md",
+      "patterns": [
+        "憧らない",
+        "はやりきれない",
+        "てまで",
+        "も知らない"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n1-bb-seq-25-n1",
+          "label": "憧らない：「局らちない」是「憎る」的否定形式,意思是“…",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-25-n2",
+          "label": "はやりきれない：「やりきれない」的意思是“……做不完”…",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-25-n3",
+          "label": "てまで：意思与「名＋までして」相同",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-25-n4",
+          "label": "も知らない：「～ても知らない」多用来警告.提醒对方如果…",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n1-bb-seq-26",
+      "level": "N1",
+      "category": "句型",
+      "title": "でもって · もともとだ · でも何でもない · も始まらない",
+      "summary": "",
+      "file": "clusters/n1-bb-seq-26.md",
+      "patterns": [
+        "でもって",
+        "もともとだ",
+        "でも何でもない",
+        "くも何ともない",
+        "も始まらない"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n1-bb-seq-26-n1",
+          "label": "でもって：注仓①多用在口语中",
+          "is_exception": true
+        },
+        {
+          "id": "n1-bb-seq-26-n2",
+          "label": "もともとだ：月J于“可能性不大的事情”或者“挑战过却失…",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-26-n3",
+          "label": "でも何でもない：表达强烈的否定、批判、不满的语气",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-26-n4",
+          "label": "も始まらない：用法与「～ても仕方がない」「～てもどうな…",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n1-bb-seq-27",
+      "level": "N1",
+      "category": "句型",
+      "title": "やまない · と(が)相まって · といいといい · という",
+      "summary": "",
+      "file": "clusters/n1-bb-seq-27.md",
+      "patterns": [
+        "やまない",
+        "相まって",
+        "も相まって",
+        "といいといい",
+        "という"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n1-bb-seq-27-n1",
+          "label": "やまない：常与「祈る」「期待する」「願う」「愛する」「…",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-27-n2",
+          "label": "と(が)相まって：助词的使用可以有如下几种形式「てAは…",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-27-n3",
+          "label": "といいといい：其中A和B是用来描述同一对象的两个不同的…",
+          "is_exception": true
+        },
+        {
+          "id": "n1-bb-seq-27-n4",
+          "label": "という：同一名词重复出现，强调整体的状态",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n1-bb-seq-28",
+      "level": "N1",
+      "category": "句型",
+      "title": "というか · というもの · といって～ない · といわず～といわず",
+      "summary": "",
+      "file": "clusters/n1-bb-seq-28.md",
+      "patterns": [
+        "というか",
+        "というもの",
+        "といって",
+        "ない",
+        "といった",
+        "といわず"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n1-bb-seq-28-n1",
+          "label": "というか：对前项中提到的人或者事情，列举一些自己的感受…",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-28-n2",
+          "label": "というもの：常用表示最近一段时间的名词，如「～ここ1か…",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-28-n3",
+          "label": "といって～ない：也可以用「疑問詞＋といっててない」",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-28-n4",
+          "label": "といわず～といわず：区别「～といいてといい」与「～とい…",
+          "is_exception": true
+        }
+      ]
+    },
+    {
+      "cluster_id": "n1-bb-seq-29",
+      "level": "N1",
+      "category": "句型",
+      "title": "と(は)打って変わって · (か)と思いきや · としたことが · として～ない",
+      "summary": "",
+      "file": "clusters/n1-bb-seq-29.md",
+      "patterns": [
+        "打って変わって",
+        "と思いきや",
+        "としたことが",
+        "として",
+        "ない"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n1-bb-seq-29-n1",
+          "label": "と(は)打って変わって：前面常用「以前」「昨日」等表示…",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-29-n2",
+          "label": "(か)と思いきや：后项的结果与前项的预料往往不同或者相反",
+          "is_exception": true
+        },
+        {
+          "id": "n1-bb-seq-29-n3",
+          "label": "としたことが：「～としたことが」前面接续的名词是人名，…",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-29-n4",
+          "label": "として～ない：前面常接续最面的数量词,如「一人」「一人…",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n1-bb-seq-30",
+      "level": "N1",
+      "category": "句型",
+      "title": "とて · とて(2) · とは · とはいうものの",
+      "summary": "",
+      "file": "clusters/n1-bb-seq-30.md",
+      "patterns": [
+        "とて",
+        "とは",
+        "なんて",
+        "とはいうものの",
+        "とは言い条"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n1-bb-seq-30-n1",
+          "label": "とて：前而主要接续人名",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-30-n2",
+          "label": "とて(2)：常与「たとえ」「どんなに」「いくら」等词一…",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-30-n3",
+          "label": "とは：口语中常用「なんて」.「とは」「なんて」后面的内…",
+          "is_exception": true
+        },
+        {
+          "id": "n1-bb-seq-30-n4",
+          "label": "とはいうものの：「～とは言い条是比较生硬的表达方式",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n1-bb-seq-31",
+      "level": "N1",
+      "category": "句型",
+      "title": "ともあろうものが · ともなく · と · ないまでも",
+      "summary": "",
+      "file": "clusters/n1-bb-seq-31.md",
+      "patterns": [
+        "ともあろうものが",
+        "ともなく",
+        "ともなしに",
+        "を重ねて",
+        "ないまでも"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n1-bb-seq-31-n1",
+          "label": "ともあろうものが：常与「国会议员j医者卜警官等名词一起…",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-31-n2",
+          "label": "ともなく：常用「見る」「聞く』j「眺める」「考える」等…",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-31-n3",
+          "label": "と：汪意前后可以用意义相近的名词或者是同一名词",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n1-bb-seq-32",
+      "level": "N1",
+      "category": "句型",
+      "title": "なくして(は) · なしに · なしに · なり",
+      "summary": "",
+      "file": "clusters/n1-bb-seq-32.md",
+      "patterns": [
+        "なくして",
+        "なしに",
+        "なしには",
+        "なしでは",
+        "なり"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n1-bb-seq-32-n1",
+          "label": "なくして(は)：意思与「～がなければ」相同",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-32-n2",
+          "label": "なしに：意思与「～がないでは」相同,后项多用否定",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-32-n3",
+          "label": "なしに：意思与「～をしないで」「～がないままで」相同",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-32-n4",
+          "label": "なり：后项多是没有预想到的情况",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n1-bb-seq-33",
+      "level": "N1",
+      "category": "句型",
+      "title": "なりとも · なりとも(2) · なり～なり · なりに",
+      "summary": "",
+      "file": "clusters/n1-bb-seq-33.md",
+      "patterns": [
+        "なりとも",
+        "なり",
+        "なりに",
+        "なりの"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n1-bb-seq-33-c1",
+          "label": "なりとも 接续：名＋なりとも",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-33-n2",
+          "label": "なりとも(2)：固定用法,・「どこへなりとも」/不管去…",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-33-n3",
+          "label": "なり～なり：常用「AなりBなり|前形式,列举互为对照.…",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-33-n4",
+          "label": "なりに：前面后接名词.形容动词时「だ」要省略",
+          "is_exception": true
+        }
+      ]
+    },
+    {
+      "cluster_id": "n1-bb-seq-34",
+      "level": "N1",
+      "category": "句型",
+      "title": "に値する · に至って · に至っては · に至るまで",
+      "summary": "",
+      "file": "clusters/n1-bb-seq-34.md",
+      "patterns": [
+        "に値する",
+        "に値しない",
+        "に至って",
+        "に至る",
+        "に至っては",
+        "に至るまで"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n1-bb-seq-34-n1",
+          "label": "に値する：常用「見る」「読む」「賞震する推薦する」「考…",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-34-n2",
+          "label": "に至って：「～てに至って」用在句末.「～に至る」用在句末",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-34-n3",
+          "label": "に至っては：后项一般是事态的进一步发展，或者是相关对策…",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-34-n4",
+          "label": "に至るまで：常与「から」一起使用，强调“从……到……全…",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n1-bb-seq-35",
+      "level": "N1",
+      "category": "句型",
+      "title": "には及ばない · におかれましては · に欠かせない · に(は)及ばない",
+      "summary": "",
+      "file": "clusters/n1-bb-seq-35.md",
+      "patterns": [
+        "には及ばない",
+        "におかれましては",
+        "に欠かせない",
+        "が欠かせない",
+        "及ばない"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n1-bb-seq-35-n1",
+          "label": "には及ばない：意思与「ことはない相同",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-35-n2",
+          "label": "におかれましては：前面多用身份.地位比较高的人名或者是…",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-35-n3",
+          "label": "に欠かせない：意思与「～にとってなくてはならない」相同",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-35-n4",
+          "label": "に(は)及ばない：意思与「～にはかなわない」相同",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n1-bb-seq-36",
+      "level": "N1",
+      "category": "句型",
+      "title": "にかかっている · に限ったことではない · にかこつけて · にかたくない",
+      "summary": "",
+      "file": "clusters/n1-bb-seq-36.md",
+      "patterns": [
+        "にかかっている",
+        "に限ったことではない",
+        "にかこつけて",
+        "にかたくない"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n1-bb-seq-36-n1",
+          "label": "にかかっている：意思与「～いかんにかかっている」相同",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-36-n2",
+          "label": "に限ったことではない：该句型也可以用「～に限った問題で…",
+          "is_exception": true
+        },
+        {
+          "id": "n1-bb-seq-36-c3",
+          "label": "にかこつけて 接续：名＋にかこつけて",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-36-n4",
+          "label": "にかたくない：常用「想像する」「察する」「理解する」等同",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n1-bb-seq-37",
+      "level": "N1",
+      "category": "句型",
+      "title": "にかまけて · にして · に如くはない · (3にしてはじめて)",
+      "summary": "",
+      "file": "clusters/n1-bb-seq-37.md",
+      "patterns": [
+        "にかまけて",
+        "にして",
+        "に如くはない"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n1-bb-seq-37-n1",
+          "label": "にかまけて：汪协表示忙于做某事，无暇顾及其他",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-37-n2",
+          "label": "にして：前面常用表示时间、年龄、次数的数量同",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-37-n3",
+          "label": "に如くはない：表示在某方面没有比之更好的，或者是用来提…",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-37-c4",
+          "label": "(3にしてはじめて) 接续：名＋にしてはじめて",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n1-bb-seq-38",
+      "level": "N1",
+      "category": "句型",
+      "title": "Aにして · に妨びない · に準じ · にして～(ない)",
+      "summary": "",
+      "file": "clusters/n1-bb-seq-38.md",
+      "patterns": [
+        "Aにして",
+        "に妨びない",
+        "に準じ",
+        "に準じて",
+        "に準じる",
+        "にして"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n1-bb-seq-38-c1",
+          "label": "Aにして 接续：名＋にして",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-38-n2",
+          "label": "に妨びない：固定用法:「見るに忍びない」/惨不忍睹",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-38-n3",
+          "label": "に準じ：「準じる」可写作「準ずる」",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-38-n4",
+          "label": "にして～(ない)：汪意后项多用否定的表达",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n1-bb-seq-39",
+      "level": "N1",
+      "category": "句型",
+      "title": "にたえる · に即して · にたえない · に足りる",
+      "summary": "",
+      "file": "clusters/n1-bb-seq-39.md",
+      "patterns": [
+        "にたえる",
+        "に即して",
+        "に即した",
+        "に則して",
+        "に則した",
+        "にたえない",
+        "に足りる",
+        "に足る"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n1-bb-seq-39-n1",
+          "label": "にたえる：常用「見る」「聞く」「鑑賞する」「評価」「賞…",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-39-n2",
+          "label": "に即して：「～てに即して」后面后接动词、形容词、副词て…",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-39-n3",
+          "label": "にたえない：常用「見る」「聞く」等词",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-39-n4",
+          "label": "に足りる：常用「信頼」「満足」「推薦する」等词",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n1-bb-seq-40",
+      "level": "N1",
+      "category": "句型",
+      "title": "に足りない · に照らして · にとどまらず · に則って",
+      "summary": "",
+      "file": "clusters/n1-bb-seq-40.md",
+      "patterns": [
+        "に足りない",
+        "に足らない",
+        "に照らして",
+        "にとどまらず",
+        "に則って"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n1-bb-seq-40-n1",
+          "label": "に足りない：常用「入れる信頼する」「気にする」等词",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-40-n2",
+          "label": "に照らして：常用「憲法法律」「規則」「ルール」等表示规…",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-40-n3",
+          "label": "にとどまらず：常用表示范围、时间、区域的名词",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-40-c4",
+          "label": "に則って 接续：名＋に則って",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n1-bb-seq-41",
+      "level": "N1",
+      "category": "句型",
+      "title": "には無理がある · にひきかえ · にもほどがある · にも増して",
+      "summary": "",
+      "file": "clusters/n1-bb-seq-41.md",
+      "patterns": [
+        "には無理がある",
+        "にひきかえ",
+        "にひきかえて",
+        "にもほどがある",
+        "にも増して"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n1-bb-seq-41-n2",
+          "label": "にひきかえ：前后两项为对照性的人或事",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-41-n3",
+          "label": "にもほどがある：固定用法:.「冗談にもほどがある」/开…",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-41-n4",
+          "label": "にも増して：常用「AにもましてB」的形式，“比起A，B…",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n1-bb-seq-42",
+      "level": "N1",
+      "category": "句型",
+      "title": "の至りだ · の極みだ · のなんの · はおろか",
+      "summary": "",
+      "file": "clusters/n1-bb-seq-42.md",
+      "patterns": [
+        "の至りだ",
+        "の極みだ",
+        "のなんの",
+        "はおろか"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n1-bb-seq-42-n1",
+          "label": "の至りだ：固定用法.「光栄の至り」/元上的光乐.「若気…",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-42-n2",
+          "label": "の極みだ：固定用法:「疲労の極み」/极其疲芳.「遺憎の…",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-42-n3",
+          "label": "のなんの：汗方多川1来列举他人的负而言论",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-42-c4",
+          "label": "はおろか 接续：动词普通形＋の/名＋はおろか",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n1-bb-seq-43",
+      "level": "N1",
+      "category": "句型",
+      "title": "はさておき · 弾み · はそっちのけで · ばそれまでだ",
+      "summary": "",
+      "file": "clusters/n1-bb-seq-43.md",
+      "patterns": [
+        "はさておき",
+        "はさておいて",
+        "弾み",
+        "はそっちのけで",
+        "をそっちのけで",
+        "ばそれまでだ"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n1-bb-seq-43-n1",
+          "label": "はさておき：惯用表达「何はさておき/何はさておいて」/…",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-43-n2",
+          "label": "弾み：下旬型多用于句型,可以用「～弾みに/弾みで」的形式",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-43-n3",
+          "label": "はそっちのけで：「～はそっちのけで」中的「は」表示强调",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-43-n4",
+          "label": "ばそれまでだ：也可以用「～たらそれまでだ」的形式，意思…",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n1-bb-seq-44",
+      "level": "N1",
+      "category": "句型",
+      "title": "羽目になる · べからず · べく · べからざる",
+      "summary": "",
+      "file": "clusters/n1-bb-seq-44.md",
+      "patterns": [
+        "羽目になる",
+        "羽目に陥る",
+        "べからず",
+        "べく",
+        "べからざる"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n1-bb-seq-44-n1",
+          "label": "羽目になる：「～て羽目に陥る」「～羽目になる」在句子中…",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-44-n2",
+          "label": "べからず：多用于布告、招牌、告示牌、标语等",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-44-n3",
+          "label": "べく：「～べく」具能用在句中,表示目的",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-44-n4",
+          "label": "べからざる：「～べからざる」不能用在句末，只能作为定语…",
+          "is_exception": true
+        }
+      ]
+    },
+    {
+      "cluster_id": "n1-bb-seq-45",
+      "level": "N1",
+      "category": "句型",
+      "title": "べべくして · まじき · までして · までもなく",
+      "summary": "",
+      "file": "clusters/n1-bb-seq-45.md",
+      "patterns": [
+        "べべくして",
+        "まじき",
+        "までして",
+        "までもなく",
+        "までもない"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n1-bb-seq-45-n1",
+          "label": "べべくして：固定用法:「動辞書形＋べくして個動た形」,…",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-45-n2",
+          "label": "まじき：常用「～としてあるまじきこと」「～としてやるま…",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-45-n3",
+          "label": "までして：中既可以批判“为达目的不择手段?的行为,也可…",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-45-n4",
+          "label": "までもなく：「～までもなく」用在句末,后接动词、形容词…",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n1-bb-seq-46",
+      "level": "N1",
+      "category": "句型",
+      "title": "まみれ · めく · も顧みず · …も同然だ",
+      "summary": "",
+      "file": "clusters/n1-bb-seq-46.md",
+      "patterns": [
+        "まみれ",
+        "めく",
+        "も顧みず",
+        "を顧みず",
+        "…も同然だ",
+        "も同然の"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n1-bb-seq-46-n1",
+          "label": "まみれ：指物体表面沾满了什么东西的状态，多指脏的或者不…",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-46-n2",
+          "label": "めく：用在句中表示中表时用「～めいて」.作定语修饰名词…",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-46-n3",
+          "label": "も顧みず：固定用法:.「命を顧みず」/不願生命危阴.「…",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-46-n4",
+          "label": "…も同然だ：多用一些固定表达「～ても同然だ」用在句末.…",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n1-bb-seq-47",
+      "level": "N1",
+      "category": "句型",
+      "title": "ものを · や · 矢先に · やしない",
+      "summary": "",
+      "file": "clusters/n1-bb-seq-47.md",
+      "patterns": [
+        "ものを",
+        "や否や",
+        "矢先に",
+        "やしない",
+        "はしない"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n1-bb-seq-47-n1",
+          "label": "ものを：表示对已经发生的事情的一种不满、后悔、遗憾的情绪",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-47-n2",
+          "label": "や：类似的表达有「～が早いか」「～なり」「～たとたんに…",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-47-n3",
+          "label": "矢先に：该句型表示前后项间隔的时间较短，正要做某事刚完…",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-47-n4",
+          "label": "やしない：该句型用于强调否定的语气",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n1-bb-seq-48",
+      "level": "N1",
+      "category": "句型",
+      "title": "やれ～やれ～ · をおいて · を押して · を皮切りに(して)",
+      "summary": "",
+      "file": "clusters/n1-bb-seq-48.md",
+      "patterns": [
+        "やれ",
+        "をおいて",
+        "を押して",
+        "を押し切って",
+        "を皮切りに"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n1-bb-seq-48-n1",
+          "label": "やれ～やれ～：用于列举两个具有代表性的事物，后面进行综…",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-48-n2",
+          "label": "をおいて：前而常接续人名、地名等",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-48-n3",
+          "label": "を押して：既可表示积极的意思也可表示消极的意思",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-48-n4",
+          "label": "を皮切りに(して)：区别美似造法「～をはじめとして」/…",
+          "is_exception": true
+        }
+      ]
+    },
+    {
+      "cluster_id": "n1-bb-seq-49",
+      "level": "N1",
+      "category": "句型",
+      "title": "を機に · を禁じ得ない · を基ろにする · をなおざりにして",
+      "summary": "",
+      "file": "clusters/n1-bb-seq-49.md",
+      "patterns": [
+        "を機に",
+        "を禁じ得ない",
+        "を基ろにする",
+        "をなおざりにして"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n1-bb-seq-49-n1",
+          "label": "を機に：用法与「～を契機に」「～をきっかけに」相同",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-49-n2",
+          "label": "を禁じ得ない：常与「涙」「怒り」「同情」「戸惑い」等名…",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-49-n3",
+          "label": "を基ろにする：意思与「～を无视する相同",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-49-n4",
+          "label": "をなおざりにして：意思与「～をいいかげんにして」相同",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n1-bb-seq-50",
+      "level": "N1",
+      "category": "句型",
+      "title": "を控え · を踏まえ · を振り出しに · を経て",
+      "summary": "",
+      "file": "clusters/n1-bb-seq-50.md",
+      "patterns": [
+        "を控え",
+        "を控えて",
+        "を控えた",
+        "を踏まえ",
+        "を踏まえて",
+        "を振り出しに",
+        "を経て"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n1-bb-seq-50-n1",
+          "label": "を控え：王意①前面常用表示日妇可的名词",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-50-n2",
+          "label": "を踏まえ：常与「現状」「実情」「状況」等词一起使用",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-50-c3",
+          "label": "を振り出しに 接续：名＋を振り出しに",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-50-n4",
+          "label": "を経て：常与表示地点、途径、流程的名词一起使用",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n1-bb-seq-51",
+      "level": "N1",
+      "category": "句型",
+      "title": "をもって · をものともせずに · をもって · をよそに",
+      "summary": "",
+      "file": "clusters/n1-bb-seq-51.md",
+      "patterns": [
+        "をもって",
+        "をもちまして",
+        "をものともせずに",
+        "をよそに"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n1-bb-seq-51-n1",
+          "label": "をもって：汪惫①月l于寒暄等比较正式的场合",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-51-n2",
+          "label": "をものともせずに：王意该句型多表示积极的意思",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-51-n3",
+          "label": "をもって：也可以用「～をもってすれば」/廷借………的括…",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-51-n4",
+          "label": "をよそに：多表示消极的意思",
+          "is_exception": false
+        }
+      ]
+    },
+    {
+      "cluster_id": "n1-bb-seq-52",
+      "level": "N1",
+      "category": "句型",
+      "title": "んがため(に) · んじゃなかった · んだって",
+      "summary": "",
+      "file": "clusters/n1-bb-seq-52.md",
+      "patterns": [
+        "んがため",
+        "んがための",
+        "んじゃなかった",
+        "んだって",
+        "んですって"
+      ],
+      "search_regex": "",
+      "sub_items": [
+        {
+          "id": "n1-bb-seq-52-n1",
+          "label": "んがため(に)：「～んがために」捕面接续助词、形容词、…",
+          "is_exception": false
+        },
+        {
+          "id": "n1-bb-seq-52-n2",
+          "label": "んじゃなかった：该句型多用于口语中，对已经发生的事情表…",
+          "is_exception": true
+        },
+        {
+          "id": "n1-bb-seq-52-n3",
+          "label": "んだって：「～だって」用于同辈之间或者对下非所讲的笑!…",
+          "is_exception": false
+        }
+      ]
+    }
+  ]
+}

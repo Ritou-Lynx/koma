@@ -40,7 +40,18 @@
 
 ## 快速开始
 
-### 环境要求
+### 下载 Windows 安装包（推荐）
+
+从 [GitHub Releases](https://github.com/Ritou-Lynx/koma/releases) 下载最新 `Koma-Setup-x.y.z.exe`，双击安装即可（安装到当前用户目录，无需管理员权限，也无需预装 Python / Node.js）。
+
+1. 启动 **Koma**，首次打开右上角 **设置**：配置 AI 通道或 OpenAI 兼容 API Key（不配置仍可离线播放、分词、看字幕、跟读与复习），并可按需设置剧库目录。
+2. 在来源页切换到「本地路径」直接粘贴视频路径（如 `F:\剧库\EP01.mkv`），或把视频放进剧库目录后在列表中选择即可开始。
+3. 无字幕视频首次转写会自动下载 `faster-whisper` `small` 模型（约 460 MB，走 `hf-mirror.com`，需联网一次）。
+4. 个人学习数据（生词本、闪卡、笔记、缓存）保存在安装目录的 `backend\.data\` 与视频旁的 `.echo.cache.json`，升级/卸载不会自动删除。
+
+> 安装包由 GitHub Actions 自动构建：推送 `v*` 标签会运行 `.github/workflows/release.yml`，打包脚本位于 `packaging/`（`build_payload.ps1` + `Koma.iss`），也可手动触发 `workflow_dispatch` 仅产出测试安装包。
+
+### 环境要求（源码运行）
 - **Python** `3.11+`（推荐 `3.12`）
 - **Node.js** `20+`
 

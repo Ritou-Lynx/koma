@@ -45,6 +45,9 @@ import-design/
 ui-design-draft/
 *.zip
 
+# Release build staging (payload, downloaded toolchain, installer output)
+build/
+
 # OS & editor metadata
 .DS_Store
 ._*

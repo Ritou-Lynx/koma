@@ -42,6 +42,56 @@ def _is_port_open(host: str, port: int) -> bool:
         return False
 
 
+def _is_koma_server(port: int) -> bool:
+    import json
+    import urllib.request
+
+    try:
+        with urllib.request.urlopen(f"http://127.0.0.1:{port}/api/health", timeout=1.0) as resp:
+            payload = json.loads(resp.read().decode("utf-8"))
+        return isinstance(payload, dict) and payload.get("status") == "ok" and "media_root" in payload
+    except Exception:
+        return False
+
+
+def _pick_free_port(preferred: int) -> int:
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
+        sock.bind(("127.0.0.1", 0))
+        return int(sock.getsockname()[1])
+
+
+def _ensure_runtime_entrypoints() -> None:
+    """Regenerate bundled runtime console-script launchers if the install path changed."""
+    runtime_dir = ROOT_DIR / "runtime" / "python"
+    fixer = ROOT_DIR / "packaging" / "fix_entrypoints.py"
+    if not runtime_dir.is_dir() or not fixer.is_file():
+        return
+    marker = runtime_dir / ".entrypoints_python"
+    current = str(Path(sys.executable).resolve())
+    try:
+        if marker.is_file() and marker.read_text(encoding="utf-8").strip() == current:
+            return
+        import subprocess
+
+        creationflags = getattr(subprocess, "CREATE_NO_WINDOW", 0) if os.name == "nt" else 0
+        proc = subprocess.run(
+            [sys.executable, str(fixer), str(runtime_dir)],
+            capture_output=True,
+            text=True,
+            timeout=180,
+            creationflags=creationflags,
+        )
+        if proc.returncode != 0:
+            with open(LOG_FILE, "a", encoding="utf-8") as f:
+                f.write(f"[entrypoints] failed: {proc.stdout}\n{proc.stderr}\n")
+    except Exception as exc:
+        try:
+            with open(LOG_FILE, "a", encoding="utf-8") as f:
+                f.write(f"[entrypoints] error: {exc}\n")
+        except OSError:
+            pass
+
+
 def _set_windows_appid() -> None:
     """Set explicit AppUserModelID so Windows taskbar uses Koma's own icon instead of Python's."""
     if os.name == "nt":
@@ -146,7 +196,7 @@ class DesktopBridge:
 def _show_error_dialog(msg: str) -> None:
     if os.name == "nt":
         try:
-            ctypes.windll.user32.MessageBoxW(0, msg, "回声 Echo 启动失败", 0x10)
+            ctypes.windll.user32.MessageBoxW(0, msg, "Koma 启动失败", 0x10)
         except Exception:
             pass
 
@@ -154,10 +204,16 @@ def _show_error_dialog(msg: str) -> None:
 def main() -> None:
     _ensure_stdio()
     _set_windows_appid()
+    _ensure_runtime_entrypoints()
     os.chdir(ROOT_DIR)
 
     port = int(os.getenv("ECHO_PORT", "8000"))
     server_holder = []
+
+    if _is_port_open("127.0.0.1", port) and not _is_koma_server(port):
+        # Another program is using the preferred port; pick an ephemeral one.
+        port = _pick_free_port(port)
+        os.environ["ECHO_PORT"] = str(port)
 
     if not _is_port_open("127.0.0.1", port):
         import uvicorn
