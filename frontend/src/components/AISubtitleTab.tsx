@@ -214,7 +214,7 @@ export function RecognizeStep({ onDone }: { onDone: () => void }) {
                   setPath(v);
                   touch();
                 }}
-                placeholder="本地视频路径，如 E:\剧库\樱兰高校男公关部\EP22.mp4"
+                placeholder="本地视频路径，如 F:\剧库\樱兰高校男公关部\EP22.mp4"
                 ariaLabel="视频路径"
                 invalid={!!cleanVideoPath && !pathOk}
                 disabled={busy}

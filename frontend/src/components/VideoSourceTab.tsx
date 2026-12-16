@@ -317,7 +317,7 @@ export function OpenNewSource({ onDone }: { onDone: () => void }) {
       return;
     }
 
-    setError("请输入本地视频路径（如 E:\\剧库\\EP01.mkv），或 Bilibili / YouTube 链接");
+    setError("请输入本地视频路径（如 F:\\剧库\\EP01.mkv），或 Bilibili / YouTube 链接");
   };
 
   const activeSubChipName = subFile
@@ -601,7 +601,7 @@ export function OpenNewSource({ onDone }: { onDone: () => void }) {
                       setSubPathDraft(v);
                       setSubError(null);
                     }}
-                    placeholder="字幕路径，如 E:\剧库\EP22.ja.srt"
+                    placeholder="字幕路径，如 F:\剧库\EP22.ja.srt"
                     ariaLabel="字幕路径"
                     invalid={!!subError}
                     disabled={loading}

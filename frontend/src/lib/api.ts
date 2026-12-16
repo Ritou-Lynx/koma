@@ -8,6 +8,7 @@ import type {
   AskAIRequest,
   BatchUrlSourceRequest,
   BookmarkItem,
+  BrowseDirsResponse,
   CanonicalFormResponse,
   ChatMessageItem,
   CreateArticleRequest,
@@ -24,6 +25,7 @@ import type {
   KnowledgeNoteItem,
   Language,
   LoadSessionRequest,
+  MediaRootInspection,
   ProposeCuePatchResponse,
   RecomputeCueRequest,
   RecomputeCueResponse,
@@ -581,6 +583,18 @@ export const echoApi = {
       method: "PUT",
       body: JSON.stringify(payload),
     });
+  },
+
+  inspectMediaRoot(path: string): Promise<MediaRootInspection> {
+    return requestJson<MediaRootInspection>(
+      `/api/settings/media-root/inspect?path=${encodeURIComponent(path)}`,
+    );
+  },
+
+  browseDirs(path = ""): Promise<BrowseDirsResponse> {
+    return requestJson<BrowseDirsResponse>(
+      `/api/settings/browse?path=${encodeURIComponent(path)}`,
+    );
   },
 
   testAiChannel(provider?: string): Promise<TestChannelResponse> {

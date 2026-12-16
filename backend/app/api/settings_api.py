@@ -9,10 +9,11 @@ import subprocess
 import time
 from pathlib import Path
 
-from fastapi import APIRouter
+from fastapi import APIRouter, Query
 
 from app.ai.router import ai_router
 from app.config import WORKSPACE_ROOT, settings
+from app.media.pipeline import VIDEO_EXTENSIONS
 from app.schemas import (
     AppSettingsPayload,
     AppSettingsResponse,
@@ -213,9 +214,174 @@ def _write_env_updates(updates: dict[str, str]) -> Path:
     return env_path
 
 
+_INSPECT_MAX_FILES = 40000
+_COMPANION_CACHE_SUFFIX = ".echo.cache.json"
+
+
+def _resolve_user_dir(raw: str) -> Path:
+    """Resolve a user-typed directory (supports ~, %VAR%, and workspace-relative paths)."""
+    text = (raw or "").strip().strip('"').strip("'")
+    expanded = os.path.expandvars(os.path.expanduser(text))
+    candidate = Path(expanded)
+    if not candidate.is_absolute():
+        candidate = WORKSPACE_ROOT / expanded
+    try:
+        return candidate.resolve()
+    except OSError:
+        return candidate
+
+
+def _inspect_media_root(raw: str) -> dict[str, object]:
+    """Report whether a candidate library root is usable, plus video / cache counts."""
+    text = (raw or "").strip()
+    if not text:
+        return {
+            "path": "",
+            "resolved": "",
+            "exists": False,
+            "is_dir": False,
+            "video_count": 0,
+            "cache_count": 0,
+            "series": [],
+            "truncated": False,
+            "error": "请填写剧库目录路径",
+        }
+
+    resolved = _resolve_user_dir(text)
+    exists = resolved.exists()
+    is_dir = exists and resolved.is_dir()
+    video_count = 0
+    cache_count = 0
+    series: list[str] = []
+    truncated = False
+    error = ""
+
+    if not exists:
+        error = "目录不存在（请检查盘符与拼写）"
+    elif not is_dir:
+        error = "这是一个文件，请填写文件夹路径"
+    else:
+        scanned = 0
+        try:
+            for dirpath, dirnames, filenames in os.walk(resolved):
+                dirnames[:] = [d for d in dirnames if not d.startswith(".")]
+                for fname in filenames:
+                    scanned += 1
+                    if scanned > _INSPECT_MAX_FILES:
+                        truncated = True
+                        break
+                    lower = fname.lower()
+                    if lower.endswith(_COMPANION_CACHE_SUFFIX):
+                        cache_count += 1
+                    elif Path(fname).suffix.lower() in VIDEO_EXTENSIONS:
+                        video_count += 1
+                        rel_parts = Path(dirpath, fname).relative_to(resolved).parts
+                        if len(rel_parts) > 1 and rel_parts[0] not in series and len(series) < 8:
+                            series.append(rel_parts[0])
+                if truncated:
+                    break
+        except OSError as exc:
+            error = f"读取目录失败：{exc}"
+
+    return {
+        "path": text,
+        "resolved": str(resolved),
+        "exists": exists,
+        "is_dir": is_dir,
+        "video_count": video_count,
+        "cache_count": cache_count,
+        "series": series,
+        "truncated": truncated,
+        "error": error,
+    }
+
+
+def _list_dirs(raw: str) -> dict[str, object]:
+    """List sub-directories (or drives when path is empty) for the in-app folder picker."""
+    text = (raw or "").strip()
+    if not text:
+        roots: list[dict[str, str]] = []
+        if os.name == "nt":
+            for letter in "ABCDEFGHIJKLMNOPQRSTUVWXYZ":
+                drive_root = Path(f"{letter}:\\")
+                try:
+                    if drive_root.exists():
+                        roots.append({"name": f"{letter}:", "path": f"{letter}:\\"})
+                except OSError:
+                    continue
+        else:
+            roots.append({"name": "/", "path": "/"})
+        return {
+            "path": "",
+            "parent": None,
+            "dirs": roots,
+            "is_root": True,
+            "error": "",
+        }
+
+    resolved = _resolve_user_dir(text)
+    if not resolved.exists():
+        return {
+            "path": str(resolved),
+            "parent": None,
+            "dirs": [],
+            "is_root": False,
+            "error": "目录不存在",
+        }
+    if not resolved.is_dir():
+        return {
+            "path": str(resolved),
+            "parent": None,
+            "dirs": [],
+            "is_root": False,
+            "error": "这不是文件夹",
+        }
+
+    dirs: list[dict[str, str]] = []
+    try:
+        for entry in sorted(resolved.iterdir(), key=lambda p: p.name.lower()):
+            try:
+                if entry.name.startswith(".") or not entry.is_dir():
+                    continue
+            except OSError:
+                continue
+            dirs.append({"name": entry.name, "path": str(entry)})
+            if len(dirs) >= 500:
+                break
+    except OSError as exc:
+        return {
+            "path": str(resolved),
+            "parent": None,
+            "dirs": [],
+            "is_root": False,
+            "error": f"读取目录失败：{exc}",
+        }
+
+    parent = str(resolved.parent) if resolved.parent != resolved else None
+    return {
+        "path": str(resolved),
+        "parent": parent,
+        "dirs": dirs,
+        "is_root": False,
+        "error": "",
+    }
+
+
 @router.get("", response_model=AppSettingsResponse)
 async def get_settings() -> AppSettingsResponse:
     return _build_settings_response()
+
+
+@router.get("/media-root/inspect")
+async def inspect_media_root(path: str = Query(default="")) -> dict[str, object]:
+    """Validate a candidate library root before the user saves it."""
+    return _inspect_media_root(path)
+
+
+@router.get("/browse")
+async def browse_directories(path: str = Query(default="")) -> dict[str, object]:
+    """Directory listing used by the in-app folder picker."""
+    return _list_dirs(path)
 
 
 @router.put("", response_model=AppSettingsResponse)

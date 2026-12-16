@@ -681,11 +681,6 @@ export function ReadingPanel() {
                   <span className="tracking-normal">{lookup.pos}</span>
                 </>
               )}
-              {hasLemma && (
-                <span className="rounded-full border border-primary/35 bg-primary/10 px-2 py-0.5 text-[10px] tracking-normal text-primary">
-                  收藏原型「{lemma}」
-                </span>
-              )}
             </div>
 
             <div className="mt-1 flex flex-wrap items-baseline gap-2.5">
@@ -732,11 +727,7 @@ export function ReadingPanel() {
           </ToolButton>
           <ToolButton
             label={
-              marked
-                ? `取消收藏「${existingBm?.surface}」`
-                : hasLemma
-                  ? `收藏原型「${lemma}」`
-                  : "标为生词"
+              marked ? `取消收藏「${existingBm?.surface}」` : "标为生词"
             }
             pressed={marked}
             onClick={handleWordBookmark}

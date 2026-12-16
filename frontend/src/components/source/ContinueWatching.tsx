@@ -19,6 +19,7 @@ export function ContinueWatching({ onDone }: { onDone: () => void }) {
   const openRecentSession = useSession((s) => s.openRecentSession);
   const openLibraryItem = useSession((s) => s.openLibraryItem);
   const deleteSessionItem = useSession((s) => s.deleteSessionItem);
+  const setOpen = useSession((s) => s.setOpen);
 
   const [view, setView] = useState<View>(
     recentSessions.length > 0 ? "recent" : "library",
@@ -180,6 +181,15 @@ export function ContinueWatching({ onDone }: { onDone: () => void }) {
               }}
             >
               清除筛选
+            </GhostButton>
+          )}
+          {!hasFilter && view === "library" && (
+            <GhostButton
+              ocid="source.change_media_root.button"
+              className="text-foreground"
+              onClick={() => setOpen("settingsOpen", true)}
+            >
+              更改剧库目录
             </GhostButton>
           )}
         </div>

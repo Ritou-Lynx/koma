@@ -121,6 +121,21 @@ def test_encoding_fallbacks_gb18030_and_cp932() -> None:
     assert cues[0].translation == "学习语言时每一步都算数。"
 
 
+def test_echo_srt_preserves_kanji_only_dialogue_and_translation(tmp_path: Path) -> None:
+    raw = "1\n00:00:01,000 --> 00:00:02,000\n御意。\n遵命。\n"
+    companion = tmp_path / "example.echo.srt"
+    companion.write_text(raw, encoding="utf-8")
+
+    cues, language = parse_subtitle_file(companion)
+    assert language == "ja"
+    assert [(cue.text, cue.translation) for cue in cues] == [("御意。", "遵命。")]
+
+    regular = tmp_path / "example.srt"
+    regular.write_text(raw, encoding="utf-8")
+    cues, _ = parse_subtitle_file(regular)
+    assert [(cue.text, cue.translation) for cue in cues] == [("御意。遵命。", "")]
+
+
 def test_srt_vtt_lrc_parsing_and_language_detection() -> None:
     # 1. SRT (English + Chinese in both EN-top and ZH-top orders)
     srt_cues, srt_lang = parse_subtitle_file(FIXTURES_DIR / "sample_english.srt")

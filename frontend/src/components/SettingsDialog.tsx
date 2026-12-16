@@ -13,7 +13,12 @@ import {
 import { echoApi } from "@/lib/api";
 import { cn } from "@/lib/utils";
 import { useSession } from "@/store/useSession";
-import type { AppSettingsPayload, AppSettingsResponse } from "@/types/echo";
+import type {
+  AppSettingsPayload,
+  AppSettingsResponse,
+  BrowseDirsResponse,
+  MediaRootInspection,
+} from "@/types/echo";
 import {
   Check,
   ChevronDown,
@@ -21,6 +26,8 @@ import {
   CircleAlert,
   CircleCheck,
   Copy,
+  Folder,
+  FolderOpen,
   Loader2,
   Play,
   Smartphone,
@@ -157,6 +164,57 @@ function SettingsBody({ onClose }: { onClose: () => void }) {
   const [sessdataDraft, setSessdataDraft] = useState("");
   const [editingSessdata, setEditingSessdata] = useState(false);
 
+  // 剧库目录：实时校验 + 内置文件夹选择器
+  const [mediaCheck, setMediaCheck] = useState<MediaRootInspection | null>(null);
+  const [checkingMedia, setCheckingMedia] = useState(false);
+  const [pickerOpen, setPickerOpen] = useState(false);
+  const [pickerData, setPickerData] = useState<BrowseDirsResponse | null>(null);
+  const [pickerLoading, setPickerLoading] = useState(false);
+
+  useEffect(() => {
+    const target = form.media_root.trim();
+    if (!target) {
+      setMediaCheck(null);
+      setCheckingMedia(false);
+      return;
+    }
+    let cancelled = false;
+    setCheckingMedia(true);
+    const timer = window.setTimeout(() => {
+      echoApi
+        .inspectMediaRoot(target)
+        .then((res) => {
+          if (!cancelled) setMediaCheck(res);
+        })
+        .catch(() => {
+          if (!cancelled) setMediaCheck(null);
+        })
+        .finally(() => {
+          if (!cancelled) setCheckingMedia(false);
+        });
+    }, 450);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
+  }, [form.media_root]);
+
+  const loadPicker = async (path: string) => {
+    setPickerLoading(true);
+    try {
+      setPickerData(await echoApi.browseDirs(path));
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "读取目录失败");
+    } finally {
+      setPickerLoading(false);
+    }
+  };
+
+  const openPicker = () => {
+    setPickerOpen(true);
+    void loadPicker(form.media_root.trim());
+  };
+
   useEffect(() => {
     let cancelled = false;
     setLoading(true);
@@ -231,6 +289,9 @@ function SettingsBody({ onClose }: { onClose: () => void }) {
       setSessdataDraft("");
       void refreshCatalog();
       toast.success("已保存");
+      if (mediaCheck && (mediaCheck.error || !mediaCheck.is_dir)) {
+        toast.warning("剧库目录当前不可用，剧库列表会是空的");
+      }
       onClose();
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "保存失败");
@@ -559,21 +620,60 @@ function SettingsBody({ onClose }: { onClose: () => void }) {
           <section className="space-y-3 seam-t pt-5">
             <h3 className="text-xs font-medium text-foreground">目录与同步</h3>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <div className="space-y-1.5">
+              <div className="space-y-1.5 sm:col-span-2">
                 <FieldLabel
                   label="剧库目录"
-                  tip="扫描本地视频与 .echo.cache.json 缓存的根目录"
+                  tip="扫描本地视频与 .echo.cache.json 缓存的根目录，随时可以改成别的盘或别的文件夹"
                 />
-                <input
-                  type="text"
-                  value={form.media_root}
-                  onChange={(e) =>
-                    setForm((f) => ({ ...f, media_root: e.target.value }))
-                  }
-                  placeholder="E:/剧库"
-                  className={INPUT_CLS}
-                  data-ocid="settings.media_root.input"
-                />
+                <div className="flex items-center gap-2">
+                  <input
+                    type="text"
+                    value={form.media_root}
+                    onChange={(e) =>
+                      setForm((f) => ({ ...f, media_root: e.target.value }))
+                    }
+                    placeholder="如 F:/剧库"
+                    className={INPUT_CLS}
+                    data-ocid="settings.media_root.input"
+                  />
+                  <button
+                    type="button"
+                    onClick={openPicker}
+                    data-ocid="settings.media_root.browse.button"
+                    className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-md border bg-secondary px-3 text-xs text-foreground transition-smooth hover:bg-muted"
+                  >
+                    <FolderOpen className="size-3.5 text-primary" />
+                    <span>浏览…</span>
+                  </button>
+                </div>
+                {checkingMedia ? (
+                  <p className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
+                    <Loader2 className="size-3 animate-spin" aria-hidden />
+                    正在检查该目录…
+                  </p>
+                ) : mediaCheck ? (
+                  mediaCheck.error ? (
+                    <p
+                      className="text-[11px] text-destructive"
+                      data-ocid="settings.media_root.error"
+                    >
+                      {mediaCheck.error}
+                    </p>
+                  ) : mediaCheck.video_count === 0 ? (
+                    <p className="text-[11px] text-muted-foreground">
+                      目录存在，但里面没有视频文件（可以再往下一层选）
+                    </p>
+                  ) : (
+                    <p
+                      className="text-[11px] text-primary"
+                      data-ocid="settings.media_root.status"
+                    >
+                      找到 {mediaCheck.video_count} 个视频 ·{" "}
+                      {mediaCheck.cache_count} 个已带精读缓存
+                      {mediaCheck.truncated ? "（目录很大，仅统计了一部分）" : ""}
+                    </p>
+                  )
+                ) : null}
               </div>
               <div className="space-y-1.5">
                 <FieldLabel
@@ -819,6 +919,103 @@ function SettingsBody({ onClose }: { onClose: () => void }) {
           <span>保存</span>
         </button>
       </footer>
+
+      {/* 剧库目录：内置文件夹选择器（不依赖系统弹窗，浏览器 / iPad 也能用） */}
+      <Dialog open={pickerOpen} onOpenChange={setPickerOpen}>
+        <DialogContent
+          showCloseButton={false}
+          className="source-dialog flex h-[min(460px,80vh)] max-w-md flex-col gap-0 overflow-hidden border-0 p-0"
+          data-ocid="settings.media_root_picker.dialog"
+        >
+          <header className="flex h-12 shrink-0 items-center justify-between seam-b px-4">
+            <DialogTitle className="font-display text-sm font-medium text-foreground">
+              选择剧库目录
+            </DialogTitle>
+            <DialogDescription className="sr-only">
+              浏览本机文件夹，选中后设为剧库根目录
+            </DialogDescription>
+            <DialogClose
+              className="grid size-7 place-items-center rounded-md text-muted-foreground transition-smooth hover:bg-muted hover:text-foreground"
+              aria-label="关闭"
+              data-ocid="settings.media_root_picker.close_button"
+            >
+              <X className="size-4" />
+            </DialogClose>
+          </header>
+
+          <div className="flex items-center gap-2 px-4 py-2">
+            <button
+              type="button"
+              disabled={!pickerData?.parent || pickerLoading}
+              onClick={() => void loadPicker(pickerData?.parent ?? "")}
+              data-ocid="settings.media_root_picker.up.button"
+              className="h-7 shrink-0 rounded-md bg-secondary px-2.5 text-xs text-foreground transition-smooth hover:bg-muted disabled:opacity-45"
+            >
+              上一级
+            </button>
+            <span className="min-w-0 flex-1 truncate font-mono text-[11px] text-muted-foreground">
+              {pickerData?.path || "此电脑"}
+            </span>
+          </div>
+
+          <div className="min-h-0 flex-1 overflow-y-auto scrollbar-thin px-2 pb-2">
+            {pickerLoading ? (
+              <div className="flex items-center justify-center gap-2 py-8 text-xs text-muted-foreground">
+                <Loader2 className="size-3.5 animate-spin text-primary" />
+                正在读取目录…
+              </div>
+            ) : pickerData?.error ? (
+              <p className="px-2 py-8 text-center text-xs text-destructive">
+                {pickerData.error}
+              </p>
+            ) : pickerData && pickerData.dirs.length > 0 ? (
+              <ul className="space-y-0.5">
+                {pickerData.dirs.map((d, i) => (
+                  <li key={d.path}>
+                    <button
+                      type="button"
+                      onClick={() => void loadPicker(d.path)}
+                      data-ocid={`settings.media_root_picker.dir.${i}`}
+                      className="flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-xs text-foreground transition-smooth hover:bg-muted"
+                    >
+                      <Folder className="size-3.5 shrink-0 text-muted-foreground" />
+                      <span className="min-w-0 truncate">{d.name}</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="px-2 py-8 text-center text-xs text-muted-foreground">
+                这里没有子文件夹，可以直接选用当前目录
+              </p>
+            )}
+          </div>
+
+          <footer className="flex h-12 shrink-0 items-center justify-end gap-2 seam-t px-4">
+            <button
+              type="button"
+              onClick={() => setPickerOpen(false)}
+              className="h-8 rounded-md px-3 text-xs text-muted-foreground transition-smooth hover:bg-muted hover:text-foreground"
+            >
+              取消
+            </button>
+            <button
+              type="button"
+              disabled={!pickerData?.path || pickerLoading}
+              onClick={() => {
+                const picked = pickerData?.path ?? "";
+                if (!picked) return;
+                setForm((f) => ({ ...f, media_root: picked }));
+                setPickerOpen(false);
+              }}
+              data-ocid="settings.media_root_picker.select.button"
+              className="inline-flex h-8 items-center gap-1.5 rounded-md bg-primary px-4 text-xs font-medium text-primary-foreground transition-smooth hover:opacity-90 disabled:opacity-50"
+            >
+              设为剧库目录
+            </button>
+          </footer>
+        </DialogContent>
+      </Dialog>
     </>
   );
 }

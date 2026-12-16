@@ -276,7 +276,7 @@ export function SubtitleStep({ onDone }: { onDone: () => void }) {
                   setPath(v);
                   touch();
                 }}
-                placeholder="E:\剧库\樱兰高校男公关部\EP22.ja.srt"
+                placeholder="F:\剧库\樱兰高校男公关部\EP22.ja.srt"
                 ariaLabel="字幕路径"
                 invalid={!!cleanPath && !pathOk}
                 disabled={busy}

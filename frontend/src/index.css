@@ -242,6 +242,20 @@
   }
   html {
     color-scheme: light;
+    --safe-top-inset: env(safe-area-inset-top, 0px);
+    --safe-bottom-inset: env(safe-area-inset-bottom, 0px);
+    --safe-left-inset: env(safe-area-inset-left, 0px);
+    --safe-right-inset: env(safe-area-inset-right, 0px);
+  }
+  /* iPadOS / iOS Home Screen Web App & Windowed Mode: reserve a dedicated top window-bar strip
+     so system status & top-right blurred window controls never block TopBar buttons */
+  html.ios-standalone {
+    --safe-top-inset: max(calc(env(safe-area-inset-top, 0px) + 16px), 42px);
+  }
+  @media (display-mode: standalone), (display-mode: window-controls-overlay) {
+    html.apple-touch {
+      --safe-top-inset: max(calc(env(safe-area-inset-top, 0px) + 16px), 42px);
+    }
   }
   html.dark {
     color-scheme: dark;
@@ -281,6 +295,15 @@
   }
   .bg-stage {
     background-color: oklch(var(--stage));
+  }
+  .app-viewport {
+    padding-top: var(--safe-top-inset, 0px);
+    padding-bottom: var(--safe-bottom-inset, 0px);
+    padding-left: var(--safe-left-inset, 0px);
+    padding-right: var(--safe-right-inset, 0px);
+  }
+  .safe-top-pad {
+    padding-top: var(--safe-top-inset, 0px);
   }
   .tabular {
     font-variant-numeric: tabular-nums;

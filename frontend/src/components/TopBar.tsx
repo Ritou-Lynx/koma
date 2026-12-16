@@ -7,7 +7,6 @@ import { cn } from "@/lib/utils";
 import { useSession } from "@/store/useSession";
 import {
   BookOpen,
-  BookOpenText,
   Bookmark,
   Check,
   ChevronDown,
@@ -16,6 +15,7 @@ import {
   Languages,
   Loader2,
   Moon,
+  Newspaper,
   Settings,
   Sparkles,
   Sun,
@@ -340,13 +340,13 @@ export function TopBar() {
 
         <button
           type="button"
-          aria-label="文章精读"
-          title="文章精读"
+          aria-label="短文精读"
+          title="短文精读"
           data-ocid="topbar.article.open_modal_button"
           onClick={() => openSourceDialog("article")}
           className="flex size-8 items-center justify-center rounded-md text-muted-foreground transition-smooth hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
         >
-          <BookOpenText className="size-4" />
+          <Newspaper className="size-4" />
         </button>
 
         <button

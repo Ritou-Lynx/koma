@@ -12,6 +12,7 @@ import {
   BookmarkPlus,
   Check,
   Loader2,
+  MessageCircle,
   PanelRightClose,
   Trash2,
   Undo2,
@@ -47,7 +48,13 @@ function CtxRow({
   );
 }
 
-export function AIDrawer({ overlayMode = false }: { overlayMode?: boolean }) {
+export function AIDrawer({
+  overlayMode = false,
+  embedded = false,
+}: {
+  overlayMode?: boolean;
+  embedded?: boolean;
+}) {
   const open = useSession((s) => s.aiOpen);
   const setOpen = useSession((s) => s.setOpen);
   const sessionId = useSession((s) => s.sessionId);
@@ -132,7 +139,7 @@ export function AIDrawer({ overlayMode = false }: { overlayMode?: boolean }) {
 
   // Focus & move cursor to end whenever user clicks "向 AI 追问此词/短语"
   useEffect(() => {
-    if (!open || aiFocusNonce === 0) return;
+    if ((!embedded && !open) || aiFocusNonce === 0) return;
     const timer = window.setTimeout(() => {
       const el = inputRef.current;
       if (!el) return;
@@ -141,13 +148,13 @@ export function AIDrawer({ overlayMode = false }: { overlayMode?: boolean }) {
       el.setSelectionRange(len, len);
     }, 20);
     return () => window.clearTimeout(timer);
-  }, [aiFocusNonce, open]);
+  }, [aiFocusNonce, open, embedded]);
 
   useEffect(() => {
     setNoteTrimOpen(false);
   }, [threadKey]);
 
-  if (!open) return null;
+  if (!embedded && !open) return null;
 
   const send = (q: string) => {
     const text = q.trim();
@@ -158,77 +165,96 @@ export function AIDrawer({ overlayMode = false }: { overlayMode?: boolean }) {
   return (
     <aside
       className={cn(
-        "panel-surface seam-l flex w-[320px] shrink-0 flex-col animate-slide-in-right dark:bg-popover",
-        overlayMode ? "h-full shadow-elevated" : "dark:shadow-elevated",
+        embedded
+          ? "relative flex h-full w-full min-w-0 flex-col bg-card"
+          : "panel-surface seam-l flex w-[320px] shrink-0 flex-col animate-slide-in-right dark:bg-popover",
+        !embedded && (overlayMode ? "h-full shadow-elevated" : "dark:shadow-elevated"),
       )}
       aria-label="提问面板"
       data-ocid="ai.panel"
     >
-      {/* Header with optional Clear Thread button & Collapse button */}
-      <header className="flex h-10 shrink-0 items-center justify-between seam-b px-3">
-        {cue && thread.length > 0 ? (
-          <button
-            type="button"
-            disabled={isStreaming}
-            data-ocid="ai.clear_thread.button"
-            onClick={() => clearCueDiscussion(cue.index)}
-            title="清空本句的历史对话记录"
-            className="inline-flex h-7 items-center gap-1 rounded-md px-2 text-[11px] text-muted-foreground transition-smooth hover:bg-secondary hover:text-destructive disabled:opacity-40"
-          >
-            <Trash2 className="size-3.5" />
-            <span>清空对话</span>
-          </button>
-        ) : (
-          <span />
-        )}
-        <button
-          type="button"
-          aria-label="收起面板"
-          data-ocid="ai.collapse.button"
-          onClick={() => setOpen("aiOpen", false)}
-          className="flex size-7 items-center justify-center rounded-md text-muted-foreground transition-smooth hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+      {/* Subtle bubble icon mark in embedded mode (no solid header bar) */}
+      {embedded && (
+        <div
+          aria-hidden
+          className="pointer-events-none absolute left-4 top-3 z-10 flex items-center text-muted-foreground/55"
         >
-          <PanelRightClose className="size-4" />
-        </button>
-      </header>
-
-      {/* Context preview */}
-      <div
-        className="space-y-1.5 seam-b px-4 py-3"
-        data-ocid="ai.context.section"
-      >
-        <div className="mb-2 flex items-center gap-1.5">
-          <span className="rounded-sm border px-1.5 py-0.5 font-mono text-[10px] tabular text-foreground">
-            {formatTime(t)}
-          </span>
-          {selectedSurface && (
+          <MessageCircle className="size-3.5" />
+        </div>
+      )}
+      {/* Header & Video Context: rendered ONLY in standalone video drawer, completely omitted in embedded Article Mode */}
+      {!embedded && (
+        <>
+          <header className="flex h-10 shrink-0 items-center justify-between seam-b px-3">
+            {cue && thread.length > 0 ? (
+              <button
+                type="button"
+                disabled={isStreaming}
+                data-ocid="ai.clear_thread.button"
+                onClick={() => clearCueDiscussion(cue.index)}
+                title="清空本句的历史对话记录"
+                className="inline-flex h-7 items-center gap-1 rounded-md px-2 text-[11px] text-muted-foreground transition-smooth hover:bg-secondary hover:text-destructive disabled:opacity-40"
+              >
+                <Trash2 className="size-3.5" />
+                <span>清空对话</span>
+              </button>
+            ) : (
+              <span />
+            )}
             <button
               type="button"
-              lang={data.language}
-              onClick={clearSelection}
-              title="点击取消词条限定，改为追问整句"
-              className="inline-flex min-w-0 items-center gap-1 rounded-sm border px-1.5 py-0.5 font-mono text-[10px] text-foreground transition-smooth hover:bg-secondary"
-              data-ocid="ai.context.selection"
+              aria-label="收起面板"
+              data-ocid="ai.collapse.button"
+              onClick={() => setOpen("aiOpen", false)}
+              className="flex size-7 items-center justify-center rounded-md text-muted-foreground transition-smooth hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
             >
-              <span className="truncate">「{selectedSurface}」</span>
-              <X className="size-2.5 shrink-0 text-muted-foreground" />
+              <PanelRightClose className="size-4" />
             </button>
-          )}
-        </div>
-        <CtxRow label="上一句" dim>
-          {prevCue ? prevCue.text : "—"}
-        </CtxRow>
-        <CtxRow label="当前">{cue ? cue.text : "—"}</CtxRow>
-        <CtxRow label="下一句" dim>
-          {nextCue ? nextCue.text : "—"}
-        </CtxRow>
-      </div>
+          </header>
+
+          <div
+            className="space-y-1.5 seam-b px-4 py-3"
+            data-ocid="ai.context.section"
+          >
+            <div className="mb-2 flex items-center gap-1.5">
+              <span className="rounded-sm border px-1.5 py-0.5 font-mono text-[10px] tabular text-foreground">
+                {formatTime(t)}
+              </span>
+              {selectedSurface && (
+                <button
+                  type="button"
+                  lang={data.language}
+                  onClick={clearSelection}
+                  title="点击取消词条限定，改为追问整句"
+                  className="inline-flex min-w-0 items-center gap-1 rounded-sm border px-1.5 py-0.5 font-mono text-[10px] text-foreground transition-smooth hover:bg-secondary"
+                  data-ocid="ai.context.selection"
+                >
+                  <span className="truncate">「{selectedSurface}」</span>
+                  <X className="size-2.5 shrink-0 text-muted-foreground" />
+                </button>
+              )}
+            </div>
+            <CtxRow label="上一句" dim>
+              {prevCue ? prevCue.text : "—"}
+            </CtxRow>
+            <CtxRow label="当前">{cue ? cue.text : "—"}</CtxRow>
+            <CtxRow label="下一句" dim>
+              {nextCue ? nextCue.text : "—"}
+            </CtxRow>
+          </div>
+        </>
+      )}
 
       {/* Conversation stream */}
       <div
         ref={scrollerRef}
         data-selection-zone="ai-chat"
-        className="min-h-0 flex-1 space-y-4 overflow-y-auto scrollbar-thin px-4 py-4"
+        className={cn(
+          "min-h-0 flex-1 space-y-4 overflow-y-auto scrollbar-thin px-4",
+          embedded
+            ? "pb-3 pt-8 [mask-image:linear-gradient(to_bottom,transparent_0px,transparent_8px,black_34px,black_100%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0px,transparent_8px,black_34px,black_100%)]"
+            : "py-4",
+        )}
         data-ocid="ai.thread.list"
       >
         {thread.map((m, i) =>
@@ -426,63 +452,78 @@ export function AIDrawer({ overlayMode = false }: { overlayMode?: boolean }) {
           (thread.some(
             (m) => m.role === "ai" && !m.streaming && m.text.trim().length > 0,
           ) ||
+            (embedded && thread.length > 0) ||
             canUndoCue) && (
             <div className="mb-2 flex flex-wrap items-center justify-between gap-1.5">
-              {thread.some(
-                (m) => m.role === "ai" && !m.streaming && m.text.trim().length > 0,
-              ) ? (
-                <button
-                  type="button"
-                  disabled={isStreaming || savingNote}
-                  data-ocid="ai.save_note.button"
-                  onClick={() => {
-                    const lastAi = [...thread]
-                      .reverse()
-                      .find(
-                        (m) =>
-                          m.role === "ai" && !m.streaming && m.text.trim().length > 0,
-                      );
-                    if (!lastAi) return;
-                    const lastUser = [...thread]
-                      .reverse()
-                      .find((m) => m.role === "user" && m.text.trim().length > 0);
-                    const defaultTitle =
-                      selectedSurface ||
-                      lastUser?.text
-                        .replace(/^追问(?:「.*」|这一句)：\s*/, "")
-                        .slice(0, 28) ||
-                      cue.text.slice(0, 24);
+              <div className="flex items-center gap-1">
+                {thread.some(
+                  (m) => m.role === "ai" && !m.streaming && m.text.trim().length > 0,
+                ) && (
+                  <button
+                    type="button"
+                    disabled={isStreaming || savingNote}
+                    data-ocid="ai.save_note.button"
+                    onClick={() => {
+                      const lastAi = [...thread]
+                        .reverse()
+                        .find(
+                          (m) =>
+                            m.role === "ai" && !m.streaming && m.text.trim().length > 0,
+                        );
+                      if (!lastAi) return;
+                      const lastUser = [...thread]
+                        .reverse()
+                        .find((m) => m.role === "user" && m.text.trim().length > 0);
+                      const defaultTitle =
+                        selectedSurface ||
+                        lastUser?.text
+                          .replace(/^追问(?:「.*」|这一句)：\s*/, "")
+                          .slice(0, 28) ||
+                        cue.text.slice(0, 24);
 
-                    // Prefill highlighted chat selection if present inside scrollerRef
-                    let selectedInChat = "";
-                    const sel = window.getSelection();
-                    if (
-                      sel &&
-                      !sel.isCollapsed &&
-                      scrollerRef.current &&
-                      sel.anchorNode &&
-                      scrollerRef.current.contains(sel.anchorNode)
-                    ) {
-                      selectedInChat = sel.toString().trim();
-                    }
+                      // Prefill highlighted chat selection if present inside scrollerRef
+                      let selectedInChat = "";
+                      const sel = window.getSelection();
+                      if (
+                        sel &&
+                        !sel.isCollapsed &&
+                        scrollerRef.current &&
+                        sel.anchorNode &&
+                        scrollerRef.current.contains(sel.anchorNode)
+                      ) {
+                        selectedInChat = sel.toString().trim();
+                      }
 
-                    setNoteTitleDraft(defaultTitle);
-                    setNoteBodyDraft(selectedInChat || lastAi.text.trim());
-                    setNoteTrimOpen(true);
-                  }}
-                  title="预览或裁剪需要沉淀的问答片段再收入「知识笔记」"
-                  className="inline-flex h-6 items-center gap-1 rounded px-2 text-[11px] text-muted-foreground transition-smooth hover:bg-secondary hover:text-foreground disabled:opacity-40"
-                >
-                  {savingNote ? (
-                    <Loader2 className="size-3 animate-spin text-primary" />
-                  ) : (
-                    <BookmarkPlus className="size-3 text-primary" />
-                  )}
-                  <span>记入笔记</span>
-                </button>
-              ) : (
-                <span />
-              )}
+                      setNoteTitleDraft(defaultTitle);
+                      setNoteBodyDraft(selectedInChat || lastAi.text.trim());
+                      setNoteTrimOpen(true);
+                    }}
+                    title="预览或裁剪需要沉淀的问答片段再收入「知识笔记」"
+                    className="inline-flex h-6 items-center gap-1 rounded px-2 text-[11px] text-muted-foreground transition-smooth hover:bg-secondary hover:text-foreground disabled:opacity-40"
+                  >
+                    {savingNote ? (
+                      <Loader2 className="size-3 animate-spin text-primary" />
+                    ) : (
+                      <BookmarkPlus className="size-3 text-primary" />
+                    )}
+                    <span>记入笔记</span>
+                  </button>
+                )}
+
+                {embedded && thread.length > 0 && (
+                  <button
+                    type="button"
+                    disabled={isStreaming}
+                    data-ocid="ai.clear_thread.button"
+                    onClick={() => clearCueDiscussion(cue.index)}
+                    title="清空对话"
+                    className="inline-flex h-6 items-center gap-1 rounded px-2 text-[11px] text-muted-foreground transition-smooth hover:bg-secondary hover:text-destructive disabled:opacity-40"
+                  >
+                    <Trash2 className="size-3" />
+                    <span>清空</span>
+                  </button>
+                )}
+              </div>
 
               <div className="flex items-center gap-1">
                 {canUndoCue && (
@@ -584,7 +625,9 @@ export function AIDrawer({ overlayMode = false }: { overlayMode?: boolean }) {
             }}
             placeholder={
               cue
-                ? `${prefillSuggestion}（Enter 发送，Shift+Enter 换行）`
+                ? embedded
+                  ? prefillSuggestion
+                  : `${prefillSuggestion}（Enter 发送，Shift+Enter 换行）`
                 : "载入片源后可提问"
             }
             autoComplete="off"

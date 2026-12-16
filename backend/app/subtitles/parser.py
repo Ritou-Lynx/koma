@@ -571,13 +571,15 @@ def _pair_sorted_events(selected: list[_RawAssEvent]) -> list[Cue]:
     return cues
 
 
-def parse_srt(content: str, language_hint: Optional[Language] = None) -> list[Cue]:
+def parse_srt(
+    content: str, language_hint: Optional[Language] = None, *, original_first: bool = False
+) -> list[Cue]:
     """Parse SubRip (.srt) subtitle content."""
-    blocks = re.split(r"\n\s*\n", content.strip())
+    blocks = re.split(r"\n\s*\n", content.strip("\n") if original_first else content.strip())
     raw_events: list[_RawAssEvent] = []
 
     for order, block in enumerate(blocks):
-        lines = [ln.strip() for ln in block.split("\n") if ln.strip()]
+        lines = [ln if original_first else ln.strip() for ln in block.split("\n") if ln.strip()]
         if not lines:
             continue
 
@@ -598,12 +600,13 @@ def parse_srt(content: str, language_hint: Optional[Language] = None) -> list[Cu
         if ts_idx < 0 or start_ms is None or end_ms is None or end_ms <= start_ms:
             continue
 
-        body_raw = "\n".join(lines[ts_idx + 1 :])
-        cleaned = _clean_markup_text_keep_breaks(body_raw)
-        if not cleaned:
-            continue
-
-        text_part, trans_part = _split_bilingual_lines(cleaned.split("\n"), language_hint)
+        body_lines = lines[ts_idx + 1 :]
+        if original_first and len(body_lines) == 2:
+            # The generated .echo.srt companion stores original and translation in this order.
+            text_part, trans_part = body_lines
+        else:
+            cleaned = _clean_markup_text_keep_breaks("\n".join(body_lines))
+            text_part, trans_part = _split_bilingual_lines(cleaned.split("\n"), language_hint)
         if not text_part:
             continue
 
@@ -803,7 +806,7 @@ def detect_language(cues: list[Cue]) -> Language:
 
 def _sniff_format(content: str, ext: str) -> str:
     norm_ext = ext.lower().strip()
-    if norm_ext in {".ass", ".ssa", ".srt", ".vtt", ".lrc"}:
+    if norm_ext in {".ass", ".ssa", ".srt", ".echo.srt", ".vtt", ".lrc"}:
         return norm_ext
 
     head = content[:2048]
@@ -834,7 +837,7 @@ def parse_subtitle_content(
     elif fmt == ".lrc":
         cues = parse_lrc(normalized, language_hint=language_hint)
     else:
-        cues = parse_srt(normalized, language_hint=language_hint)
+        cues = parse_srt(normalized, language_hint=language_hint, original_first=fmt == ".echo.srt")
 
     lang: Language = language_hint if language_hint in ("ja", "en") else detect_language(cues)
     return cues, lang
@@ -848,4 +851,5 @@ def parse_subtitle_file(
     fp = Path(path)
     raw = fp.read_bytes()
     content = decode_subtitle_bytes(raw)
-    return parse_subtitle_content(content, ext=fp.suffix, language_hint=language_hint)
+    ext = ".echo.srt" if fp.name.lower().endswith(".echo.srt") else fp.suffix
+    return parse_subtitle_content(content, ext=ext, language_hint=language_hint)

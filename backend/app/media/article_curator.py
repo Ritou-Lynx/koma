@@ -174,7 +174,7 @@ def slice_coherent_excerpt(
         if total >= target_words:
             break
 
-    if total < 90:
+    if total < min(90, min_words):
         return None
     return "\n\n".join(chosen)
 

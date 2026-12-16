@@ -358,6 +358,33 @@ export interface AppSettingsResponse {
   active_routes: Record<string, string>;
 }
 
+/** Result of validating a candidate 剧库目录 before saving it. */
+export interface MediaRootInspection {
+  path: string;
+  resolved: string;
+  exists: boolean;
+  is_dir: boolean;
+  video_count: number;
+  cache_count: number;
+  series: string[];
+  truncated: boolean;
+  error: string;
+}
+
+export interface DirEntry {
+  name: string;
+  path: string;
+}
+
+/** Directory listing for the in-app folder picker. */
+export interface BrowseDirsResponse {
+  path: string;
+  parent: string | null;
+  dirs: DirEntry[];
+  is_root: boolean;
+  error: string;
+}
+
 export interface TestChannelResponse {
   ok: boolean;
   provider: string;

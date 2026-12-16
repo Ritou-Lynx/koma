@@ -50,7 +50,7 @@ export function Workspace() {
   }, [isWide, aiOpen, setOpen]);
 
   return (
-    <div className="flex h-screen w-full flex-col overflow-hidden bg-background">
+    <div className="app-viewport flex h-dvh w-full flex-col overflow-hidden bg-background">
       <TopBar />
 
       <div className={`relative flex min-h-0 flex-1 ${PAD}`}>
@@ -89,36 +89,61 @@ export function Workspace() {
 
           <ResizablePanel
             defaultSize={34}
-            minSize={20}
+            minSize={22}
             maxSize={52}
             className="min-w-0"
           >
-            <ResizablePanelGroup
-              direction="vertical"
-              autoSaveId="echo-mid-rows"
-            >
-              <ResizablePanel defaultSize={50} minSize={22} className={PAD}>
-                <div className="panel-surface h-full">
-                  <Transcript />
-                </div>
-              </ResizablePanel>
+            {isArticleMode ? (
+              <ResizablePanelGroup
+                direction="vertical"
+                autoSaveId="echo-article-right-rows"
+              >
+                <ResizablePanel defaultSize={46} minSize={24} className={PAD}>
+                  <div className="panel-surface h-full">
+                    <ReadingPanel />
+                  </div>
+                </ResizablePanel>
 
-              <ResizableHandle
-                className={HANDLE}
-                data-ocid="workspace.rows.drag_handle"
-              />
+                <ResizableHandle
+                  className={HANDLE}
+                  data-ocid="workspace.article_rows.drag_handle"
+                />
 
-              <ResizablePanel defaultSize={50} minSize={26} className={PAD}>
-                <div className="panel-surface h-full">
-                  <ReadingPanel />
-                </div>
-              </ResizablePanel>
-            </ResizablePanelGroup>
+                <ResizablePanel defaultSize={54} minSize={26} className={PAD}>
+                  <div className="panel-surface h-full">
+                    <AIDrawer embedded />
+                  </div>
+                </ResizablePanel>
+              </ResizablePanelGroup>
+            ) : (
+              <ResizablePanelGroup
+                direction="vertical"
+                autoSaveId="echo-mid-rows"
+              >
+                <ResizablePanel defaultSize={50} minSize={22} className={PAD}>
+                  <div className="panel-surface h-full">
+                    <Transcript />
+                  </div>
+                </ResizablePanel>
+
+                <ResizableHandle
+                  className={HANDLE}
+                  data-ocid="workspace.rows.drag_handle"
+                />
+
+                <ResizablePanel defaultSize={50} minSize={26} className={PAD}>
+                  <div className="panel-surface h-full">
+                    <ReadingPanel />
+                  </div>
+                </ResizablePanel>
+              </ResizablePanelGroup>
+            )}
           </ResizablePanel>
         </ResizablePanelGroup>
 
-        {/* AI Drawer renders ONLY when open; takes zero space when collapsed */}
-        {aiOpen &&
+        {/* Video-mode AI Drawer; hidden in Article Mode because AIDrawer is docked on the bottom-right */}
+        {!isArticleMode &&
+          aiOpen &&
           (isWide ? (
             <div className={`flex shrink-0 ${PAD}`}>
               <AIDrawer />

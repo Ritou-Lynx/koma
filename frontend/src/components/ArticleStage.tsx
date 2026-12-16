@@ -66,7 +66,7 @@ export function ArticleStage() {
 
   const toggle = useSession((s) => s.toggle);
   const gotoCue = useSession((s) => s.gotoCue);
-  const setOpen = useSession((s) => s.setOpen);
+  const prefillAskInput = useSession((s) => s.prefillAskInput);
   const enrichCurrentSession = useSession((s) => s.enrichCurrentSession);
 
   const [copiedVoiceCtx, setCopiedVoiceCtx] = useState(false);
@@ -183,7 +183,10 @@ export function ArticleStage() {
 
       {/* Main non-linear reading sheet */}
       <div className="min-h-0 flex-1 overflow-y-auto scrollbar-thin px-7 py-7 lg:px-12 lg:py-9">
-        <article className="mx-auto max-w-2xl space-y-6">
+        <article
+          data-selection-zone="subtitle"
+          className="mx-auto max-w-2xl space-y-6"
+        >
           <h1
             lang={data.language}
             className="border-b border-border/60 pb-4 font-display text-2xl leading-snug font-medium text-foreground lg:text-[26px]"
@@ -201,7 +204,12 @@ export function ArticleStage() {
                     lang={data.language}
                     className="pt-3 font-display text-lg font-medium text-foreground"
                   >
-                    <TokenText cue={hCue} language={data.language} />
+                    <TokenText
+                      cue={hCue}
+                      language={data.language}
+                      interactive
+                      showRuby={furigana && data.language === "ja"}
+                    />
                   </h2>
                 );
               }
@@ -226,6 +234,13 @@ export function ArticleStage() {
                       return (
                         <span
                           key={cue.index}
+                          onMouseDown={() => {
+                            if (cue.index !== activeIdx) {
+                              useSession.setState({
+                                currentTime: cue.start_ms / 1000,
+                              });
+                            }
+                          }}
                           onClick={() => {
                             if (cue.index !== activeIdx) {
                               gotoCue(cue.index);
@@ -237,7 +252,12 @@ export function ArticleStage() {
                             idx > 0 && (data.language === "en" ? " ml-1.5" : ""),
                           )}
                         >
-                          <TokenText cue={cue} language={data.language} />
+                          <TokenText
+                            cue={cue}
+                            language={data.language}
+                            interactive
+                            showRuby={furigana && data.language === "ja"}
+                          />
                           <span className="ml-1 inline-flex translate-y-[2px] items-center gap-0.5 opacity-0 transition-opacity group-hover/sent:opacity-100">
                             <button
                               type="button"
@@ -255,11 +275,11 @@ export function ArticleStage() {
                             <button
                               type="button"
                               aria-label="针对此句追问 AI"
-                              title="针对此句打开侧边提问抽屉"
+                              title="针对此句向右侧提问"
                               onClick={(e) => {
                                 e.stopPropagation();
                                 gotoCue(cue.index);
-                                setOpen("aiOpen", true);
+                                prefillAskInput(null);
                               }}
                               className="inline-flex size-5 items-center justify-center rounded text-muted-foreground hover:bg-secondary hover:text-primary"
                             >
@@ -273,7 +293,7 @@ export function ArticleStage() {
                               onClick={(e) => {
                                 e.stopPropagation();
                                 gotoCue(cue.index);
-                                setOpen("aiOpen", true);
+                                prefillAskInput(null);
                               }}
                               className="ml-0.5 inline-flex translate-y-[2px] text-primary/80"
                             >

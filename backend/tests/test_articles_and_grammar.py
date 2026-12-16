@@ -184,3 +184,97 @@ def test_relookup_resets_reviewed_bookmark_to_due(tmp_path: Path, monkeypatch) -
     bms = client.get("/api/study/bookmarks").json()
     target = next(b for b in bms if b["key"] == "en:nuance")
     assert target["srs_reps"] == 0
+
+
+def test_english_article_curator_parsing_and_scoring() -> None:
+    from app.media.article_curator import (
+        html_to_clean_paragraphs,
+        parse_feed_xml,
+        score_candidate_article,
+        slice_coherent_excerpt,
+    )
+
+    sample_rss = """<?xml version="1.0" encoding="UTF-8"?>
+    <rss version="2.0">
+      <channel>
+        <item>
+          <title>Designing Realtime Voice Agents Without Awkward Latency</title>
+          <link>https://example.com/voice-agents</link>
+          <description><![CDATA[
+            <p>Building a natural conversational voice interface requires far more than stitching speech recognition onto a text model. When turn-taking latency crosses five hundred milliseconds, human listeners immediately sense artificial friction and start speaking over the assistant.</p>
+            <p>Product teams evaluating realtime audio models must measure interruption handling, prosody nuance, and emotional grounding across realistic noisy environments rather than relying solely on static word error rate benchmarks.</p>
+            <p>Subscribe to our newsletter for daily updates and privacy policy details.</p>
+          ]]></description>
+        </item>
+      </channel>
+    </rss>"""
+
+    entries = parse_feed_xml(sample_rss, source_name="Voice Blog")
+    assert len(entries) == 1
+    assert entries[0]["title"] == "Designing Realtime Voice Agents Without Awkward Latency"
+
+    paras = html_to_clean_paragraphs(entries[0]["raw_html"])
+    # Newsletter/privacy boilerplate paragraph is automatically stripped
+    assert len(paras) == 2
+    excerpt = slice_coherent_excerpt(paras, min_words=40, target_words=120, max_words=250)
+    assert excerpt is not None
+    assert "Subscribe to our newsletter" not in excerpt
+
+    sc_high = score_candidate_article(
+        entries[0]["title"],
+        excerpt,
+        keywords=["voice", "latency", "product", "evaluation"],
+        bookmarked_en_words={"nuance", "friction"},
+    )
+    sc_low = score_candidate_article(
+        "Quarterly Corn Harvest Report",
+        excerpt,
+        keywords=["voice", "latency"],
+        bookmarked_en_words=set(),
+    )
+    assert sc_high > sc_low + 5.0
+
+
+def test_bluebook_cluster_builder_minimalist_contract(tmp_path: Path) -> None:
+    import sys
+
+    tools_dir = Path(__file__).resolve().parents[1] / ".data" / "grammar" / "tools"
+    if str(tools_dir) not in sys.path:
+        sys.path.insert(0, str(tools_dir))
+    import build_clusters as bc
+
+    sample_raw = tmp_path / "n2.json"
+    sample_raw.write_text(
+        json.dumps(
+            {
+                "level": "N2",
+                "pages": [
+                    {
+                        "pdf_page": 120,
+                        "printed_page": 93,
+                        "lines": [
+                            {"bbox": [30, 100, 200, 112], "text": "1.～わけにはいかない"},
+                            {"bbox": [30, 120, 260, 132], "text": "接続　动词辞书形＋わけにはいかない"},
+                            {"bbox": [30, 140, 380, 152], "text": "説明　表示受情理或责任约束，“不能……”"},
+                            {"bbox": [30, 160, 420, 172], "text": "例文　△明日は試験だから、寝るわけにはいかない。/明天考试，不能睡。"},
+                            {"bbox": [30, 180, 420, 192], "text": "注意　双重否定「～ないわけにはいかない」表示“不得不……”"},
+                            {"bbox": [30, 210, 200, 222], "text": "2.～わけではない"},
+                            {"bbox": [30, 230, 260, 242], "text": "接続　普通形＋わけではない"},
+                            {"bbox": [30, 250, 380, 262], "text": "説明　表示部分否定，“并非……”"},
+                            {"bbox": [30, 270, 420, 282], "text": "例文　△嫌いなわけではない。/并不是讨厌。"},
+                        ],
+                    }
+                ],
+            },
+            ensure_ascii=False,
+        ),
+        encoding="utf-8",
+    )
+    entries = bc.parse_level_entries(sample_raw)
+    assert len(entries) == 2
+    rec = bc._build_cluster_record("N2", 1, "wake", "辨析", entries)
+    assert rec["summary"] == ""
+    assert "わけにはいかない" in rec["patterns"]
+    assert "| 句型 | 接续 | 含义 | 例句 |" in rec["markdown_body"]
+
+
