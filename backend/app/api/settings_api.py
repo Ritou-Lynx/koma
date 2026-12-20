@@ -176,6 +176,11 @@ def _build_settings_response() -> AppSettingsResponse:
         feishu_inbox_detected=settings.resolved_feishu_inbox_dir() is not None,
         bilibili_sessdata_set=bool(settings.bilibili_sessdata.strip()),
         bilibili_sessdata_masked=_mask_key(settings.bilibili_sessdata),
+        gh_sync_enabled=bool(settings.gh_sync_enabled),
+        gh_sync_repo=settings.gh_sync_repo,
+        gh_sync_token_set=bool(settings.gh_sync_token.strip()),
+        gh_sync_token_masked=_mask_key(settings.gh_sync_token),
+        gh_sync_device_name=settings.gh_sync_device_name,
         tailscale_url=ts_url,
         lan_url=lan_url,
         tools=tools,
@@ -406,15 +411,26 @@ async def update_settings(payload: AppSettingsPayload) -> AppSettingsResponse:
         "ECHO_IMCP_URL": payload.imcp_url.strip(),
         "ECHO_GRAMMAR_DIR": payload.grammar_dir.strip(),
         "ECHO_FEISHU_STUDY_DIR": payload.feishu_study_dir.strip(),
+        "ECHO_GH_SYNC_ENABLED": "1" if payload.gh_sync_enabled else "0",
+        "ECHO_GH_SYNC_REPO": payload.gh_sync_repo.strip(),
+        "ECHO_GH_SYNC_DEVICE_NAME": payload.gh_sync_device_name.strip(),
     }
     # Only overwrite secrets if caller explicitly passed a non-None value
     if payload.openai_api_key is not None:
         updates["OPENAI_API_KEY"] = payload.openai_api_key.strip()
     if payload.bilibili_sessdata is not None:
         updates["BILIBILI_SESSDATA"] = payload.bilibili_sessdata.strip()
+    if payload.gh_sync_token is not None:
+        updates["ECHO_GH_SYNC_TOKEN"] = payload.gh_sync_token.strip()
 
     _write_env_updates(updates)
     settings.reload()
+    try:
+        from app.study.github_sync import github_sync
+
+        github_sync.notify_change()
+    except Exception:
+        pass
     return _build_settings_response()
 
 

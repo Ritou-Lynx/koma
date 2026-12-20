@@ -18,6 +18,8 @@ import type {
   DirectUpdateCueRequest,
   EnrichSessionResponse,
   FlashcardRating,
+  GitHubSyncStatus,
+  GitHubSyncTestResult,
   GrammarClusterDetail,
   GrammarClusterSummary,
   GrammarPracticeResponse,
@@ -614,5 +616,21 @@ export const echoApi = {
         body: JSON.stringify({ provider }),
       },
     );
+  },
+
+  getGitHubSyncStatus(): Promise<GitHubSyncStatus> {
+    return requestJson<GitHubSyncStatus>("/api/sync/github/status");
+  },
+
+  testGitHubSync(): Promise<GitHubSyncTestResult> {
+    return requestJson<GitHubSyncTestResult>("/api/sync/github/test", {
+      method: "POST",
+    });
+  },
+
+  runGitHubSync(): Promise<GitHubSyncStatus> {
+    return requestJson<GitHubSyncStatus>("/api/sync/github/run", {
+      method: "POST",
+    });
   },
 };

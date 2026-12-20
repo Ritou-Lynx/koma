@@ -435,6 +435,12 @@ def update_cluster_progress(
         weak_sub_items=req.weak_sub_items,
         note=req.note,
     )
+    try:
+        from app.study.github_sync import github_sync
+
+        github_sync.notify_change()
+    except Exception:
+        pass
 
     # Resolve human-readable labels for weak sub-items
     sub_lookup = {

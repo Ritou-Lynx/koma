@@ -442,6 +442,7 @@ class BookmarkItem(BaseModel):
     srs_ease: float = 2.5
     next_review_at: str = ""
     last_reviewed_at: str = ""
+    updated_at: str = ""
 
 
 class UpsertBookmarkRequest(BaseModel):
@@ -520,6 +521,10 @@ class AppSettingsPayload(BaseModel):
     grammar_dir: str = ""
     feishu_study_dir: str = ""
     bilibili_sessdata: Optional[str] = None
+    gh_sync_enabled: bool = False
+    gh_sync_repo: str = ""
+    gh_sync_token: Optional[str] = None
+    gh_sync_device_name: str = ""
 
 
 class AppSettingsResponse(BaseModel):
@@ -545,6 +550,11 @@ class AppSettingsResponse(BaseModel):
     feishu_inbox_detected: bool = False
     bilibili_sessdata_set: bool = False
     bilibili_sessdata_masked: str = ""
+    gh_sync_enabled: bool = False
+    gh_sync_repo: str = ""
+    gh_sync_token_set: bool = False
+    gh_sync_token_masked: str = ""
+    gh_sync_device_name: str = ""
     tailscale_url: str = ""
     lan_url: str = ""
     tools: dict[str, bool] = Field(default_factory=dict)

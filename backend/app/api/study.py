@@ -28,6 +28,16 @@ from app.study.rule_feedback import rule_feedback_store
 router = APIRouter(prefix="/api/study", tags=["study"])
 
 
+def _notify_sync() -> None:
+    """Schedule a debounced background GitHub snapshot sync after study data changes."""
+    try:
+        from app.study.github_sync import github_sync
+
+        github_sync.notify_change()
+    except Exception:
+        pass
+
+
 @router.get("/bookmarks", response_model=list[BookmarkItem])
 async def get_bookmarks(
     language: Optional[Language] = Query(default=None),
@@ -41,6 +51,7 @@ async def upsert_bookmark(req: UpsertBookmarkRequest) -> UpsertBookmarkResponse:
         item = study_logger.upsert_bookmark(req)
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
+    _notify_sync()
     return UpsertBookmarkResponse(
         ok=True,
         item=item,
@@ -55,6 +66,7 @@ async def remove_bookmark(key: str = Query(...)) -> dict[str, Any]:
         lang: Language = "en" if lang_part == "en" else "ja"
         study_logger.toggle_bookmark(language=lang, surface=surf_part, bookmarked=False)
     bookmarks = study_logger.list_bookmarks()
+    _notify_sync()
     return {"ok": True, "bookmarks": [b.model_dump() for b in bookmarks]}
 
 
@@ -63,6 +75,7 @@ async def review_bookmark_card(req: ReviewBookmarkRequest) -> BookmarkItem:
     updated = study_logger.review_bookmark(key=req.key, rating=req.rating)
     if updated is None:
         raise HTTPException(status_code=404, detail=f"未找到收藏项: {req.key}")
+    _notify_sync()
     return updated
 
 
@@ -83,6 +96,8 @@ async def record_study_event(req: StudyEventRequest) -> dict[str, Any]:
             usage_note=req.usage_note or "",
         )
 
+    if bookmarked_state is not None:
+        _notify_sync()
     bookmarks = study_logger.list_bookmarks()
     resp: dict[str, Any] = {
         "ok": True,
@@ -103,12 +118,15 @@ async def get_knowledge_notes(
 
 @router.post("/notes", response_model=KnowledgeNoteItem)
 async def save_knowledge_note(req: SaveKnowledgeNoteRequest) -> KnowledgeNoteItem:
-    return study_logger.save_knowledge_note(req)
+    note = study_logger.save_knowledge_note(req)
+    _notify_sync()
+    return note
 
 
 @router.delete("/notes/{note_id}")
 async def remove_knowledge_note(note_id: str) -> dict[str, Any]:
     study_logger.delete_knowledge_note(note_id)
+    _notify_sync()
     return {"ok": True}
 
 

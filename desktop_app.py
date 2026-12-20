@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import ctypes
+import hashlib
 import os
 import socket
 import sys
@@ -99,6 +100,129 @@ def _set_windows_appid() -> None:
             ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("Koma.LanguageWorkbench.v1")
         except Exception:
             pass
+
+
+_ERROR_ALREADY_EXISTS = 183
+_single_instance_handle: Any = None
+
+
+def _single_instance_mutex_name() -> str:
+    """One named mutex per installation directory (allows dev + installed copy to coexist)."""
+    ident = str(ROOT_DIR).rstrip("\\/").replace("/", "\\").lower()
+    digest = hashlib.sha1(ident.encode("utf-8")).hexdigest()[:16]
+    return f"Local\\Koma.Desktop.{digest}"
+
+
+def _acquire_single_instance() -> bool:
+    """
+    Return True when this process is the first Koma desktop instance for this installation.
+    A second launch (double-clicking the icon again) gets False and should just focus the
+    existing window instead of opening another one.
+    """
+    global _single_instance_handle
+    if os.name != "nt":
+        return True
+    try:
+        kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+        kernel32.CreateMutexW.argtypes = [ctypes.c_void_p, ctypes.c_bool, ctypes.c_wchar_p]
+        kernel32.CreateMutexW.restype = ctypes.c_void_p
+        kernel32.CloseHandle.argtypes = [ctypes.c_void_p]
+        kernel32.CloseHandle.restype = ctypes.c_bool
+
+        handle = kernel32.CreateMutexW(None, False, _single_instance_mutex_name())
+        if not handle:
+            return True
+        if ctypes.get_last_error() == _ERROR_ALREADY_EXISTS:
+            kernel32.CloseHandle(handle)
+            return False
+        # Keep the handle for the whole process lifetime so the mutex stays held.
+        _single_instance_handle = handle
+        return True
+    except Exception:
+        return True
+
+
+def _find_koma_windows() -> list[tuple[int, str]]:
+    """List visible top-level windows whose title mentions Koma (exact 'Koma' first)."""
+    if os.name != "nt":
+        return []
+    user32 = ctypes.WinDLL("user32", use_last_error=True)
+    found: list[tuple[int, str]] = []
+    enum_proc = ctypes.WINFUNCTYPE(ctypes.c_bool, ctypes.c_void_p, ctypes.c_void_p)
+    user32.EnumWindows.argtypes = [enum_proc, ctypes.c_void_p]
+    user32.EnumWindows.restype = ctypes.c_bool
+    user32.GetWindowTextLengthW.argtypes = [ctypes.c_void_p]
+    user32.GetWindowTextLengthW.restype = ctypes.c_int
+    user32.GetWindowTextW.argtypes = [ctypes.c_void_p, ctypes.c_wchar_p, ctypes.c_int]
+    user32.GetWindowTextW.restype = ctypes.c_int
+    user32.IsWindowVisible.argtypes = [ctypes.c_void_p]
+    user32.IsWindowVisible.restype = ctypes.c_bool
+
+    def _callback(hwnd: Any, _lparam: Any) -> bool:
+        try:
+            if not user32.IsWindowVisible(hwnd):
+                return True
+            length = user32.GetWindowTextLengthW(hwnd)
+            if length <= 0:
+                return True
+            buf = ctypes.create_unicode_buffer(length + 1)
+            user32.GetWindowTextW(hwnd, buf, length + 1)
+            title = buf.value.strip()
+            if "Koma" in title:
+                found.append((int(hwnd), title))
+        except Exception:
+            pass
+        return True
+
+    user32.EnumWindows(enum_proc(_callback), None)
+    found.sort(key=lambda item: (0 if item[1] == "Koma" else 1, item[1]))
+    return found
+
+
+def _focus_existing_window(timeout: float = 12.0) -> bool:
+    """
+    Find the already-open Koma window, restore it if minimized and bring it to the front.
+    Waits a few seconds because the first instance may still be booting its WebView.
+    """
+    if os.name != "nt":
+        return False
+    try:
+        user32 = ctypes.WinDLL("user32", use_last_error=True)
+        user32.IsIconic.argtypes = [ctypes.c_void_p]
+        user32.IsIconic.restype = ctypes.c_bool
+        user32.ShowWindow.argtypes = [ctypes.c_void_p, ctypes.c_int]
+        user32.ShowWindow.restype = ctypes.c_bool
+        user32.SetForegroundWindow.argtypes = [ctypes.c_void_p]
+        user32.SetForegroundWindow.restype = ctypes.c_bool
+        user32.BringWindowToTop.argtypes = [ctypes.c_void_p]
+        user32.BringWindowToTop.restype = ctypes.c_bool
+        user32.keybd_event.argtypes = [ctypes.c_ubyte, ctypes.c_ubyte, ctypes.c_uint, ctypes.c_void_p]
+        user32.keybd_event.restype = None
+
+        deadline = time.monotonic() + timeout
+        hwnd = 0
+        while True:
+            windows = _find_koma_windows()
+            if windows:
+                hwnd = windows[0][0]
+                break
+            if time.monotonic() >= deadline:
+                return False
+            time.sleep(0.15)
+
+        if user32.IsIconic(hwnd):
+            user32.ShowWindow(hwnd, 9)  # SW_RESTORE
+        else:
+            user32.ShowWindow(hwnd, 5)  # SW_SHOW
+        # A quick Alt tap lifts Windows' foreground lock so SetForegroundWindow succeeds
+        # even though this process was launched in the background.
+        user32.keybd_event(0x12, 0, 0, None)  # VK_MENU down
+        user32.keybd_event(0x12, 0, 2, None)  # VK_MENU up
+        user32.SetForegroundWindow(hwnd)
+        user32.BringWindowToTop(hwnd)
+        return True
+    except Exception:
+        return False
 
 
 def _rgb_to_colorref(r: int, g: int, b: int) -> int:
@@ -204,6 +328,10 @@ def _show_error_dialog(msg: str) -> None:
 def main() -> None:
     _ensure_stdio()
     _set_windows_appid()
+    if not _acquire_single_instance():
+        # Already running: bring the existing window forward and exit quietly.
+        _focus_existing_window()
+        return
     _ensure_runtime_entrypoints()
     os.chdir(ROOT_DIR)
 

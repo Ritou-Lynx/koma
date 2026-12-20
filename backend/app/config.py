@@ -154,6 +154,19 @@ class Settings:
     imcp_url: str = field(
         default_factory=lambda: os.getenv("ECHO_IMCP_URL", "").strip()
     )
+    gh_sync_enabled: bool = field(
+        default_factory=lambda: os.getenv("ECHO_GH_SYNC_ENABLED", "0").strip().lower()
+        in ("1", "true", "yes", "on")
+    )
+    gh_sync_repo: str = field(
+        default_factory=lambda: os.getenv("ECHO_GH_SYNC_REPO", "").strip()
+    )
+    gh_sync_token: str = field(
+        default_factory=lambda: os.getenv("ECHO_GH_SYNC_TOKEN", "").strip()
+    )
+    gh_sync_device_name: str = field(
+        default_factory=lambda: os.getenv("ECHO_GH_SYNC_DEVICE_NAME", "").strip()
+    )
     grammar_dir: Path = field(
         default_factory=lambda: (
             Path(os.path.expandvars(os.path.expanduser(os.getenv("ECHO_GRAMMAR_DIR", "").strip())))

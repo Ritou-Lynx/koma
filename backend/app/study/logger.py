@@ -166,7 +166,8 @@ class StudyLogger:
                 srs_interval_days REAL NOT NULL DEFAULT 0.0,
                 srs_ease REAL NOT NULL DEFAULT 2.5,
                 next_review_at TEXT NOT NULL DEFAULT '',
-                last_reviewed_at TEXT NOT NULL DEFAULT ''
+                last_reviewed_at TEXT NOT NULL DEFAULT '',
+                updated_at TEXT NOT NULL DEFAULT ''
             );
 
             CREATE INDEX IF NOT EXISTS idx_bookmarks_created
@@ -219,6 +220,13 @@ class StudyLogger:
                 note TEXT NOT NULL DEFAULT '',
                 updated_at TEXT NOT NULL
             );
+
+            CREATE TABLE IF NOT EXISTS sync_tombstones (
+                entity TEXT NOT NULL,
+                key TEXT NOT NULL,
+                deleted_at TEXT NOT NULL,
+                PRIMARY KEY (entity, key)
+            );
             """
         )
         # Non-destructive migration for existing bookmarks tables
@@ -233,11 +241,39 @@ class StudyLogger:
             ("srs_ease", "REAL NOT NULL DEFAULT 2.5"),
             ("next_review_at", "TEXT NOT NULL DEFAULT ''"),
             ("last_reviewed_at", "TEXT NOT NULL DEFAULT ''"),
+            ("updated_at", "TEXT NOT NULL DEFAULT ''"),
         ]
         for col_name, col_def in migrations:
             if col_name not in existing_cols:
                 conn.execute(f"ALTER TABLE bookmarks ADD COLUMN {col_name} {col_def}")
+        # Backfill updated_at for rows created before multi-device sync existed
+        conn.execute(
+            "UPDATE bookmarks SET updated_at = CASE "
+            "WHEN last_reviewed_at != '' AND last_reviewed_at > created_at THEN last_reviewed_at "
+            "ELSE created_at END WHERE updated_at = ''"
+        )
         conn.commit()
+
+    @staticmethod
+    def _upsert_tombstone(
+        conn: sqlite3.Connection, entity: str, key: str, deleted_at: str
+    ) -> None:
+        conn.execute(
+            """
+            INSERT INTO sync_tombstones (entity, key, deleted_at)
+            VALUES (?, ?, ?)
+            ON CONFLICT(entity, key) DO UPDATE SET deleted_at = excluded.deleted_at
+            WHERE excluded.deleted_at > sync_tombstones.deleted_at
+            """,
+            (entity, key, deleted_at),
+        )
+
+    @staticmethod
+    def _clear_tombstone(conn: sqlite3.Connection, entity: str, key: str) -> None:
+        conn.execute(
+            "DELETE FROM sync_tombstones WHERE entity = ? AND key = ?",
+            (entity, key),
+        )
 
     def log_event(self, event: StudyEventRequest) -> int:
         # Store local ISO timestamp so daily boundaries match user's local calendar day
@@ -269,15 +305,17 @@ class StudyLogger:
                 surf_key = f"{event.language}:{event.surface.strip()}"
                 lemma_val = str((event.payload or {}).get("lemma") or "").strip()
                 lemma_key = f"{event.language}:{lemma_val}" if lemma_val else surf_key
+                now_reset = _utc_now_iso()
                 conn.execute(
                     """
                     UPDATE bookmarks
                     SET srs_reps = 0,
                         srs_interval_days = 0.0,
-                        next_review_at = ?
+                        next_review_at = ?,
+                        updated_at = ?
                     WHERE key IN (?, ?) AND srs_reps >= 1
                     """,
-                    (_utc_now_iso(), surf_key, lemma_key),
+                    (now_reset, now_reset, surf_key, lemma_key),
                 )
             conn.commit()
             return int(cur.lastrowid or 0)
@@ -319,15 +357,16 @@ class StudyLogger:
                     """
                     INSERT INTO bookmarks (
                         key, language, surface, reading, meaning, cue_text,
-                        context_surface, usage_note, created_at
+                        context_surface, usage_note, created_at, updated_at
                     )
-                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                     ON CONFLICT(key) DO UPDATE SET
                         reading = CASE WHEN excluded.reading != '' THEN excluded.reading ELSE bookmarks.reading END,
                         meaning = CASE WHEN excluded.meaning != '' THEN excluded.meaning ELSE bookmarks.meaning END,
                         cue_text = CASE WHEN excluded.cue_text != '' THEN excluded.cue_text ELSE bookmarks.cue_text END,
                         context_surface = CASE WHEN excluded.context_surface != '' THEN excluded.context_surface ELSE bookmarks.context_surface END,
-                        usage_note = excluded.usage_note
+                        usage_note = excluded.usage_note,
+                        updated_at = excluded.updated_at
                     """,
                     (
                         key,
@@ -339,11 +378,14 @@ class StudyLogger:
                         context_surface or "",
                         merged_usage,
                         now,
+                        now,
                     ),
                 )
+                self._clear_tombstone(conn, "bookmark", key)
                 conn.commit()
                 return True
             else:
+                self._upsert_tombstone(conn, "bookmark", key, now)
                 conn.execute("DELETE FROM bookmarks WHERE key = ?", (key,))
                 conn.commit()
                 return False
@@ -396,15 +438,16 @@ class StudyLogger:
                 """
                 INSERT INTO bookmarks (
                     key, language, surface, reading, meaning, cue_text,
-                    context_surface, usage_note, created_at
+                    context_surface, usage_note, created_at, updated_at
                 )
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 ON CONFLICT(key) DO UPDATE SET
                     reading = excluded.reading,
                     meaning = excluded.meaning,
                     cue_text = excluded.cue_text,
                     context_surface = excluded.context_surface,
-                    usage_note = excluded.usage_note
+                    usage_note = excluded.usage_note,
+                    updated_at = excluded.updated_at
                 """,
                 (
                     key,
@@ -416,8 +459,10 @@ class StudyLogger:
                     context_surface,
                     usage_note,
                     now,
+                    now,
                 ),
             )
+            self._clear_tombstone(conn, "bookmark", key)
             conn.commit()
             row = conn.execute(
                 "SELECT * FROM bookmarks WHERE key = ?", (key,)
@@ -479,8 +524,8 @@ class StudyLogger:
                 reading = hira
                 if conn is not None:
                     conn.execute(
-                        "UPDATE bookmarks SET reading = ? WHERE key = ?",
-                        (reading, row["key"]),
+                        "UPDATE bookmarks SET reading = ?, updated_at = ? WHERE key = ?",
+                        (reading, _utc_now_iso(), row["key"]),
                     )
 
         if not meaning and not (cue_text and surface.strip() == cue_text.strip()):
@@ -492,8 +537,8 @@ class StudyLogger:
                     meaning = defs[0]
                     if conn is not None:
                         conn.execute(
-                            "UPDATE bookmarks SET meaning = ? WHERE key = ?",
-                            (meaning, row["key"]),
+                            "UPDATE bookmarks SET meaning = ?, updated_at = ? WHERE key = ?",
+                            (meaning, _utc_now_iso(), row["key"]),
                         )
             except Exception:
                 pass
@@ -515,6 +560,9 @@ class StudyLogger:
             srs_ease=float(row["srs_ease"] or 2.5) if "srs_ease" in keys else 2.5,
             next_review_at=str(row["next_review_at"] or "") if "next_review_at" in keys else "",
             last_reviewed_at=str(row["last_reviewed_at"] or "") if "last_reviewed_at" in keys else "",
+            updated_at=(
+                str(row["updated_at"] or "") if "updated_at" in keys else ""
+            ) or str(row["created_at"] or ""),
         )
 
     def list_bookmarks(self, language: Optional[Language] = None) -> list[BookmarkItem]:
@@ -593,10 +641,11 @@ class StudyLogger:
                     srs_interval_days = ?,
                     srs_ease = ?,
                     next_review_at = ?,
-                    last_reviewed_at = ?
+                    last_reviewed_at = ?,
+                    updated_at = ?
                 WHERE key = ?
                 """,
-                (new_reps, new_ivl, new_ease, next_iso, now_iso, key),
+                (new_reps, new_ivl, new_ease, next_iso, now_iso, now_iso, key),
             )
             conn.commit()
             updated_row = conn.execute(
@@ -683,6 +732,7 @@ class StudyLogger:
                     now,
                 ),
             )
+            self._clear_tombstone(conn, "knowledge_note", note_id)
             conn.commit()
             return KnowledgeNoteItem(
                 note_id=note_id,
@@ -730,8 +780,326 @@ class StudyLogger:
     def delete_knowledge_note(self, note_id: str) -> None:
         conn = self._connect()
         try:
+            self._upsert_tombstone(conn, "knowledge_note", note_id, _utc_now_iso())
             conn.execute("DELETE FROM knowledge_notes WHERE note_id = ?", (note_id,))
             conn.commit()
+        finally:
+            conn.close()
+
+    # ------------------------------------------------------------------
+    # Multi-device sync (GitHub snapshot): export / merge
+    # ------------------------------------------------------------------
+
+    def export_sync_data(self) -> dict[str, Any]:
+        """Export synced entities (bookmarks, knowledge notes, grammar progress, tombstones)."""
+        conn = self._connect()
+        try:
+            rows = conn.execute("SELECT * FROM bookmarks ORDER BY key").fetchall()
+            bookmarks: list[dict[str, Any]] = []
+            for row in rows:
+                item = self._row_to_bookmark(row, conn=conn).model_dump()
+                item.pop("romaji", None)
+                bookmarks.append(item)
+            conn.commit()
+
+            note_rows = conn.execute(
+                "SELECT * FROM knowledge_notes ORDER BY note_id"
+            ).fetchall()
+            notes: list[dict[str, Any]] = []
+            for r in note_rows:
+                try:
+                    exs = json.loads(r["examples_json"] or "[]")
+                except json.JSONDecodeError:
+                    exs = []
+                notes.append(
+                    {
+                        "note_id": r["note_id"],
+                        "language": r["language"],
+                        "title": r["title"],
+                        "summary": r["summary"] or "",
+                        "examples": [
+                            ex for ex in exs if isinstance(ex, dict) and ex.get("text")
+                        ],
+                        "updated_at": r["updated_at"] or "",
+                    }
+                )
+
+            grammar: list[dict[str, Any]] = []
+            for r in conn.execute(
+                "SELECT * FROM grammar_progress ORDER BY cluster_id"
+            ).fetchall():
+                try:
+                    weak = json.loads(r["weak_sub_items_json"] or "[]")
+                    if not isinstance(weak, list):
+                        weak = []
+                except json.JSONDecodeError:
+                    weak = []
+                grammar.append(
+                    {
+                        "cluster_id": r["cluster_id"],
+                        "mastery": r["mastery"] or "未学",
+                        "weak_sub_items": [str(x) for x in weak if str(x).strip()],
+                        "note": r["note"] or "",
+                        "updated_at": r["updated_at"] or "",
+                    }
+                )
+
+            bm_tomb: dict[str, str] = {}
+            note_tomb: dict[str, str] = {}
+            for r in conn.execute("SELECT entity, key, deleted_at FROM sync_tombstones"):
+                if r["entity"] == "bookmark":
+                    bm_tomb[r["key"]] = r["deleted_at"]
+                elif r["entity"] == "knowledge_note":
+                    note_tomb[r["key"]] = r["deleted_at"]
+
+            return {
+                "bookmarks": bookmarks,
+                "bookmark_tombstones": bm_tomb,
+                "knowledge_notes": notes,
+                "knowledge_note_tombstones": note_tomb,
+                "grammar_progress": grammar,
+            }
+        finally:
+            conn.close()
+
+    def merge_sync_data(self, data: dict[str, Any]) -> dict[str, int]:
+        """Merge a remote device snapshot into the local DB (last-write-wins by updated_at)."""
+        stats = {
+            "bookmarks_added": 0,
+            "bookmarks_updated": 0,
+            "bookmarks_deleted": 0,
+            "notes_added": 0,
+            "notes_updated": 0,
+            "notes_deleted": 0,
+            "grammar_updated": 0,
+        }
+        conn = self._connect()
+        try:
+            # ---- bookmarks: remote tombstones ----
+            bm_tomb = data.get("bookmark_tombstones")
+            if isinstance(bm_tomb, dict):
+                for key, deleted_at in bm_tomb.items():
+                    if not isinstance(key, str) or not isinstance(deleted_at, str) or not deleted_at:
+                        continue
+                    row = conn.execute(
+                        "SELECT updated_at, created_at FROM bookmarks WHERE key = ?",
+                        (key,),
+                    ).fetchone()
+                    if row is not None:
+                        local_ts = str(row["updated_at"] or row["created_at"] or "")
+                        if local_ts <= deleted_at:
+                            conn.execute("DELETE FROM bookmarks WHERE key = ?", (key,))
+                            stats["bookmarks_deleted"] += 1
+                    self._upsert_tombstone(conn, "bookmark", key, deleted_at)
+
+            # ---- bookmarks: remote records ----
+            remote_bms = data.get("bookmarks")
+            if isinstance(remote_bms, list):
+                for rec in remote_bms:
+                    if not isinstance(rec, dict):
+                        continue
+                    key = str(rec.get("key") or "").strip()
+                    surface = str(rec.get("surface") or "").strip()
+                    if not key or not surface:
+                        continue
+                    ts = str(rec.get("updated_at") or rec.get("created_at") or "")
+                    tomb = conn.execute(
+                        "SELECT deleted_at FROM sync_tombstones WHERE entity = 'bookmark' AND key = ?",
+                        (key,),
+                    ).fetchone()
+                    if tomb is not None and str(tomb["deleted_at"] or "") >= ts:
+                        continue
+                    local = conn.execute(
+                        "SELECT updated_at, created_at FROM bookmarks WHERE key = ?",
+                        (key,),
+                    ).fetchone()
+                    lang = "en" if rec.get("language") == "en" else "ja"
+                    values = (
+                        key,
+                        lang,
+                        surface,
+                        str(rec.get("reading") or ""),
+                        str(rec.get("meaning") or ""),
+                        str(rec.get("cue_text") or ""),
+                        str(rec.get("context_surface") or ""),
+                        str(rec.get("usage_note") or ""),
+                        str(rec.get("created_at") or ts),
+                        int(rec.get("srs_reps") or 0),
+                        float(rec.get("srs_interval_days") or 0.0),
+                        float(rec.get("srs_ease") or 2.5),
+                        str(rec.get("next_review_at") or ""),
+                        str(rec.get("last_reviewed_at") or ""),
+                        ts,
+                    )
+                    if local is None:
+                        conn.execute(
+                            """
+                            INSERT INTO bookmarks (
+                                key, language, surface, reading, meaning, cue_text,
+                                context_surface, usage_note, created_at,
+                                srs_reps, srs_interval_days, srs_ease,
+                                next_review_at, last_reviewed_at, updated_at
+                            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                            """,
+                            values,
+                        )
+                        stats["bookmarks_added"] += 1
+                        if tomb is not None:
+                            self._clear_tombstone(conn, "bookmark", key)
+                    else:
+                        local_ts = str(local["updated_at"] or local["created_at"] or "")
+                        if ts > local_ts:
+                            conn.execute(
+                                """
+                                UPDATE bookmarks SET
+                                    language = ?, surface = ?, reading = ?, meaning = ?,
+                                    cue_text = ?, context_surface = ?, usage_note = ?,
+                                    created_at = ?, srs_reps = ?, srs_interval_days = ?,
+                                    srs_ease = ?, next_review_at = ?, last_reviewed_at = ?,
+                                    updated_at = ?
+                                WHERE key = ?
+                                """,
+                                (
+                                    values[1], values[2], values[3], values[4],
+                                    values[5], values[6], values[7], values[8],
+                                    values[9], values[10], values[11], values[12],
+                                    values[13], values[14], key,
+                                ),
+                            )
+                            stats["bookmarks_updated"] += 1
+                            if tomb is not None:
+                                self._clear_tombstone(conn, "bookmark", key)
+
+            # ---- knowledge notes: remote tombstones ----
+            note_tomb = data.get("knowledge_note_tombstones")
+            if isinstance(note_tomb, dict):
+                for note_id, deleted_at in note_tomb.items():
+                    if not isinstance(note_id, str) or not isinstance(deleted_at, str) or not deleted_at:
+                        continue
+                    row = conn.execute(
+                        "SELECT updated_at FROM knowledge_notes WHERE note_id = ?",
+                        (note_id,),
+                    ).fetchone()
+                    if row is not None and str(row["updated_at"] or "") <= deleted_at:
+                        conn.execute(
+                            "DELETE FROM knowledge_notes WHERE note_id = ?", (note_id,)
+                        )
+                        stats["notes_deleted"] += 1
+                    self._upsert_tombstone(conn, "knowledge_note", note_id, deleted_at)
+
+            # ---- knowledge notes: remote records ----
+            remote_notes = data.get("knowledge_notes")
+            if isinstance(remote_notes, list):
+                for rec in remote_notes:
+                    if not isinstance(rec, dict):
+                        continue
+                    note_id = str(rec.get("note_id") or "").strip()
+                    title = str(rec.get("title") or "").strip()
+                    if not note_id or not title:
+                        continue
+                    ts = str(rec.get("updated_at") or "")
+                    tomb = conn.execute(
+                        "SELECT deleted_at FROM sync_tombstones WHERE entity = 'knowledge_note' AND key = ?",
+                        (note_id,),
+                    ).fetchone()
+                    if tomb is not None and str(tomb["deleted_at"] or "") >= ts:
+                        continue
+                    exs = rec.get("examples")
+                    exs_json = json.dumps(
+                        [ex for ex in exs if isinstance(ex, dict) and ex.get("text")]
+                        if isinstance(exs, list)
+                        else [],
+                        ensure_ascii=False,
+                    )
+                    lang = "en" if rec.get("language") == "en" else "ja"
+                    row = conn.execute(
+                        "SELECT updated_at FROM knowledge_notes WHERE note_id = ?",
+                        (note_id,),
+                    ).fetchone()
+                    if row is None:
+                        conn.execute(
+                            """
+                            INSERT INTO knowledge_notes
+                                (note_id, language, title, summary, examples_json, updated_at)
+                            VALUES (?, ?, ?, ?, ?, ?)
+                            """,
+                            (
+                                note_id,
+                                lang,
+                                title,
+                                str(rec.get("summary") or ""),
+                                exs_json,
+                                ts,
+                            ),
+                        )
+                        stats["notes_added"] += 1
+                        if tomb is not None:
+                            self._clear_tombstone(conn, "knowledge_note", note_id)
+                    elif ts > str(row["updated_at"] or ""):
+                        conn.execute(
+                            """
+                            UPDATE knowledge_notes
+                            SET language = ?, title = ?, summary = ?, examples_json = ?, updated_at = ?
+                            WHERE note_id = ?
+                            """,
+                            (
+                                lang,
+                                title,
+                                str(rec.get("summary") or ""),
+                                exs_json,
+                                ts,
+                                note_id,
+                            ),
+                        )
+                        stats["notes_updated"] += 1
+                        if tomb is not None:
+                            self._clear_tombstone(conn, "knowledge_note", note_id)
+
+            # ---- grammar progress ----
+            remote_grammar = data.get("grammar_progress")
+            if isinstance(remote_grammar, list):
+                for rec in remote_grammar:
+                    if not isinstance(rec, dict):
+                        continue
+                    cid = str(rec.get("cluster_id") or "").strip()
+                    ts = str(rec.get("updated_at") or "")
+                    if not cid or not ts:
+                        continue
+                    row = conn.execute(
+                        "SELECT updated_at FROM grammar_progress WHERE cluster_id = ?",
+                        (cid,),
+                    ).fetchone()
+                    if row is not None and str(row["updated_at"] or "") >= ts:
+                        continue
+                    weak = rec.get("weak_sub_items")
+                    weak_list = (
+                        [str(x).strip() for x in weak if str(x).strip()]
+                        if isinstance(weak, list)
+                        else []
+                    )
+                    conn.execute(
+                        """
+                        INSERT INTO grammar_progress
+                            (cluster_id, mastery, weak_sub_items_json, note, updated_at)
+                        VALUES (?, ?, ?, ?, ?)
+                        ON CONFLICT(cluster_id) DO UPDATE SET
+                            mastery = excluded.mastery,
+                            weak_sub_items_json = excluded.weak_sub_items_json,
+                            note = excluded.note,
+                            updated_at = excluded.updated_at
+                        """,
+                        (
+                            cid,
+                            str(rec.get("mastery") or "未学"),
+                            json.dumps(weak_list, ensure_ascii=False),
+                            str(rec.get("note") or ""),
+                            ts,
+                        ),
+                    )
+                    stats["grammar_updated"] += 1
+
+            conn.commit()
+            return stats
         finally:
             conn.close()
 

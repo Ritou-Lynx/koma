@@ -48,6 +48,7 @@
 2. 在来源页切换到「本地路径」直接粘贴视频路径（如 `F:\剧库\EP01.mkv`），或把视频放进剧库目录后在列表中选择即可开始。
 3. 无字幕视频首次转写会自动下载 `faster-whisper` `small` 模型（约 460 MB，走 `hf-mirror.com`，需联网一次）。
 4. 个人学习数据（生词本、闪卡、笔记、缓存）保存在安装目录的 `backend\.data\` 与视频旁的 `.echo.cache.json`，升级/卸载不会自动删除。
+5. 多台 Windows 电脑同步：在「设置 → 跨设备同步」填入一个**私有** GitHub 仓库（如 `yourname/koma-study-data`）和无到期时间的 Fine-grained PAT（仅授予该仓库 `Contents: Read and write`），收藏词句、知识笔记与语法进度会按设备快照（`devices/*.json`）自动合并和上传，视频与缓存不参与同步。
 
 > 安装包由 GitHub Actions 自动构建：推送 `v*` 标签会运行 `.github/workflows/release.yml`，打包脚本位于 `packaging/`（`build_payload.ps1` + `Koma.iss`），也可手动触发 `workflow_dispatch` 仅产出测试安装包。
 

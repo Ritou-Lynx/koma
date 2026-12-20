@@ -1290,14 +1290,13 @@ export const useSession = create<SessionState>()(
       syncBookmarksFromServer: async () => {
         try {
           const remote = await echoApi.listBookmarks();
-          if (remote.length === 0) return;
-          set((curr) => {
-            const merged = { ...curr.bookmarks };
-            for (const item of remote) {
-              merged[item.key] = item;
-            }
-            return { bookmarks: merged };
-          });
+          const nextMap: Record<string, BookmarkItem> = {};
+          for (const item of remote) {
+            nextMap[item.key] = item;
+          }
+          // The local SQLite database is the source of truth (including deletions
+          // merged from other devices), so mirror it exactly instead of unioning.
+          set({ bookmarks: nextMap });
         } catch {
           // Ignore offline errors
         }

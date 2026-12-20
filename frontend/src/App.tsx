@@ -75,25 +75,21 @@ export default function App() {
       });
   }, []);
 
-  // Restore last watched episode & catalog + sync persisted bookmarks
+  // Restore last watched episode & catalog + mirror bookmarks from local DB
   useEffect(() => {
     void useSession.getState().bootstrapSession();
+    void useSession.getState().syncBookmarksFromServer();
 
-    echoApi
-      .listBookmarks()
-      .then((items) => {
-        if (!Array.isArray(items) || items.length === 0) return;
-        useSession.setState((curr) => {
-          const merged = { ...curr.bookmarks };
-          for (const item of items) {
-            if (item.key) merged[item.key] = item;
-          }
-          return { bookmarks: merged };
-        });
-      })
-      .catch(() => {
-        // Offline standalone mode
-      });
+    // Pick up bookmarks merged from other devices after a background sync.
+    const refreshBookmarks = () => {
+      void useSession.getState().syncBookmarksFromServer();
+    };
+    const timer = window.setInterval(refreshBookmarks, 60_000);
+    window.addEventListener("focus", refreshBookmarks);
+    return () => {
+      window.clearInterval(timer);
+      window.removeEventListener("focus", refreshBookmarks);
+    };
   }, []);
 
   return (

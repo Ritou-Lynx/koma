@@ -10,7 +10,7 @@ from fastapi.responses import FileResponse
 
 from app.config import settings
 from app.schemas import HealthResponse
-from app.api import ai, articles, grammar, lookup, media, settings_api, sources, study
+from app.api import ai, articles, grammar, lookup, media, settings_api, sources, study, sync_api
 
 
 async def _daily_english_curator_loop() -> None:
@@ -29,10 +29,23 @@ async def _daily_english_curator_loop() -> None:
 @asynccontextmanager
 async def _lifespan(_app: FastAPI):
     task = asyncio.create_task(_daily_english_curator_loop())
+    sync_thread = None
+    try:
+        from app.study.github_sync import github_sync
+
+        github_sync.start()
+        sync_thread = github_sync
+    except Exception:
+        pass
     try:
         yield
     finally:
         task.cancel()
+        if sync_thread is not None:
+            try:
+                sync_thread.stop()
+            except Exception:
+                pass
 
 
 app = FastAPI(
@@ -105,6 +118,7 @@ app.include_router(media.router)
 app.include_router(ai.router)
 app.include_router(lookup.router)
 app.include_router(study.router)
+app.include_router(sync_api.router)
 app.include_router(settings_api.router)
 
 

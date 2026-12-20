@@ -19,6 +19,7 @@ import {
   Check,
   Copy,
   Loader2,
+  Pencil,
   Search,
   Send,
   Trash2,
@@ -118,6 +119,7 @@ function NotebookBody() {
   const bookmarksMap = useSession((s) => s.bookmarks);
   const rate = useSession((s) => s.rate);
   const removeBookmarkByKey = useSession((s) => s.removeBookmarkByKey);
+  const upsertBookmark = useSession((s) => s.upsertBookmark);
   const syncBookmarksFromServer = useSession((s) => s.syncBookmarksFromServer);
   const setOpen = useSession((s) => s.setOpen);
 
@@ -132,6 +134,9 @@ function NotebookBody() {
   );
   const [kindFilter, setKindFilter] = useState<KindFilter>("all");
   const [query, setQuery] = useState("");
+  const [editingKey, setEditingKey] = useState<string | null>(null);
+  const [noteDraft, setNoteDraft] = useState("");
+  const [savingNote, setSavingNote] = useState(false);
 
   const [notes, setNotes] = useState<KnowledgeNoteItem[]>([]);
   const [notesLoading, setNotesLoading] = useState(false);
@@ -220,6 +225,42 @@ function NotebookBody() {
         ),
     );
   }, [notes, noteQuery]);
+
+  const startEditBookmarkNote = (item: BookmarkItem) => {
+    if (editingKey === item.key) {
+      setEditingKey(null);
+      setNoteDraft("");
+      return;
+    }
+    setEditingKey(item.key);
+    setNoteDraft(item.usage_note ?? "");
+  };
+
+  const cancelEditBookmarkNote = () => {
+    setEditingKey(null);
+    setNoteDraft("");
+  };
+
+  const handleSaveBookmarkNote = async (item: BookmarkItem) => {
+    if (savingNote) return;
+    setSavingNote(true);
+    try {
+      const nextNote = noteDraft.trim();
+      const saved = await upsertBookmark({
+        language: item.language,
+        surface: item.surface,
+        usage_note: nextNote,
+        replace_usage_note: true,
+      });
+      if (saved) {
+        toast.success(nextNote ? "已保存笔记" : "已清空笔记");
+        setEditingKey(null);
+        setNoteDraft("");
+      }
+    } finally {
+      setSavingNote(false);
+    }
+  };
 
   const handleDeleteNote = async (noteId: string) => {
     setNotes((prev) => prev.filter((n) => n.note_id !== noteId));
@@ -395,10 +436,14 @@ function NotebookBody() {
             ) : (
               sortedBookmarks.map((item) => {
                 const isSent = isSentenceBookmark(item);
+                const isEditingNote = editingKey === item.key;
                 return (
                   <div
                     key={item.key}
-                    className="group rounded-lg border bg-background/50 px-4 py-3 transition-smooth hover:bg-secondary/40"
+                    className={cn(
+                      "group rounded-lg border bg-background/50 px-4 py-3 transition-smooth hover:bg-secondary/40",
+                      isEditingNote && "border-ring/50 bg-secondary/30",
+                    )}
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0 flex-1">
@@ -433,14 +478,66 @@ function NotebookBody() {
                             {item.meaning}
                           </p>
                         )}
-                        {!isSent && item.usage_note && (
+                        {isEditingNote ? (
+                          <form
+                            onSubmit={(e) => {
+                              e.preventDefault();
+                              void handleSaveBookmarkNote(item);
+                            }}
+                            onKeyDown={(e) => {
+                              if (e.key === "Escape") {
+                                e.preventDefault();
+                                cancelEditBookmarkNote();
+                              }
+                            }}
+                            className="mt-2 space-y-2"
+                          >
+                            <textarea
+                              autoFocus
+                              lang={item.language}
+                              rows={3}
+                              value={noteDraft}
+                              onChange={(e) => setNoteDraft(e.target.value)}
+                              placeholder={
+                                isSent
+                                  ? "写下这句的语气、用法或记忆点…"
+                                  : "补充常见变形、搭配或记忆点…"
+                              }
+                              className="w-full resize-y rounded border bg-background px-2.5 py-1.5 text-xs leading-relaxed text-foreground focus:border-ring/70 focus:outline-none"
+                              data-ocid="notebook.bookmark.note_input"
+                            />
+                            <div className="flex items-center justify-end gap-1.5">
+                              <button
+                                type="button"
+                                onClick={cancelEditBookmarkNote}
+                                className="inline-flex h-6 items-center rounded px-2 text-[11px] text-muted-foreground transition-smooth hover:bg-secondary hover:text-foreground"
+                              >
+                                取消
+                              </button>
+                              <button
+                                type="submit"
+                                disabled={savingNote}
+                                data-ocid="notebook.bookmark.note_save.button"
+                                className="inline-flex h-6 items-center gap-1 rounded bg-primary px-2.5 text-[11px] font-medium text-primary-foreground transition-smooth hover:opacity-90 disabled:opacity-50"
+                              >
+                                {savingNote ? (
+                                  <Loader2 className="size-3 animate-spin" />
+                                ) : (
+                                  <Check className="size-3" />
+                                )}
+                                <span>保存笔记</span>
+                              </button>
+                            </div>
+                          </form>
+                        ) : item.usage_note ? (
                           <p
                             lang={item.language}
                             className="mt-1.5 whitespace-pre-wrap rounded bg-secondary/35 px-2.5 py-1.5 text-[11px] leading-relaxed text-muted-foreground/90"
+                            data-ocid="notebook.bookmark.note_text"
                           >
                             {item.usage_note}
                           </p>
-                        )}
+                        ) : null}
                         {!isSent && item.cue_text && (
                           <p
                             lang={item.language}
@@ -452,6 +549,20 @@ function NotebookBody() {
                       </div>
 
                       <div className="flex shrink-0 items-center gap-1 opacity-75 transition-smooth group-hover:opacity-100">
+                        <button
+                          type="button"
+                          aria-label={item.usage_note ? "编辑笔记" : "添加笔记"}
+                          title={item.usage_note ? "编辑笔记" : "添加笔记"}
+                          onClick={() => startEditBookmarkNote(item)}
+                          data-ocid="notebook.bookmark.note_button"
+                          className={cn(
+                            "grid size-7 place-items-center rounded text-muted-foreground hover:bg-secondary hover:text-foreground",
+                            isEditingNote && "bg-secondary text-foreground",
+                            !item.usage_note && "text-primary/80",
+                          )}
+                        >
+                          <Pencil className="size-3.5" />
+                        </button>
                         <button
                           type="button"
                           aria-label="朗读"

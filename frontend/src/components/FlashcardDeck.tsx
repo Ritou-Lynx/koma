@@ -796,7 +796,7 @@ export function FlashcardDeck() {
                 </p>
               )}
 
-              {!isSentence && currentCard.usage_note && (
+              {currentCard.usage_note && (
                 <div
                   lang={currentCard.language}
                   className="whitespace-pre-wrap rounded-md border border-border/70 bg-secondary/30 px-3 py-2 text-xs leading-relaxed text-foreground/85"

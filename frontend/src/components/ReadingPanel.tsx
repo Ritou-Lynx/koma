@@ -52,7 +52,6 @@ function SavedCardNoteBlock({
   }, [bookmark?.key]);
 
   if (!bookmark) return null;
-  if (!bookmark.usage_note && !editing) return null;
 
   return (
     <div
@@ -70,11 +69,12 @@ function SavedCardNoteBlock({
               setDraft(bookmark.usage_note ?? "");
               setEditing(true);
             }}
+            data-ocid="reading.saved_note.edit_button"
             className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[11px] text-muted-foreground transition-smooth hover:bg-secondary hover:text-foreground"
-            title="编辑词卡附注"
+            title={bookmark.usage_note ? "编辑词卡附注" : "添加词卡附注"}
           >
             <Pencil className="size-3" />
-            <span>编辑</span>
+            <span>{bookmark.usage_note ? "编辑" : "添加"}</span>
           </button>
         )}
       </div>
@@ -126,12 +126,16 @@ function SavedCardNoteBlock({
             </button>
           </div>
         </form>
-      ) : (
+      ) : bookmark.usage_note ? (
         <p
           lang={language}
           className="whitespace-pre-wrap leading-relaxed text-foreground/90"
         >
           {bookmark.usage_note}
+        </p>
+      ) : (
+        <p className="text-[11px] leading-relaxed text-muted-foreground/70">
+          还没有附注，点右上角「添加」写下常见变形、搭配或记忆点。
         </p>
       )}
     </div>

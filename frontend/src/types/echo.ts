@@ -326,6 +326,43 @@ export interface AppSettingsPayload {
   grammar_dir?: string;
   feishu_study_dir?: string;
   bilibili_sessdata?: string | null;
+  gh_sync_enabled?: boolean;
+  gh_sync_repo?: string;
+  gh_sync_token?: string | null;
+  gh_sync_device_name?: string;
+}
+
+export interface GitHubSyncResult {
+  pushed?: boolean;
+  remote_devices?: number;
+  bookmarks_added?: number;
+  bookmarks_updated?: number;
+  bookmarks_deleted?: number;
+  notes_added?: number;
+  notes_updated?: number;
+  notes_deleted?: number;
+  grammar_updated?: number;
+  error?: string;
+}
+
+export interface GitHubSyncStatus {
+  enabled: boolean;
+  configured: boolean;
+  repo: string;
+  device_id: string;
+  device_name: string;
+  syncing: boolean;
+  last_sync_at: string;
+  last_error: string;
+  last_result?: GitHubSyncResult | null;
+  interval_sec: number;
+}
+
+export interface GitHubSyncTestResult {
+  ok: boolean;
+  login?: string;
+  repo?: string;
+  message: string;
 }
 
 export interface AppSettingsResponse {
@@ -351,6 +388,11 @@ export interface AppSettingsResponse {
   feishu_inbox_detected?: boolean;
   bilibili_sessdata_set: boolean;
   bilibili_sessdata_masked: string;
+  gh_sync_enabled?: boolean;
+  gh_sync_repo?: string;
+  gh_sync_token_set?: boolean;
+  gh_sync_token_masked?: string;
+  gh_sync_device_name?: string;
   tailscale_url?: string;
   lan_url?: string;
   tools: Record<string, boolean>;
@@ -603,6 +645,7 @@ export interface BookmarkItem {
   srs_ease?: number;
   next_review_at?: string;
   last_reviewed_at?: string;
+  updated_at?: string;
 }
 
 export interface CanonicalFormResponse {

@@ -17,6 +17,9 @@ import type {
   AppSettingsPayload,
   AppSettingsResponse,
   BrowseDirsResponse,
+  GitHubSyncResult,
+  GitHubSyncStatus,
+  GitHubSyncTestResult,
   MediaRootInspection,
 } from "@/types/echo";
 import {
@@ -25,11 +28,13 @@ import {
   ChevronRight,
   CircleAlert,
   CircleCheck,
+  Cloud,
   Copy,
   Folder,
   FolderOpen,
   Loader2,
   Play,
+  RefreshCw,
   Smartphone,
   Terminal,
   X,
@@ -83,6 +88,30 @@ const INPUT_CLS =
 
 const SELECT_CLS =
   "h-9 w-full rounded-md border bg-background px-2.5 text-xs text-foreground focus:border-ring/70 focus:outline-none";
+
+function formatSyncTime(iso: string): string {
+  if (!iso) return "尚未同步";
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return iso;
+  return d.toLocaleString();
+}
+
+function summarizeSyncResult(r?: GitHubSyncResult | null): string {
+  if (!r) return "";
+  if (r.error) return "失败";
+  const merged =
+    (r.bookmarks_added ?? 0) +
+    (r.bookmarks_updated ?? 0) +
+    (r.bookmarks_deleted ?? 0) +
+    (r.notes_added ?? 0) +
+    (r.notes_updated ?? 0) +
+    (r.notes_deleted ?? 0) +
+    (r.grammar_updated ?? 0);
+  const parts: string[] = [r.pushed ? "已上传本机改动" : "本机无新改动"];
+  if (merged > 0) parts.push(`合并 ${merged} 项`);
+  if (r.remote_devices) parts.push(`其他设备 ${r.remote_devices} 台`);
+  return parts.join(" · ");
+}
 
 function FieldLabel({ label, tip }: { label: string; tip?: string }) {
   return (
@@ -158,11 +187,23 @@ function SettingsBody({ onClose }: { onClose: () => void }) {
     grammar_dir: "",
     feishu_study_dir: "",
     bilibili_sessdata: null,
+    gh_sync_enabled: false,
+    gh_sync_repo: "",
+    gh_sync_token: null,
+    gh_sync_device_name: "",
   });
   const [apiKeyDraft, setApiKeyDraft] = useState("");
   const [editingApiKey, setEditingApiKey] = useState(false);
   const [sessdataDraft, setSessdataDraft] = useState("");
   const [editingSessdata, setEditingSessdata] = useState(false);
+  const [ghTokenDraft, setGhTokenDraft] = useState("");
+  const [editingGhToken, setEditingGhToken] = useState(false);
+  const [ghStatus, setGhStatus] = useState<GitHubSyncStatus | null>(null);
+  const [ghTesting, setGhTesting] = useState(false);
+  const [ghSyncing, setGhSyncing] = useState(false);
+  const [ghTestResult, setGhTestResult] = useState<GitHubSyncTestResult | null>(
+    null,
+  );
 
   // 剧库目录：实时校验 + 内置文件夹选择器
   const [mediaCheck, setMediaCheck] = useState<MediaRootInspection | null>(null);
@@ -243,7 +284,19 @@ function SettingsBody({ onClose }: { onClose: () => void }) {
           grammar_dir: res.grammar_dir ?? "",
           feishu_study_dir: res.feishu_study_dir ?? "",
           bilibili_sessdata: null,
+          gh_sync_enabled: Boolean(res.gh_sync_enabled),
+          gh_sync_repo: res.gh_sync_repo ?? "",
+          gh_sync_token: null,
+          gh_sync_device_name: res.gh_sync_device_name ?? "",
         });
+        void echoApi
+          .getGitHubSyncStatus()
+          .then((st) => {
+            if (!cancelled) setGhStatus(st);
+          })
+          .catch(() => {
+            // ignore status errors while loading settings
+          });
       })
       .catch((err) => {
         if (!cancelled) {
@@ -275,6 +328,72 @@ function SettingsBody({ onClose }: { onClose: () => void }) {
     return ready ? `${base} ✓` : base;
   };
 
+  const persistDraftSettings = async (): Promise<AppSettingsResponse> => {
+    const updated = await echoApi.updateSettings({
+      ...form,
+      openai_api_key: apiKeyDraft.trim() !== "" ? apiKeyDraft.trim() : null,
+      bilibili_sessdata:
+        sessdataDraft.trim() !== "" ? sessdataDraft.trim() : null,
+      gh_sync_token: ghTokenDraft.trim() !== "" ? ghTokenDraft.trim() : null,
+    });
+    setServerState(updated);
+    if (apiKeyDraft.trim() !== "") setApiKeyDraft("");
+    if (sessdataDraft.trim() !== "") setSessdataDraft("");
+    if (ghTokenDraft.trim() !== "") {
+      setGhTokenDraft("");
+      setEditingGhToken(false);
+    }
+    return updated;
+  };
+
+  const handleTestGh = async () => {
+    setGhTesting(true);
+    setGhTestResult(null);
+    try {
+      await persistDraftSettings();
+      const res = await echoApi.testGitHubSync();
+      setGhTestResult(res);
+      if (res.ok) toast.success(res.message);
+      else toast.error(res.message);
+    } catch (err) {
+      const message = err instanceof Error ? err.message : "测试连接失败";
+      setGhTestResult({ ok: false, message });
+      toast.error(message);
+    } finally {
+      setGhTesting(false);
+    }
+  };
+
+  const handleRunGhSync = async () => {
+    setGhSyncing(true);
+    setGhTestResult(null);
+    try {
+      await persistDraftSettings();
+      const status = await echoApi.runGitHubSync();
+      setGhStatus(status);
+      if (status.last_error) {
+        toast.error(`同步失败：${status.last_error}`);
+      } else {
+        const merged =
+          (status.last_result?.bookmarks_added ?? 0) +
+          (status.last_result?.bookmarks_updated ?? 0) +
+          (status.last_result?.bookmarks_deleted ?? 0) +
+          (status.last_result?.notes_added ?? 0) +
+          (status.last_result?.notes_updated ?? 0) +
+          (status.last_result?.notes_deleted ?? 0) +
+          (status.last_result?.grammar_updated ?? 0);
+        toast.success(
+          `同步完成${status.last_result?.pushed ? " · 已上传本机快照" : ""}${merged > 0 ? ` · 合并 ${merged} 项` : ""}`,
+        );
+        void useSession.getState().syncBookmarksFromServer();
+      }
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "同步失败");
+    } finally {
+      setGhSyncing(false);
+    }
+  };
+
   const handleSave = async () => {
     setSaving(true);
     try {
@@ -283,10 +402,13 @@ function SettingsBody({ onClose }: { onClose: () => void }) {
         openai_api_key: apiKeyDraft.trim() !== "" ? apiKeyDraft.trim() : null,
         bilibili_sessdata:
           sessdataDraft.trim() !== "" ? sessdataDraft.trim() : null,
+        gh_sync_token: ghTokenDraft.trim() !== "" ? ghTokenDraft.trim() : null,
       });
       setServerState(updated);
       setApiKeyDraft("");
       setSessdataDraft("");
+      setGhTokenDraft("");
+      setEditingGhToken(false);
       void refreshCatalog();
       toast.success("已保存");
       if (mediaCheck && (mediaCheck.error || !mediaCheck.is_dir)) {
@@ -755,6 +877,179 @@ function SettingsBody({ onClose }: { onClose: () => void }) {
                   className={INPUT_CLS}
                 />
               </div>
+            </div>
+          </section>
+
+          {/* 3a. Multi-device sync via private GitHub repository */}
+          <section className="space-y-3 seam-t pt-5">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-1.5">
+                <Cloud className="size-3.5 text-primary" />
+                <h3 className="text-xs font-medium text-foreground">
+                  跨设备同步（GitHub 私有仓库）
+                </h3>
+              </div>
+              <label className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 text-[11px] text-muted-foreground">
+                <input
+                  type="checkbox"
+                  checked={Boolean(form.gh_sync_enabled)}
+                  onChange={(e) =>
+                    setForm((f) => ({
+                      ...f,
+                      gh_sync_enabled: e.target.checked,
+                    }))
+                  }
+                  className="size-3.5 accent-[var(--primary)]"
+                  data-ocid="settings.gh_sync.enabled.checkbox"
+                />
+                <span>启用自动同步</span>
+              </label>
+            </div>
+
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div className="space-y-1.5">
+                <FieldLabel
+                  label="数据仓库（owner/repo）"
+                  tip="单独新建一个 Private 私有仓库存放学习数据，不要使用公开仓库；首次同步会自动创建 devices/ 目录"
+                />
+                <input
+                  type="text"
+                  value={form.gh_sync_repo ?? ""}
+                  onChange={(e) =>
+                    setForm((f) => ({ ...f, gh_sync_repo: e.target.value }))
+                  }
+                  placeholder="yourname/koma-study-data"
+                  className={INPUT_CLS}
+                  data-ocid="settings.gh_sync.repo.input"
+                />
+              </div>
+              <div className="space-y-1.5">
+                <FieldLabel
+                  label="设备名称（选填）"
+                  tip="留空则使用电脑主机名；两台电脑使用不同名称便于辨认"
+                />
+                <input
+                  type="text"
+                  value={form.gh_sync_device_name ?? ""}
+                  onChange={(e) =>
+                    setForm((f) => ({
+                      ...f,
+                      gh_sync_device_name: e.target.value,
+                    }))
+                  }
+                  placeholder={
+                    ghStatus?.device_name
+                      ? `默认：${ghStatus.device_name}`
+                      : "留空使用电脑名"
+                  }
+                  className={INPUT_CLS}
+                  data-ocid="settings.gh_sync.device.input"
+                />
+              </div>
+              <div className="space-y-1.5 sm:col-span-2">
+                <FieldLabel
+                  label="细粒度访问令牌（Fine-grained PAT，可设为无到期时间）"
+                  tip="仅授权该数据仓库的 Contents: Read and write；令牌只保存在本机 .env 中"
+                />
+                {serverState?.gh_sync_token_set && !editingGhToken ? (
+                  <div className="flex h-9 items-center justify-between gap-2 rounded-md border bg-secondary/40 px-3 text-xs">
+                    <span className="truncate font-mono text-foreground">
+                      已保存 ({serverState.gh_sync_token_masked})
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setEditingGhToken(true);
+                        setGhTokenDraft("");
+                      }}
+                      className="shrink-0 text-[11px] text-primary hover:underline"
+                    >
+                      更换
+                    </button>
+                  </div>
+                ) : (
+                  <input
+                    type="password"
+                    value={ghTokenDraft}
+                    onChange={(e) => setGhTokenDraft(e.target.value)}
+                    placeholder="github_pat_…"
+                    className={INPUT_CLS}
+                    data-ocid="settings.gh_sync.token.input"
+                  />
+                )}
+              </div>
+            </div>
+
+            <div className="space-y-2 rounded-lg border bg-background/50 p-3 text-xs">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="min-w-0 text-[11px] text-muted-foreground">
+                  {ghStatus?.last_error ? (
+                    <span
+                      className="text-destructive"
+                      data-ocid="settings.gh_sync.error"
+                    >
+                      上次同步失败：{ghStatus.last_error}
+                    </span>
+                  ) : ghStatus?.last_sync_at ? (
+                    <span data-ocid="settings.gh_sync.status">
+                      上次同步：{formatSyncTime(ghStatus.last_sync_at)} ·{" "}
+                      {summarizeSyncResult(ghStatus.last_result)}
+                    </span>
+                  ) : (
+                    <span>
+                      尚未同步；启用后会在启动时、数据变动后以及定时自动合并和上传。
+                    </span>
+                  )}
+                </div>
+                <div className="flex shrink-0 items-center gap-2">
+                  <button
+                    type="button"
+                    disabled={ghTesting || saving || ghSyncing}
+                    onClick={() => void handleTestGh()}
+                    data-ocid="settings.gh_sync.test.button"
+                    className="inline-flex h-7 items-center gap-1 rounded-md bg-secondary px-2.5 text-[11px] text-foreground transition-smooth hover:bg-muted disabled:opacity-50"
+                  >
+                    {ghTesting ? (
+                      <Loader2 className="size-3 animate-spin" />
+                    ) : (
+                      <CircleCheck className="size-3" />
+                    )}
+                    <span>测试连接</span>
+                  </button>
+                  <button
+                    type="button"
+                    disabled={ghSyncing || saving || ghTesting}
+                    onClick={() => void handleRunGhSync()}
+                    data-ocid="settings.gh_sync.run.button"
+                    className="inline-flex h-7 items-center gap-1 rounded-md bg-primary px-2.5 text-[11px] font-medium text-primary-foreground transition-smooth hover:opacity-90 disabled:opacity-50"
+                  >
+                    {ghSyncing ? (
+                      <Loader2 className="size-3 animate-spin" />
+                    ) : (
+                      <RefreshCw className="size-3" />
+                    )}
+                    <span>立即同步</span>
+                  </button>
+                </div>
+              </div>
+              {ghTestResult && (
+                <p
+                  className={cn(
+                    "text-[11px] leading-relaxed",
+                    ghTestResult.ok ? "text-primary" : "text-destructive",
+                  )}
+                  data-ocid="settings.gh_sync.test_result"
+                >
+                  {ghTestResult.message}
+                </p>
+              )}
+              <p className="text-[11px] leading-relaxed text-muted-foreground/80">
+                同步范围：收藏词句（含附注与复习进度）、知识笔记、语法笔记与掌握度。每台电脑在私有仓库的
+                devices/ 下保存一份明文 JSON 快照，按条目取较新版本合并，删除也会同步；视频与缓存不参与同步。在
+                GitHub「Settings → Developer settings → Personal access tokens →
+                Fine-grained tokens」新建令牌：Repository access 只选该私有仓库，Permissions
+                授予 Contents: Read and write，Expiration 可选 No expiration。
+              </p>
             </div>
           </section>
 
