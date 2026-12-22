@@ -25,9 +25,9 @@ from app.media.pipeline import (
     align_subtitles,
     get_transcribe_progress,
     load_or_build_session,
-    prepare_playable_media,
     probe_subtitle_tracks,
     scan_media_library,
+    schedule_playable_media,
     transcribe_video,
 )
 from app.schemas import (
@@ -89,8 +89,7 @@ def get_session_detail(session_id: str) -> SessionDetailResponse:
     media_url: Optional[str] = None
     if rec.video_path and Path(rec.video_path).exists():
         try:
-            _playable, media_warnings = prepare_playable_media(rec.video_path)
-            warnings.extend(media_warnings)
+            warnings.extend(schedule_playable_media(rec.video_path))
             media_url = f"/api/media/{rec.session_id}"
         except MediaPipelineError as exc:
             warnings.append(exc.detail)

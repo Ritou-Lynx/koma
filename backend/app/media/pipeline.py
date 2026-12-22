@@ -7,6 +7,7 @@ import os
 import re
 import statistics
 import subprocess
+import threading
 import uuid
 from collections import Counter
 from pathlib import Path
@@ -43,6 +44,11 @@ VIDEO_EXTENSIONS = {".mp4", ".mkv", ".webm", ".mov", ".avi", ".m4v", ".ts", ".fl
 SUBTITLE_EXTENSIONS = {".ass", ".ssa", ".srt", ".vtt", ".lrc"}
 NATIVE_BROWSER_VIDEO_EXTS = {".mp4", ".webm", ".m4v", ".mov"}
 BITMAP_SUBTITLE_CODECS = {"hdmv_pgs_subtitle", "dvd_subtitle", "dvb_subtitle", "xsub", "pgssub"}
+# Audio codecs that can be stream-copied into MP4 and decoded by Edge/WebView2 & Chromium.
+MP4_COPY_AUDIO_CODECS = {"aac", "mp3", "ac3", "eac3"}
+
+# One MKV -> MP4 remux at a time: avoids piling up ffmpeg processes on slow disks.
+_REMUX_LOCK = threading.Lock()
 
 ALLOWED_URL_DOMAINS = (
     "bilibili.com",
@@ -83,6 +89,22 @@ class MediaPipelineError(Exception):
         super().__init__(detail)
         self.detail = detail
         self.status_code = status_code
+
+
+def _run_hidden(cmd: list[str], **kwargs: Any) -> subprocess.CompletedProcess:
+    """
+    Run a console tool (ffmpeg / ffprobe / ffsubsync / yt-dlp) without popping up a
+    terminal window. The desktop app runs under pythonw.exe (no console), so any
+    console child process would otherwise get its own visible black window on Windows.
+    """
+    kwargs.setdefault("stdin", subprocess.DEVNULL)
+    kwargs.setdefault("capture_output", True)
+    flags = int(kwargs.get("creationflags") or 0)
+    if os.name == "nt":
+        flags |= getattr(subprocess, "CREATE_NO_WINDOW", 0)
+    if flags:
+        kwargs["creationflags"] = flags
+    return subprocess.run(cmd, **kwargs)
 
 
 def _subtitle_sort_key(sub_path: Path, video_stem: str) -> tuple[int, int, str]:
@@ -215,9 +237,8 @@ def probe_subtitle_tracks(video_path: str | Path) -> list[SubtitleTrackInfo]:
                 "本机未检测到 ffprobe / ffmpeg，无法探测视频内封字幕轨。",
                 status_code=503,
             )
-        proc_ff = subprocess.run(
-            [ffmpeg_bin, "-hide_banner", "-i", str(vp)],
-            capture_output=True,
+        proc_ff = _run_hidden(
+            [ffmpeg_bin, "-nostdin", "-hide_banner", "-i", str(vp)],
             text=True,
             encoding="utf-8",
             errors="replace",
@@ -263,7 +284,7 @@ def probe_subtitle_tracks(video_path: str | Path) -> list[SubtitleTrackInfo]:
         "json",
         str(vp),
     ]
-    proc = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
+    proc = _run_hidden(cmd, text=True, encoding="utf-8", errors="replace")
     if proc.returncode != 0:
         err_msg = (proc.stderr or "").strip() or "未知错误"
         raise MediaPipelineError(f"ffprobe 探测内封字幕轨失败: {err_msg}", status_code=400)
@@ -359,6 +380,7 @@ def extract_embedded_subtitle(
 
     cmd = [
         ffmpeg_bin,
+        "-nostdin",
         "-y",
         "-v",
         "error",
@@ -368,7 +390,7 @@ def extract_embedded_subtitle(
         map_arg,
         str(out_path),
     ]
-    proc = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
+    proc = _run_hidden(cmd, text=True, encoding="utf-8", errors="replace")
     if proc.returncode != 0 or not out_path.exists() or out_path.stat().st_size == 0:
         if out_path.exists():
             out_path.unlink(missing_ok=True)
@@ -378,11 +400,162 @@ def extract_embedded_subtitle(
     return out_path
 
 
+_AUDIO_STREAM_RE = re.compile(
+    r"Stream\s+#\d+:\d+(?:\[[^\]]*\])?(?:\([^)]*\))?:\s+Audio:\s+([A-Za-z0-9_]+)"
+)
+
+
+def _remux_path_for(vp: Path) -> Path:
+    remux_dir = settings.data_dir / "remux"
+    remux_dir.mkdir(parents=True, exist_ok=True)
+    stat = vp.stat()
+    remux_hash = hashlib.sha256(
+        f"{vp}:{stat.st_size}:{int(stat.st_mtime)}".encode("utf-8")
+    ).hexdigest()[:14]
+    return remux_dir / f"{remux_hash}.mp4"
+
+
+def _remux_marker_path(remux_path: Path) -> Path:
+    return remux_path.with_name(remux_path.name + ".ok")
+
+
+def _remux_ready(remux_path: Path) -> bool:
+    """
+    Only trust a cached remux that was published by the atomic rename (marker written
+    afterwards). Legacy/half-written files without a marker are re-built once instead of
+    being served forever as a broken video.
+    """
+    try:
+        return (
+            remux_path.is_file()
+            and remux_path.stat().st_size > 0
+            and _remux_marker_path(remux_path).is_file()
+        )
+    except OSError:
+        return False
+
+
+def _probe_first_audio_codec(vp: Path) -> str:
+    """Detect the first audio stream codec so compatible tracks can be stream-copied."""
+    bins = settings.binaries()
+    ffprobe_bin = bins.get("ffprobe")
+    if ffprobe_bin:
+        try:
+            proc = _run_hidden(
+                [
+                    ffprobe_bin,
+                    "-v",
+                    "error",
+                    "-select_streams",
+                    "a:0",
+                    "-show_entries",
+                    "stream=codec_name",
+                    "-of",
+                    "csv=p=0",
+                    str(vp),
+                ],
+                text=True,
+                encoding="utf-8",
+                errors="replace",
+            )
+            if proc.returncode == 0:
+                lines = [ln.strip().lower() for ln in (proc.stdout or "").splitlines() if ln.strip()]
+                if lines:
+                    return lines[0]
+        except Exception:
+            pass
+    ffmpeg_bin = bins.get("ffmpeg")
+    if ffmpeg_bin:
+        try:
+            proc = _run_hidden(
+                [ffmpeg_bin, "-nostdin", "-hide_banner", "-i", str(vp)],
+                text=True,
+                encoding="utf-8",
+                errors="replace",
+            )
+            for line in (proc.stderr or proc.stdout or "").splitlines():
+                m = _AUDIO_STREAM_RE.search(line)
+                if m:
+                    return m.group(1).lower()
+        except Exception:
+            pass
+    return ""
+
+
+def _remux_locked(vp: Path, remux_path: Path, ffmpeg_bin: str) -> tuple[Path, list[str]]:
+    """
+    Single-flight MKV -> MP4 remux.
+    - Serialized by _REMUX_LOCK and re-checks the cache, so concurrent requests never run
+      duplicate ffmpeg processes or write to the same output file.
+    - Audio is stream-copied (no re-encode) when the codec is browser-safe; otherwise AAC.
+    - Output is written to a private temp file and published via os.replace.
+    """
+    with _REMUX_LOCK:
+        if _remux_ready(remux_path):
+            return remux_path, []
+
+        audio_codec = _probe_first_audio_codec(vp)
+        audio_modes: list[str] = []
+        if audio_codec in MP4_COPY_AUDIO_CODECS:
+            audio_modes.append("copy")
+        audio_modes.append("aac")
+
+        tmp_path = remux_path.with_name(
+            f".{remux_path.stem}.{uuid.uuid4().hex[:8]}.tmp.mp4"
+        )
+        last_err = ""
+        try:
+            for audio_mode in audio_modes:
+                cmd = [
+                    ffmpeg_bin,
+                    "-nostdin",
+                    "-y",
+                    "-v",
+                    "error",
+                    "-i",
+                    str(vp),
+                    "-map",
+                    "0:v:0",
+                    "-map",
+                    "0:a:0?",
+                    "-c:v",
+                    "copy",
+                    "-c:a",
+                    audio_mode,
+                    "-movflags",
+                    "+faststart",
+                    "-f",
+                    "mp4",
+                    str(tmp_path),
+                ]
+                proc = _run_hidden(cmd, text=True, encoding="utf-8", errors="replace")
+                if proc.returncode == 0 and tmp_path.is_file() and tmp_path.stat().st_size > 0:
+                    os.replace(tmp_path, remux_path)
+                    try:
+                        _remux_marker_path(remux_path).write_text("remux-v2", encoding="utf-8")
+                    except OSError:
+                        pass
+                    return remux_path, []
+                last_err = (proc.stderr or "").strip()[:160]
+                tmp_path.unlink(missing_ok=True)
+        except Exception as exc:
+            last_err = str(exc)[:160]
+        finally:
+            try:
+                tmp_path.unlink(missing_ok=True)
+            except OSError:
+                pass
+
+    return vp, [
+        f"MKV 无损转封装 MP4 未成功（{last_err or '编码不兼容'}），已回退为原始文件流。"
+    ]
+
+
 def prepare_playable_media(video_path: str | Path) -> tuple[Path, list[str]]:
     """
     Prepare browser-streamable media file:
     - .mp4 / .webm / .m4v / .mov -> served directly
-    - .mkv / others -> lossless video copy + AAC faststart remux into settings.data_dir / 'remux' if ffmpeg exists
+    - .mkv / others -> lossless video copy + browser-safe audio faststart remux into settings.data_dir / 'remux'
     """
     vp = Path(video_path).resolve()
     if not vp.exists() or not vp.is_file():
@@ -391,15 +564,8 @@ def prepare_playable_media(video_path: str | Path) -> tuple[Path, list[str]]:
     if vp.suffix.lower() in NATIVE_BROWSER_VIDEO_EXTS:
         return vp, []
 
-    remux_dir = settings.data_dir / "remux"
-    remux_dir.mkdir(parents=True, exist_ok=True)
-    stat = vp.stat()
-    remux_hash = hashlib.sha256(
-        f"{vp}:{stat.st_size}:{int(stat.st_mtime)}".encode("utf-8")
-    ).hexdigest()[:14]
-    remux_path = remux_dir / f"{remux_hash}.mp4"
-
-    if remux_path.exists() and remux_path.stat().st_size > 0:
+    remux_path = _remux_path_for(vp)
+    if _remux_ready(remux_path):
         return remux_path, []
 
     ffmpeg_bin = settings.binaries().get("ffmpeg")
@@ -408,35 +574,50 @@ def prepare_playable_media(video_path: str | Path) -> tuple[Path, list[str]]:
             f"当前视频为 {vp.suffix} 容器，本机未检测到 ffmpeg（可在 .env 中配置 FFMPEG_BIN），已直接提供原文件流，部分浏览器可能无法解码音视频。"
         ]
 
-    cmd = [
-        ffmpeg_bin,
-        "-y",
-        "-v",
-        "error",
-        "-i",
-        str(vp),
-        "-map",
-        "0:v:0",
-        "-map",
-        "0:a:0?",
-        "-c:v",
-        "copy",
-        "-c:a",
-        "aac",
-        "-movflags",
-        "+faststart",
-        str(remux_path),
-    ]
-    proc = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
-    if proc.returncode == 0 and remux_path.exists() and remux_path.stat().st_size > 0:
-        return remux_path, []
+    return _remux_locked(vp, remux_path, ffmpeg_bin)
 
-    if remux_path.exists():
-        remux_path.unlink(missing_ok=True)
-    err_hint = (proc.stderr or "").strip()[:160]
-    return vp, [
-        f"MKV 无损转封装 MP4 未成功（{err_hint or '编码不兼容'}），已回退为原始文件流。"
-    ]
+
+def _prepare_playable_media_quiet(video_path: str) -> None:
+    try:
+        prepare_playable_media(video_path)
+    except Exception:
+        pass
+
+
+def schedule_playable_media(video_path: str | Path) -> list[str]:
+    """
+    Non-blocking variant used while loading / switching sessions: if the episode still needs
+    MKV -> MP4 remuxing, start it in a background thread instead of making the session
+    request wait for a full-episode copy. /api/media waits for completion when the video
+    element actually requests the stream.
+    """
+    vp = Path(video_path).resolve()
+    if not vp.exists() or not vp.is_file():
+        raise MediaPipelineError(f"视频文件不存在: {video_path}", status_code=404)
+
+    if vp.suffix.lower() in NATIVE_BROWSER_VIDEO_EXTS:
+        return []
+
+    try:
+        remux_path = _remux_path_for(vp)
+    except OSError:
+        return []
+    if _remux_ready(remux_path):
+        return []
+
+    ffmpeg_bin = settings.binaries().get("ffmpeg")
+    if not ffmpeg_bin:
+        return [
+            f"当前视频为 {vp.suffix} 容器，本机未检测到 ffmpeg（可在 .env 中配置 FFMPEG_BIN），已直接提供原文件流，部分浏览器可能无法解码音视频。"
+        ]
+
+    threading.Thread(
+        target=_prepare_playable_media_quiet,
+        args=(str(vp),),
+        name="koma-remux",
+        daemon=True,
+    ).start()
+    return []
 
 
 def try_populate_tokens(
@@ -714,8 +895,7 @@ def load_or_build_session(
 
     media_url: Optional[str] = None
     if resolved_video:
-        _playable_fp, media_warnings = prepare_playable_media(resolved_video)
-        warnings.extend(media_warnings)
+        warnings.extend(schedule_playable_media(resolved_video))
         media_url = f"/api/media/{sess_id}"
 
     enriched = _is_enriched(final_data)
@@ -865,9 +1045,7 @@ def align_subtitles(req: AlignSubtitleRequest) -> AlignSubtitleResponse:
                     "-o",
                     str(temp_out),
                 ]
-                proc = subprocess.run(
-                    cmd, capture_output=True, text=True, encoding="utf-8", errors="replace"
-                )
+                proc = _run_hidden(cmd, text=True, encoding="utf-8", errors="replace")
                 if proc.returncode == 0 and temp_out.exists() and temp_out.stat().st_size > 0:
                     synced_cues, _ = parse_subtitle_file(temp_out, language_hint=lang)
                     if len(synced_cues) == total_cues:
@@ -1044,7 +1222,6 @@ def _decode_audio_16k_float32(video_path: str) -> Any:
         try:
             import numpy as np  # type: ignore[import-not-found]
 
-            creationflags = getattr(subprocess, "CREATE_NO_WINDOW", 0) if os.name == "nt" else 0
             cmd = [
                 ffmpeg_bin,
                 "-nostdin",
@@ -1063,12 +1240,7 @@ def _decode_audio_16k_float32(video_path: str) -> Any:
                 "s16le",
                 "-",
             ]
-            proc = subprocess.run(
-                cmd,
-                capture_output=True,
-                timeout=180.0,
-                creationflags=creationflags,
-            )
+            proc = _run_hidden(cmd, timeout=180.0)
             if proc.returncode == 0 and len(proc.stdout) > 320:
                 return np.frombuffer(proc.stdout, dtype=np.int16).astype(np.float32) / 32768.0
         except Exception:
@@ -1391,9 +1563,7 @@ def download_url_source(
             output_tpl,
             valid_url,
         ]
-        proc = subprocess.run(
-            cmd, capture_output=True, text=True, encoding="utf-8", errors="replace"
-        )
+        proc = _run_hidden(cmd, text=True, encoding="utf-8", errors="replace")
         if proc.returncode != 0:
             err_msg = (proc.stderr or proc.stdout or "").strip()[:240]
             raise MediaPipelineError(f"yt-dlp 下载失败: {err_msg}", status_code=400)

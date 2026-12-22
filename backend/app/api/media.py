@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import asyncio
 import mimetypes
 import re
 from pathlib import Path
@@ -152,7 +153,11 @@ async def stream_session_media(session_id: str, request: Request) -> Response:
         raise HTTPException(status_code=404, detail="当前会话未绑定本地视频文件。")
 
     try:
-        playable_path, _warnings = prepare_playable_media(rec.video_path)
+        # Off the event loop: a first-time MKV remux may take many seconds and must not
+        # freeze every other API request (health checks, subtitles, bookmarks…).
+        playable_path, _warnings = await asyncio.to_thread(
+            prepare_playable_media, rec.video_path
+        )
     except MediaPipelineError as exc:
         raise HTTPException(status_code=exc.status_code, detail=exc.detail) from exc
 

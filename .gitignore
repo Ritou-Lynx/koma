@@ -30,14 +30,11 @@ frontend/dist/
 dist/
 
 # Local media files & design archives
-media/*.mp4
-media/*.mkv
-media/*.webm
-media/*.mov
-media/*.avi
-media/*.ass
-media/*.srt
-media/*.vtt
+# /media/ is anchored to the repo root: the whole local media tree (source videos,
+# subtitles, logs) is ignored. Single-level patterns such as media/*.mp4 do NOT match
+# media/<subdir>/*.mp4 and used to let multi-GB files slip into `git add -A`.
+# Note: backend/app/media/ is tracked source and must stay that way.
+/media/
 .tmp_pages/
 .tools/
 .echo-*/

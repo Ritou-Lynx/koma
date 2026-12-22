@@ -6,7 +6,7 @@ import {
 import { cn } from "@/lib/utils";
 import { useSession } from "@/store/useSession";
 import { BookOpen, BookOpenText, FolderOpen, Pause, Play, TriangleAlert } from "lucide-react";
-import { useCallback, useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 interface YTGlobal {
   Player?: new (
@@ -153,6 +153,11 @@ export function Stage() {
     }
   }, []);
 
+  const [videoReady, setVideoReady] = useState(false);
+  useEffect(() => {
+    setVideoReady(false);
+  }, [mediaUrl]);
+
   const isYouTube = isYouTubeMediaUrl(mediaUrl);
   const youtubeId = isYouTube && mediaUrl ? mediaUrl.slice("youtube:".length) : "";
   const isEmpty = !mediaUrl && !hasCues;
@@ -173,6 +178,8 @@ export function Stage() {
             className="absolute inset-0 size-full object-contain"
             playsInline
             preload="auto"
+            onCanPlay={() => setVideoReady(true)}
+            onLoadedData={() => setVideoReady(true)}
             onLoadedMetadata={(e) => {
               const v = e.currentTarget;
               if (v.videoWidth === 0 && v.duration > 0) {
@@ -237,7 +244,14 @@ export function Stage() {
           </div>
         )}
 
-        {!isEmpty && !videoError && !isYouTube && mediaUrl && (
+        {mediaUrl && !isYouTube && !videoReady && !videoError && (
+          <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-2 text-xs text-muted-foreground">
+            <span className="size-5 animate-spin rounded-full border-2 border-current border-t-transparent" />
+            <span>正在加载视频…</span>
+          </div>
+        )}
+
+        {!isEmpty && !videoError && !isYouTube && mediaUrl && videoReady && (
           <button
             type="button"
             aria-label={playing ? "暂停" : "播放"}

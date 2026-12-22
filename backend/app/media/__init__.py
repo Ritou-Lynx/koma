@@ -10,6 +10,7 @@ from app.media.pipeline import (
     prepare_playable_media,
     probe_subtitle_tracks,
     scan_media_library,
+    schedule_playable_media,
     transcribe_video,
 )
 
@@ -25,5 +26,6 @@ __all__ = [
     "prepare_playable_media",
     "probe_subtitle_tracks",
     "scan_media_library",
+    "schedule_playable_media",
     "transcribe_video",
 ]
