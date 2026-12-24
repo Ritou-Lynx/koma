@@ -48,6 +48,7 @@ import type {
   UpsertBookmarkResponse,
   UrlProbeResponse,
   UrlSourceRequest,
+  WebSearchEvent,
   WordLookupRequest,
   WordLookupResponse,
 } from "@/types/echo";
@@ -359,6 +360,7 @@ export const echoApi = {
     payload: AskAIRequest,
     onDelta: (delta: string) => void,
     signal?: AbortSignal,
+    onSearch?: (event: WebSearchEvent) => void,
   ): Promise<void> {
     let res: Response;
     try {
@@ -406,10 +408,14 @@ export const echoApi = {
           content?: string;
           error?: string;
           done?: boolean;
+          search?: WebSearchEvent;
         };
         if (parsed.error) {
           onDelta(`\n[错误：${parsed.error}]`);
           return true;
+        }
+        if (parsed.search && onSearch) {
+          onSearch(parsed.search);
         }
         const chunk = parsed.delta ?? parsed.text ?? parsed.content ?? "";
         if (chunk) onDelta(chunk);

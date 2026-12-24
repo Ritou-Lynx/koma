@@ -235,6 +235,24 @@ export interface AskAIRequest {
   selection_surface?: string | null;
   selection_meaning?: string | null;
   history?: ChatMessageItem[];
+  web_search?: WebSearchMode;
+}
+
+export type WebSearchMode = "auto" | "on" | "off";
+
+export interface WebSearchSource {
+  title: string;
+  url: string;
+}
+
+export interface WebSearchEvent {
+  status: "running" | "done" | "failed";
+  used?: boolean;
+  summary?: string;
+  model?: string;
+  error?: string;
+  message?: string;
+  sources?: WebSearchSource[];
 }
 
 export interface RecomputeCueRequest {

@@ -19,6 +19,8 @@ import type {
   SourceKind,
   SurgicalOp,
   UpsertBookmarkRequest,
+  WebSearchEvent,
+  WebSearchMode,
   WordLookupResponse,
 } from "@/types/echo";
 import type {
@@ -151,6 +153,7 @@ export interface SessionState {
   aiStreamingThreadKey: string | null;
   aiDraft: string;
   aiFocusNonce: number;
+  aiWebSearchMode: WebSearchMode;
   pendingPatch: PendingSurgicalPatch | null;
   proposingPatch: boolean;
   lastCueUndo: CueUndoEntry | null;
@@ -256,6 +259,7 @@ export interface SessionState {
   translateCurrentSession: () => Promise<void>;
 
   setAiDraft: (draft: string) => void;
+  setAiWebSearchMode: (mode: WebSearchMode) => void;
   prefillAskInput: (surface?: string | null) => void;
   askAI: (question: string) => Promise<void>;
   setOpen: (
@@ -346,6 +350,7 @@ export const useSession = create<SessionState>()(
       aiStreamingThreadKey: null,
       aiDraft: "",
       aiFocusNonce: 0,
+      aiWebSearchMode: "auto",
       pendingPatch: null,
       proposingPatch: false,
       lastCueUndo: null,
@@ -1811,6 +1816,8 @@ export const useSession = create<SessionState>()(
 
       setAiDraft: (aiDraft) => set({ aiDraft }),
 
+      setAiWebSearchMode: (aiWebSearchMode) => set({ aiWebSearchMode }),
+
       prefillAskInput: (surface) => {
         const s = get();
         const targetPrefix = surface ? `追问「${surface}」：` : "追问这一句：";
@@ -1944,9 +1951,23 @@ export const useSession = create<SessionState>()(
               selection_surface: selectionSurface,
               selection_meaning: selectionMeaning,
               history,
+              web_search: s.aiWebSearchMode,
             },
             (delta) => appendDelta(delta, false),
             controller.signal,
+            (evt: WebSearchEvent) => {
+              set((curr) => {
+                const list = curr.threads[threadKey] ?? [];
+                return {
+                  threads: {
+                    ...curr.threads,
+                    [threadKey]: list.map((m) =>
+                      m.id === aiMsgId ? { ...m, search: evt } : m,
+                    ),
+                  },
+                };
+              });
+            },
           );
         } catch {
           appendDelta("本地后端未连接，请确认后端服务已启动。", true);

@@ -7,10 +7,12 @@ import {
   sessionKeyOf,
   useSession,
 } from "@/store/useSession";
+import type { WebSearchEvent, WebSearchMode } from "@/types/echo";
 import {
   ArrowUp,
   BookmarkPlus,
   Check,
+  Globe,
   Loader2,
   MessageCircle,
   PanelRightClose,
@@ -21,6 +23,7 @@ import {
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { MarkdownText } from "./MarkdownText";
+import { Segmented } from "./source/parts";
 
 function CtxRow({
   label,
@@ -48,6 +51,62 @@ function CtxRow({
   );
 }
 
+function SearchTrace({ search }: { search: WebSearchEvent }) {
+  if (search.status === "running") {
+    return (
+      <p
+        className="mt-1 inline-flex items-center gap-1 text-[10px] text-muted-foreground"
+        data-ocid="ai.search.running"
+      >
+        <Loader2 className="size-3 animate-spin" />
+        正在联网检索…
+      </p>
+    );
+  }
+  if (search.status === "failed") {
+    return (
+      <p
+        className="mt-1 text-[10px] text-muted-foreground"
+        data-ocid="ai.search.failed"
+      >
+        联网检索不可用（{search.message || search.error || "未知原因"}），已按离线作答
+      </p>
+    );
+  }
+  const sources = search.sources ?? [];
+  return (
+    <div
+      className="mt-1.5 rounded-md border bg-background/60 px-2 py-1.5 text-[10px] text-muted-foreground"
+      data-ocid="ai.search.sources"
+    >
+      <div className="flex items-center gap-1">
+        <Globe className="size-3 text-primary" />
+        <span>
+          已联网检索 · {sources.length} 个来源
+          {search.model ? ` · ${search.model}` : ""}
+        </span>
+      </div>
+      {sources.length > 0 && (
+        <ul className="mt-1 space-y-0.5">
+          {sources.map((src, idx) => (
+            <li key={src.url} className="min-w-0">
+              <a
+                href={src.url}
+                target="_blank"
+                rel="noreferrer"
+                className="block truncate transition-smooth hover:text-foreground"
+                title={src.title || src.url}
+              >
+                [{idx + 1}] {src.title || src.url}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
 export function AIDrawer({
   overlayMode = false,
   embedded = false,
@@ -66,11 +125,13 @@ export function AIDrawer({
   const aiStreamingThreadKey = useSession((s) => s.aiStreamingThreadKey);
   const aiDraft = useSession((s) => s.aiDraft);
   const aiFocusNonce = useSession((s) => s.aiFocusNonce);
+  const aiWebSearchMode = useSession((s) => s.aiWebSearchMode);
   const recomputingCueIdx = useSession((s) => s.recomputingCueIdx);
   const pendingPatch = useSession((s) => s.pendingPatch);
   const proposingPatch = useSession((s) => s.proposingPatch);
   const lastCueUndo = useSession((s) => s.lastCueUndo);
   const setAiDraft = useSession((s) => s.setAiDraft);
+  const setAiWebSearchMode = useSession((s) => s.setAiWebSearchMode);
   const clearSelection = useSession((s) => s.clearSelection);
   const askAI = useSession((s) => s.askAI);
   const clearCueDiscussion = useSession((s) => s.clearCueDiscussion);
@@ -279,6 +340,7 @@ export function AIDrawer({
                 streaming={m.streaming}
                 className="bubble-ai w-full min-w-0"
               />
+              {m.search && <SearchTrace search={m.search} />}
             </div>
           ),
         )}
@@ -574,6 +636,26 @@ export function AIDrawer({
               </div>
             </div>
           )}
+        <div className="mb-2 flex items-center justify-between gap-2">
+          <span
+            className="inline-flex items-center gap-1 text-[11px] text-muted-foreground"
+            title="需要背景、时效性事实或来源核实时联网检索；纯语法问题保持离线以节省额度"
+          >
+            <Globe className="size-3" />
+            联网检索
+          </span>
+          <Segmented<WebSearchMode>
+            label="联网检索模式"
+            value={aiWebSearchMode}
+            onChange={setAiWebSearchMode}
+            ocidPrefix="ai.web_search"
+            options={[
+              { value: "auto", label: "自动" },
+              { value: "on", label: "强制" },
+              { value: "off", label: "关闭" },
+            ]}
+          />
+        </div>
         <form
           className="flex items-end gap-1.5 rounded-md border bg-background px-2.5 py-1.5 focus-within:border-ring/60"
           onSubmit={(e) => {

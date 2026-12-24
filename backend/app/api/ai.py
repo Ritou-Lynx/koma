@@ -42,6 +42,12 @@ from app.schemas import (
 from app.session_store import SessionRecord, session_store
 from app.study.logger import study_logger
 from app.study.rule_feedback import rule_feedback_store
+from app.web.search import (
+    WebSearchOutcome,
+    format_search_block,
+    search_web,
+    should_search,
+)
 
 router = APIRouter(prefix="/api", tags=["ai"])
 
@@ -144,14 +150,17 @@ def _resolve_cue_position(cues: list[Cue], cue_index: int) -> int:
     return max(0, min(cue_index, len(cues) - 1))
 
 
-def build_ask_context_prompt(req: AskAIRequest) -> tuple[str, Optional[Cue], list[Cue]]:
+def build_ask_context_prompt(
+    req: AskAIRequest, search_block: str = ""
+) -> tuple[str, Optional[Cue], list[Cue]]:
     """
     Assemble Ask AI prompt with:
     - [cue_index - 3 : cue_index + 4] surrounding dialogue window from session_store (if session_id matches)
       or req.cues_window otherwise;
     - selection_surface & selection_meaning;
     - prior chat history;
-    - user's question.
+    - user's question;
+    - optional cited web-search material (search_block).
     Returns (assembled_prompt, current_cue, resolved_window).
     """
     source_cues: list[Cue] = []
@@ -212,6 +221,8 @@ def build_ask_context_prompt(req: AskAIRequest) -> tuple[str, Optional[Cue], lis
             lines.append(f"{role_label}：{turn.text}")
 
     lines.append(f"\n【用户追问】{req.question}")
+    if search_block.strip():
+        lines.append(search_block.strip())
     return "\n".join(lines), current_cue, window
 
 
@@ -626,13 +637,31 @@ async def recompute_cue_stateless(
 @router.post("/ai/ask")
 async def ask_ai_stream(req: AskAIRequest) -> StreamingResponse:
     prompt, current_cue, _window = build_ask_context_prompt(req)
+    search_mode = (req.web_search or "auto").strip().lower()
+    if search_mode not in ("auto", "on", "off"):
+        search_mode = "auto"
 
     async def _sse_generator() -> AsyncIterator[str]:
         used_provider = "heuristic"
         collected: list[str] = []
+        search_outcome = WebSearchOutcome()
         try:
+            final_prompt = prompt
+            if settings.web_search_enabled and search_mode != "off":
+                if search_mode == "on" or should_search(req.question, "auto"):
+                    yield f"data: {json.dumps({'search': {'status': 'running'}}, ensure_ascii=False)}\n\n"
+                    search_outcome = await search_web(req.question)
+                    if search_outcome.used:
+                        final_prompt, _cue2, _win2 = build_ask_context_prompt(
+                            req,
+                            search_block=format_search_block(search_outcome),
+                        )
+                        yield f"data: {json.dumps({'search': {'status': 'done', **search_outcome.to_dict()}}, ensure_ascii=False)}\n\n"
+                    else:
+                        yield f"data: {json.dumps({'search': {'status': 'failed', 'message': search_outcome.error}}, ensure_ascii=False)}\n\n"
+
             async for delta, provider in ai_router.stream_ask(
-                prompt=prompt,
+                prompt=final_prompt,
                 system_prompt=_ASK_SYSTEM_PROMPT,
                 timeout=60.0,
             ):
@@ -662,6 +691,8 @@ async def ask_ai_stream(req: AskAIRequest) -> StreamingResponse:
                         "cue_index": req.cue_index,
                         "provider": used_provider,
                         "answer_preview": "".join(collected)[:300],
+                        "web_search": search_outcome.used,
+                        "search_sources": len(search_outcome.sources),
                     },
                 ),
             )

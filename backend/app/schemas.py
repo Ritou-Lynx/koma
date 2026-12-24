@@ -318,6 +318,9 @@ class AskAIRequest(BaseModel):
     selection_surface: Optional[str] = None
     selection_meaning: Optional[str] = None
     history: list[ChatMessageItem] = Field(default_factory=list)
+    # "auto" = search only when the question needs external facts,
+    # "on" = always search, "off" = never search.
+    web_search: Literal["auto", "on", "off"] = "auto"
 
 
 class RecomputeCueRequest(BaseModel):

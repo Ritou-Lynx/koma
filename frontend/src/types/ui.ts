@@ -1,4 +1,4 @@
-import type { Cue, SurgicalOp } from "./echo";
+import type { Cue, SurgicalOp, WebSearchEvent } from "./echo";
 
 export type SourceDialogTab =
   | "library"
@@ -21,6 +21,7 @@ export interface UIChatMessage {
   text: string;
   streaming?: boolean;
   offlineFallback?: boolean;
+  search?: WebSearchEvent;
 }
 
 export interface PendingSurgicalPatch {
