@@ -515,6 +515,7 @@ class AppSettingsPayload(BaseModel):
     openai_fast_model: str = "MiniMax-Text-01"
     openai_ask_model: str = "MiniMax-Text-01"
     openai_batch_model: str = "MiniMax-Text-01"
+    openai_search_model: str = ""
     ffmpeg_bin: str = ""
     ffprobe_bin: str = ""
     ffsubsync_bin: str = ""
@@ -542,6 +543,9 @@ class AppSettingsResponse(BaseModel):
     openai_fast_model: str
     openai_ask_model: str
     openai_batch_model: str
+    # Explicit OPENAI_SEARCH_MODEL override (may be empty -> reuses openai_ask_model)
+    openai_search_model: str = ""
+    openai_search_model_effective: str = ""
     ffmpeg_bin: str = ""
     ffprobe_bin: str = ""
     ffsubsync_bin: str = ""

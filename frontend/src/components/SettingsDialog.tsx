@@ -178,6 +178,7 @@ function SettingsBody({ onClose }: { onClose: () => void }) {
     openai_fast_model: "gpt-4o-mini",
     openai_ask_model: "gpt-4o-mini",
     openai_batch_model: "gpt-4o-mini",
+    openai_search_model: "",
     ffmpeg_bin: "",
     ffprobe_bin: "",
     ffsubsync_bin: "",
@@ -275,6 +276,7 @@ function SettingsBody({ onClose }: { onClose: () => void }) {
           openai_fast_model: res.openai_fast_model,
           openai_ask_model: res.openai_ask_model,
           openai_batch_model: res.openai_batch_model,
+          openai_search_model: res.openai_search_model ?? "",
           ffmpeg_bin: res.ffmpeg_bin,
           ffprobe_bin: res.ffprobe_bin,
           ffsubsync_bin: res.ffsubsync_bin,
@@ -717,7 +719,10 @@ function SettingsBody({ onClose }: { onClose: () => void }) {
                   )}
                 </div>
                 <div className="space-y-1.5">
-                  <FieldLabel label="模型" />
+                  <FieldLabel
+                    label="问答模型"
+                    tip="右侧 AI 追问面板日常提问与语法解析使用的模型"
+                  />
                   <input
                     type="text"
                     value={form.openai_ask_model}
@@ -726,12 +731,74 @@ function SettingsBody({ onClose }: { onClose: () => void }) {
                       setForm((f) => ({
                         ...f,
                         openai_ask_model: val,
-                        openai_fast_model: val,
-                        openai_batch_model: val,
                       }));
                     }}
                     placeholder="gpt-4o-mini"
                     className={INPUT_CLS}
+                    data-ocid="settings.ask_model.input"
+                  />
+                </div>
+              </div>
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                <div className="space-y-1.5">
+                  <FieldLabel
+                    label="快速模型"
+                    tip="点词查词、结合台词补充语境释义使用的模型"
+                  />
+                  <input
+                    type="text"
+                    value={form.openai_fast_model}
+                    onChange={(e) =>
+                      setForm((f) => ({
+                        ...f,
+                        openai_fast_model: e.target.value,
+                      }))
+                    }
+                    placeholder="gpt-4o-mini"
+                    className={INPUT_CLS}
+                    data-ocid="settings.fast_model.input"
+                  />
+                </div>
+                <div className="space-y-1.5">
+                  <FieldLabel
+                    label="批处理模型"
+                    tip="整集短语提取与「重算本句」使用的模型"
+                  />
+                  <input
+                    type="text"
+                    value={form.openai_batch_model}
+                    onChange={(e) =>
+                      setForm((f) => ({
+                        ...f,
+                        openai_batch_model: e.target.value,
+                      }))
+                    }
+                    placeholder="gpt-4o-mini"
+                    className={INPUT_CLS}
+                    data-ocid="settings.batch_model.input"
+                  />
+                </div>
+                <div className="space-y-1.5">
+                  <FieldLabel
+                    label="联网检索模型（选填）"
+                    tip="AI 追问按需联网搜索时使用的模型：须支持 Responses API 服务端的 web_search 工具（如 MiniMax-M3.1-Flash / DeepSeek-Flash）。留空则复用上面的「问答模型」；与问答共用同一份 Base URL 和 API Key。"
+                  />
+                  <input
+                    type="text"
+                    value={form.openai_search_model ?? ""}
+                    onChange={(e) =>
+                      setForm((f) => ({
+                        ...f,
+                        openai_search_model: e.target.value,
+                      }))
+                    }
+                    placeholder={
+                      serverState?.openai_search_model_effective
+                        ? `留空 = 复用问答模型（${serverState.openai_search_model_effective}）`
+                        : "留空 = 复用问答模型"
+                    }
+                    className={INPUT_CLS}
+                    data-ocid="settings.search_model.input"
                   />
                 </div>
               </div>

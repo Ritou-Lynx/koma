@@ -335,6 +335,7 @@ export interface AppSettingsPayload {
   openai_fast_model: string;
   openai_ask_model: string;
   openai_batch_model: string;
+  openai_search_model?: string;
   ffmpeg_bin: string;
   ffprobe_bin: string;
   ffsubsync_bin: string;
@@ -395,6 +396,8 @@ export interface AppSettingsResponse {
   openai_fast_model: string;
   openai_ask_model: string;
   openai_batch_model: string;
+  openai_search_model?: string;
+  openai_search_model_effective?: string;
   ffmpeg_bin: string;
   ffprobe_bin: string;
   ffsubsync_bin: string;
