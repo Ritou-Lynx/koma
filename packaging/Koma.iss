@@ -47,7 +47,10 @@ Name: "english"; MessagesFile: "compiler:Default.isl"
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
 
 [Files]
-Source: "{#PayloadDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+; Never let an overwrite install clobber per-machine user config, study data or local media.
+; Leading backslash anchors each pattern to the install root (otherwise "media\*" would also
+; exclude backend\app\media\*, which is tracked application source).
+Source: "{#PayloadDir}\*"; DestDir: "{app}"; Excludes: "\.env,\backend\.data\*,\media\*"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "{#WebView2Setup}"; DestDir: "{tmp}"; Flags: deleteafterinstall; Check: NeedsWebView2
 
 [Icons]

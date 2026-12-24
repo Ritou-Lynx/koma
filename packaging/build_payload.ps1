@@ -100,6 +100,8 @@ Get-ChildItem -LiteralPath $OutputDir -Recurse -Force -Directory -Filter "__pyca
     Remove-Item -Recurse -Force -ErrorAction SilentlyContinue
 
 # 4) Copy application files
+# NOTE: .env, backend\.data and media\ are per-machine user config/data and must NEVER be
+# copied into the payload — overwrite installs rely on them being absent to preserve settings.
 Write-Host "[Koma] Copying application files..."
 Copy-Item -LiteralPath (Join-Path $Root "desktop_app.py") -Destination $OutputDir
 foreach ($extra in @("echo.ico", "koma.ico", "LICENSE", ".env.example")) {
