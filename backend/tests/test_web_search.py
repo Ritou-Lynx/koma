@@ -95,6 +95,41 @@ def test_parse_responses_payload_falls_back_to_markdown_links() -> None:
     assert sources[0].title == "官方发布"
 
 
+def test_parse_responses_payload_joins_all_output_text_parts() -> None:
+    payload = {
+        "output": [
+            {"type": "reasoning", "content": [{"type": "reasoning_text", "text": "先思考"}]},
+            {"type": "web_search_call"},
+            {
+                "type": "message",
+                "content": [
+                    {"type": "output_text", "text": "我来帮你检索一下。"},
+                    {"type": "output_text", "text": "查到了：今天是晴天。"},
+                ],
+            },
+        ]
+    }
+    summary, sources = parse_responses_payload(payload)
+    assert "我来帮你检索一下。" in summary
+    assert "查到了：今天是晴天。" in summary
+    assert "先思考" not in summary
+    assert sources == []
+
+
+def test_parse_responses_payload_prefers_top_level_output_text() -> None:
+    payload = {
+        "output_text": "聚合后的最终回答",
+        "output": [
+            {
+                "type": "message",
+                "content": [{"type": "output_text", "text": "分块回答"}],
+            }
+        ],
+    }
+    summary, _ = parse_responses_payload(payload)
+    assert summary == "聚合后的最终回答"
+
+
 def test_parse_responses_payload_handles_empty_output() -> None:
     summary, sources = parse_responses_payload({"output": []})
     assert summary == ""

@@ -196,6 +196,7 @@ def parse_responses_payload(payload: dict[str, Any]) -> tuple[str, list[WebSourc
         sources.append(WebSource(title=(title or u).strip()[:140], url=u))
 
     output = payload.get("output")
+    summary_parts: list[str] = []
     if isinstance(output, list):
         for item in output:
             if not isinstance(item, dict):
@@ -207,8 +208,10 @@ def parse_responses_payload(payload: dict[str, Any]) -> tuple[str, list[WebSourc
                 if not isinstance(content, dict):
                     continue
                 ctype = str(content.get("type") or "")
-                if ctype in ("output_text", "text") and not summary:
-                    summary = str(content.get("text") or "")
+                if ctype in ("output_text", "text"):
+                    text = str(content.get("text") or "").strip()
+                    if text:
+                        summary_parts.append(text)
                 annotations = content.get("annotations")
                 if not isinstance(annotations, list):
                     continue
@@ -219,8 +222,10 @@ def parse_responses_payload(payload: dict[str, Any]) -> tuple[str, list[WebSourc
                         _add(str(ann.get("url") or ""), str(ann.get("title") or ""))
 
     top_text = payload.get("output_text")
-    if not summary and isinstance(top_text, str):
+    if not summary and isinstance(top_text, str) and top_text.strip():
         summary = top_text
+    if not summary and summary_parts:
+        summary = "\n".join(summary_parts)
 
     if not sources:
         for m in re.finditer(r"\[([^\]\n]{1,160})\]\((https?://[^)\s]+)\)", summary or ""):
@@ -297,6 +302,9 @@ async def search_web(
             ),
             model=model,
         )
+    api_error = data.get("error")
+    if api_error:
+        return WebSearchOutcome(error=f"API 错误：{str(api_error)[:200]}", model=model)
 
     summary, sources = parse_responses_payload(data)
     if not summary and not sources:

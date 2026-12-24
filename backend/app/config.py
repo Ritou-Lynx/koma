@@ -148,11 +148,15 @@ class Settings:
     openai_batch_model: str = field(
         default_factory=lambda: os.getenv("OPENAI_BATCH_MODEL", "MiniMax-Text-01").strip()
     )
-    # Web search (server-side tool) model used by the AI ask panel when a question
-    # needs external facts. Requires a MiniMax model that supports the web_search
-    # server tool (e.g. MiniMax-M4 / MiniMax-M3.1-Flash).
+    # Web search (server-side web_search tool) model used by the AI ask panel when a
+    # question needs external facts. Reuses the same OpenAI-compatible base URL and API
+    # key as the ask panel; defaults to the ask model. Set OPENAI_SEARCH_MODEL only to
+    # override it with another model that supports the server-side web_search tool.
     openai_search_model: str = field(
-        default_factory=lambda: os.getenv("OPENAI_SEARCH_MODEL", "MiniMax-M4").strip()
+        default_factory=lambda: (
+            os.getenv("OPENAI_SEARCH_MODEL", "").strip()
+            or os.getenv("OPENAI_ASK_MODEL", "MiniMax-M3.1-Flash").strip()
+        )
     )
     web_search_enabled: bool = field(
         default_factory=lambda: os.getenv("ECHO_WEB_SEARCH_ENABLED", "1").strip().lower()
