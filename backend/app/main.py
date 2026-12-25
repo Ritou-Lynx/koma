@@ -119,6 +119,8 @@ app.include_router(ai.router)
 app.include_router(lookup.router)
 app.include_router(study.router)
 app.include_router(sync_api.router)
+app.include_router(sync_api.sync_router)
+app.include_router(sync_api.mcp_router)
 app.include_router(settings_api.router)
 
 

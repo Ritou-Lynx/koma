@@ -33,6 +33,12 @@ def _mask_key(key: str) -> str:
     return f"{k[:4]}…{k[-4:]}"
 
 
+def _mcp_token_store():
+    from app.study.mcp_sync import McpTokenStore, token_path_for
+
+    return McpTokenStore(token_path_for(settings.data_dir))
+
+
 def _is_tailscale_ipv4(ip: str) -> bool:
     parts = ip.split(".")
     if len(parts) != 4 or not all(p.isdigit() for p in parts):
@@ -183,6 +189,12 @@ def _build_settings_response() -> AppSettingsResponse:
         gh_sync_token_set=bool(settings.gh_sync_token.strip()),
         gh_sync_token_masked=_mask_key(settings.gh_sync_token),
         gh_sync_device_name=settings.gh_sync_device_name,
+        sync_channel=(getattr(settings, "sync_channel", "github") or "github"),
+        mcp_sync_enabled=bool(settings.mcp_sync_enabled),
+        mcp_sync_url=settings.mcp_sync_url,
+        mcp_sync_device_name=settings.mcp_sync_device_name,
+        mcp_sync_paired=_mcp_token_store().is_paired,
+        mcp_sync_token_masked=_mcp_token_store().masked(),
         tailscale_url=ts_url,
         lan_url=lan_url,
         tools=tools,
@@ -417,6 +429,10 @@ async def update_settings(payload: AppSettingsPayload) -> AppSettingsResponse:
         "ECHO_GH_SYNC_ENABLED": "1" if payload.gh_sync_enabled else "0",
         "ECHO_GH_SYNC_REPO": payload.gh_sync_repo.strip(),
         "ECHO_GH_SYNC_DEVICE_NAME": payload.gh_sync_device_name.strip(),
+        "ECHO_SYNC_CHANNEL": payload.sync_channel.strip().lower() or "github",
+        "ECHO_MCP_SYNC_ENABLED": "1" if payload.mcp_sync_enabled else "0",
+        "ECHO_MCP_SYNC_URL": payload.mcp_sync_url.strip(),
+        "ECHO_MCP_SYNC_DEVICE_NAME": payload.mcp_sync_device_name.strip(),
     }
     # Only overwrite secrets if caller explicitly passed a non-None value
     if payload.openai_api_key is not None:

@@ -20,6 +20,7 @@ import type {
   FlashcardRating,
   GitHubSyncStatus,
   GitHubSyncTestResult,
+  McpPairingStatus,
   GrammarClusterDetail,
   GrammarClusterSummary,
   GrammarPracticeResponse,
@@ -636,6 +637,37 @@ export const echoApi = {
 
   runGitHubSync(): Promise<GitHubSyncStatus> {
     return requestJson<GitHubSyncStatus>("/api/sync/github/run", {
+      method: "POST",
+    });
+  },
+
+  // Channel-generic sync (active channel: GitHub fallback or the i MCP hub).
+  getSyncStatus(): Promise<GitHubSyncStatus> {
+    return requestJson<GitHubSyncStatus>("/api/sync/status");
+  },
+
+  testSync(): Promise<GitHubSyncTestResult> {
+    return requestJson<GitHubSyncTestResult>("/api/sync/test", { method: "POST" });
+  },
+
+  runSync(): Promise<GitHubSyncStatus> {
+    return requestJson<GitHubSyncStatus>("/api/sync/run", { method: "POST" });
+  },
+
+  // MCP hub loopback OAuth pairing.
+  startMcpPairing(mcpUrl?: string): Promise<McpPairingStatus> {
+    return requestJson<McpPairingStatus>("/api/sync/mcp/pair", {
+      method: "POST",
+      body: JSON.stringify({ mcp_url: mcpUrl ?? "" }),
+    });
+  },
+
+  getMcpPairingStatus(): Promise<McpPairingStatus> {
+    return requestJson<McpPairingStatus>("/api/sync/mcp/pair/status");
+  },
+
+  unpairMcp(): Promise<{ ok: boolean; paired: boolean }> {
+    return requestJson<{ ok: boolean; paired: boolean }>("/api/sync/mcp/unpair", {
       method: "POST",
     });
   },

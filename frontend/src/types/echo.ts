@@ -349,6 +349,10 @@ export interface AppSettingsPayload {
   gh_sync_repo?: string;
   gh_sync_token?: string | null;
   gh_sync_device_name?: string;
+  sync_channel?: string;
+  mcp_sync_enabled?: boolean;
+  mcp_sync_url?: string;
+  mcp_sync_device_name?: string;
 }
 
 export interface GitHubSyncResult {
@@ -375,6 +379,13 @@ export interface GitHubSyncStatus {
   last_error: string;
   last_result?: GitHubSyncResult | null;
   interval_sec: number;
+  channel?: string;
+}
+
+export interface McpPairingStatus {
+  status: "idle" | "pending" | "success" | "error" | "timeout";
+  message: string;
+  authorize_url: string;
 }
 
 export interface GitHubSyncTestResult {
@@ -414,6 +425,12 @@ export interface AppSettingsResponse {
   gh_sync_token_set?: boolean;
   gh_sync_token_masked?: string;
   gh_sync_device_name?: string;
+  sync_channel?: string;
+  mcp_sync_enabled?: boolean;
+  mcp_sync_url?: string;
+  mcp_sync_device_name?: string;
+  mcp_sync_paired?: boolean;
+  mcp_sync_token_masked?: string;
   tailscale_url?: string;
   lan_url?: string;
   tools: Record<string, boolean>;

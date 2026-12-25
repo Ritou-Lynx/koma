@@ -529,6 +529,10 @@ class AppSettingsPayload(BaseModel):
     gh_sync_repo: str = ""
     gh_sync_token: Optional[str] = None
     gh_sync_device_name: str = ""
+    sync_channel: str = "github"
+    mcp_sync_enabled: bool = False
+    mcp_sync_url: str = ""
+    mcp_sync_device_name: str = ""
 
 
 class AppSettingsResponse(BaseModel):
@@ -562,6 +566,12 @@ class AppSettingsResponse(BaseModel):
     gh_sync_token_set: bool = False
     gh_sync_token_masked: str = ""
     gh_sync_device_name: str = ""
+    sync_channel: str = "github"
+    mcp_sync_enabled: bool = False
+    mcp_sync_url: str = ""
+    mcp_sync_device_name: str = ""
+    mcp_sync_paired: bool = False
+    mcp_sync_token_masked: str = ""
     tailscale_url: str = ""
     lan_url: str = ""
     tools: dict[str, bool] = Field(default_factory=dict)

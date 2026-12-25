@@ -209,6 +209,13 @@ class GitHubRepoClient:
         self._request("PUT", f"/repos/{self.repo}/contents/{path}", json=payload)
 
 
+def _default_client_factory(token: str, repo: str) -> Any:
+    """Pick the transport by the active sync channel (MCP hub or GitHub fallback)."""
+    from app.study.mcp_sync import make_sync_client
+
+    return make_sync_client(token, repo)
+
+
 class GitHubSyncService:
     """
     Keeps learning data (bookmarks, knowledge notes, grammar progress) in sync across
@@ -229,9 +236,7 @@ class GitHubSyncService:
         self._state_path = state_path or (settings.data_dir / "sync_state.json")
         self._interval_sec = interval_sec
         self._debounce_sec = debounce_sec
-        self._client_factory = client_factory or (
-            lambda token, repo: GitHubRepoClient(token, repo)
-        )
+        self._client_factory = client_factory or _default_client_factory
         self._config_getter = config_getter or self._default_config
         self._state_lock = threading.Lock()
         self._sync_lock = threading.Lock()
@@ -243,6 +248,11 @@ class GitHubSyncService:
 
     @staticmethod
     def _default_config() -> dict[str, Any]:
+        channel = (getattr(settings, "sync_channel", "github") or "github").strip().lower()
+        if channel == "mcp":
+            from app.study.mcp_sync import mcp_sync_config
+
+            return mcp_sync_config()
         return {
             "enabled": bool(settings.gh_sync_enabled),
             "repo": settings.gh_sync_repo,

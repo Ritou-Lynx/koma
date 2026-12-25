@@ -186,6 +186,22 @@ class Settings:
     gh_sync_device_name: str = field(
         default_factory=lambda: os.getenv("ECHO_GH_SYNC_DEVICE_NAME", "").strip()
     )
+    # Sync channel: "github" (private repo fallback) or "mcp" (always-on i MCP hub).
+    sync_channel: str = field(
+        default_factory=lambda: os.getenv("ECHO_SYNC_CHANNEL", "github").strip().lower()
+    )
+    mcp_sync_enabled: bool = field(
+        default_factory=lambda: os.getenv("ECHO_MCP_SYNC_ENABLED", "0").strip().lower()
+        in ("1", "true", "yes", "on")
+    )
+    mcp_sync_url: str = field(
+        default_factory=lambda: os.getenv(
+            "ECHO_MCP_SYNC_URL", "https://i.ilynx.date/mcp"
+        ).strip()
+    )
+    mcp_sync_device_name: str = field(
+        default_factory=lambda: os.getenv("ECHO_MCP_SYNC_DEVICE_NAME", "").strip()
+    )
     grammar_dir: Path = field(
         default_factory=lambda: (
             Path(os.path.expandvars(os.path.expanduser(os.getenv("ECHO_GRAMMAR_DIR", "").strip())))

@@ -20,6 +20,7 @@ import type {
   GitHubSyncResult,
   GitHubSyncStatus,
   GitHubSyncTestResult,
+  McpPairingStatus,
   MediaRootInspection,
 } from "@/types/echo";
 import {
@@ -192,6 +193,10 @@ function SettingsBody({ onClose }: { onClose: () => void }) {
     gh_sync_repo: "",
     gh_sync_token: null,
     gh_sync_device_name: "",
+    sync_channel: "github",
+    mcp_sync_enabled: false,
+    mcp_sync_url: "",
+    mcp_sync_device_name: "",
   });
   const [apiKeyDraft, setApiKeyDraft] = useState("");
   const [editingApiKey, setEditingApiKey] = useState(false);
@@ -205,6 +210,8 @@ function SettingsBody({ onClose }: { onClose: () => void }) {
   const [ghTestResult, setGhTestResult] = useState<GitHubSyncTestResult | null>(
     null,
   );
+  const [mcpPairing, setMcpPairing] = useState<McpPairingStatus | null>(null);
+  const [mcpPairingBusy, setMcpPairingBusy] = useState(false);
 
   // 剧库目录：实时校验 + 内置文件夹选择器
   const [mediaCheck, setMediaCheck] = useState<MediaRootInspection | null>(null);
@@ -290,9 +297,13 @@ function SettingsBody({ onClose }: { onClose: () => void }) {
           gh_sync_repo: res.gh_sync_repo ?? "",
           gh_sync_token: null,
           gh_sync_device_name: res.gh_sync_device_name ?? "",
+          sync_channel: res.sync_channel ?? "github",
+          mcp_sync_enabled: Boolean(res.mcp_sync_enabled),
+          mcp_sync_url: res.mcp_sync_url ?? "",
+          mcp_sync_device_name: res.mcp_sync_device_name ?? "",
         });
         void echoApi
-          .getGitHubSyncStatus()
+          .getSyncStatus()
           .then((st) => {
             if (!cancelled) setGhStatus(st);
           })
@@ -353,7 +364,7 @@ function SettingsBody({ onClose }: { onClose: () => void }) {
     setGhTestResult(null);
     try {
       await persistDraftSettings();
-      const res = await echoApi.testGitHubSync();
+      const res = await echoApi.testSync();
       setGhTestResult(res);
       if (res.ok) toast.success(res.message);
       else toast.error(res.message);
@@ -371,7 +382,7 @@ function SettingsBody({ onClose }: { onClose: () => void }) {
     setGhTestResult(null);
     try {
       await persistDraftSettings();
-      const status = await echoApi.runGitHubSync();
+      const status = await echoApi.runSync();
       setGhStatus(status);
       if (status.last_error) {
         toast.error(`同步失败：${status.last_error}`);
@@ -393,6 +404,52 @@ function SettingsBody({ onClose }: { onClose: () => void }) {
       toast.error(err instanceof Error ? err.message : "同步失败");
     } finally {
       setGhSyncing(false);
+    }
+  };
+
+  const handleMcpPair = async () => {
+    setMcpPairingBusy(true);
+    setMcpPairing(null);
+    try {
+      await persistDraftSettings();
+      const start = await echoApi.startMcpPairing(form.mcp_sync_url);
+      setMcpPairing(start);
+      // The backend waits up to 180s for the browser callback; poll every 2s.
+      for (let i = 0; i < 90; i += 1) {
+        await new Promise((resolve) => setTimeout(resolve, 2000));
+        const st = await echoApi.getMcpPairingStatus();
+        setMcpPairing(st);
+        if (st.status !== "pending") {
+          if (st.status === "success") {
+            toast.success(st.message);
+            const refreshed = await echoApi.getSettings();
+            setServerState(refreshed);
+            void echoApi
+              .getSyncStatus()
+              .then(setGhStatus)
+              .catch(() => {});
+          } else {
+            toast.error(st.message);
+          }
+          break;
+        }
+      }
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "配对失败");
+    } finally {
+      setMcpPairingBusy(false);
+    }
+  };
+
+  const handleMcpUnpair = async () => {
+    try {
+      await echoApi.unpairMcp();
+      const refreshed = await echoApi.getSettings();
+      setServerState(refreshed);
+      setMcpPairing(null);
+      toast.success("已断开 MCP 配对");
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "断开失败");
     }
   };
 
@@ -953,26 +1010,47 @@ function SettingsBody({ onClose }: { onClose: () => void }) {
               <div className="flex items-center gap-1.5">
                 <Cloud className="size-3.5 text-primary" />
                 <h3 className="text-xs font-medium text-foreground">
-                  跨设备同步（GitHub 私有仓库）
+                  跨设备同步
                 </h3>
               </div>
               <label className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 text-[11px] text-muted-foreground">
                 <input
                   type="checkbox"
-                  checked={Boolean(form.gh_sync_enabled)}
+                  checked={Boolean(
+                    form.sync_channel === "mcp"
+                      ? form.mcp_sync_enabled
+                      : form.gh_sync_enabled,
+                  )}
                   onChange={(e) =>
-                    setForm((f) => ({
-                      ...f,
-                      gh_sync_enabled: e.target.checked,
-                    }))
+                    setForm((f) =>
+                      f.sync_channel === "mcp"
+                        ? { ...f, mcp_sync_enabled: e.target.checked }
+                        : { ...f, gh_sync_enabled: e.target.checked },
+                    )
                   }
                   className="size-3.5 accent-[var(--primary)]"
-                  data-ocid="settings.gh_sync.enabled.checkbox"
+                  data-ocid="settings.sync.enabled.checkbox"
                 />
                 <span>启用自动同步</span>
               </label>
             </div>
 
+            <div className="flex items-center gap-2 text-[11px]">
+              <span className="shrink-0 text-muted-foreground">同步渠道</span>
+              <select
+                value={form.sync_channel ?? "github"}
+                onChange={(e) =>
+                  setForm((f) => ({ ...f, sync_channel: e.target.value }))
+                }
+                className="h-7 rounded-md border bg-background px-2 text-[11px] text-foreground"
+                data-ocid="settings.sync.channel.select"
+              >
+                <option value="mcp">林埃 MCP（推荐 · 实时串联语言库）</option>
+                <option value="github">GitHub 私有仓库（备用）</option>
+              </select>
+            </div>
+
+            {form.sync_channel !== "mcp" && (
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div className="space-y-1.5">
                 <FieldLabel
@@ -1046,6 +1124,118 @@ function SettingsBody({ onClose }: { onClose: () => void }) {
                 )}
               </div>
             </div>
+            )}
+
+            {form.sync_channel === "mcp" && (
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <div className="space-y-1.5">
+                  <FieldLabel
+                    label="MCP 同步地址"
+                    tip="林埃 i MCP 的公网入口，默认 https://i.ilynx.date/mcp；走自有隧道，国内无需代理"
+                  />
+                  <input
+                    type="text"
+                    value={form.mcp_sync_url ?? ""}
+                    onChange={(e) =>
+                      setForm((f) => ({ ...f, mcp_sync_url: e.target.value }))
+                    }
+                    placeholder="https://i.ilynx.date/mcp"
+                    className={INPUT_CLS}
+                    data-ocid="settings.mcp_sync.url.input"
+                  />
+                </div>
+                <div className="space-y-1.5">
+                  <FieldLabel
+                    label="设备名称（选填）"
+                    tip="留空则使用电脑主机名；两台电脑使用不同名称便于辨认"
+                  />
+                  <input
+                    type="text"
+                    value={form.mcp_sync_device_name ?? ""}
+                    onChange={(e) =>
+                      setForm((f) => ({
+                        ...f,
+                        mcp_sync_device_name: e.target.value,
+                      }))
+                    }
+                    placeholder={
+                      ghStatus?.device_name
+                        ? `默认：${ghStatus.device_name}`
+                        : "留空使用电脑名"
+                    }
+                    className={INPUT_CLS}
+                    data-ocid="settings.mcp_sync.device.input"
+                  />
+                </div>
+                <div className="space-y-1.5 sm:col-span-2">
+                  <FieldLabel
+                    label="配对状态"
+                    tip="点「配对」会打开浏览器授权页，输入口令后自动回连；令牌只保存在本机，每小时自动刷新"
+                  />
+                  <div className="flex h-9 items-center justify-between gap-2 rounded-md border bg-secondary/40 px-3 text-xs">
+                    <span className="truncate font-mono text-foreground">
+                      {serverState?.mcp_sync_paired
+                        ? `已配对 (${serverState.mcp_sync_token_masked})`
+                        : "未配对"}
+                    </span>
+                    <div className="flex shrink-0 items-center gap-2">
+                      <button
+                        type="button"
+                        disabled={mcpPairingBusy || saving}
+                        onClick={() => void handleMcpPair()}
+                        className="text-[11px] text-primary hover:underline disabled:opacity-50"
+                        data-ocid="settings.mcp_sync.pair.button"
+                      >
+                        {mcpPairingBusy
+                          ? "配对中…"
+                          : serverState?.mcp_sync_paired
+                            ? "重新配对"
+                            : "配对"}
+                      </button>
+                      {serverState?.mcp_sync_paired && (
+                        <button
+                          type="button"
+                          disabled={mcpPairingBusy || saving}
+                          onClick={() => void handleMcpUnpair()}
+                          className="text-[11px] text-muted-foreground hover:underline disabled:opacity-50"
+                          data-ocid="settings.mcp_sync.unpair.button"
+                        >
+                          断开
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                  {mcpPairing && mcpPairing.status === "pending" && (
+                    <p className="text-[11px] leading-relaxed text-muted-foreground">
+                      等待浏览器授权…若未自动打开，请手动访问：
+                      <a
+                        href={mcpPairing.authorize_url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="break-all text-primary hover:underline"
+                      >
+                        {mcpPairing.authorize_url}
+                      </a>
+                    </p>
+                  )}
+                  {mcpPairing &&
+                    mcpPairing.status !== "pending" &&
+                    mcpPairing.status !== "idle" && (
+                      <p
+                        className={cn(
+                          "text-[11px]",
+                          mcpPairing.status === "success"
+                            ? "text-primary"
+                            : "text-destructive",
+                        )}
+                        data-ocid="settings.mcp_sync.pair_result"
+                      >
+                        {mcpPairing.message}
+                      </p>
+                    )}
+                </div>
+              </div>
+            )}
 
             <div className="space-y-2 rounded-lg border bg-background/50 p-3 text-xs">
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -1111,11 +1301,11 @@ function SettingsBody({ onClose }: { onClose: () => void }) {
                 </p>
               )}
               <p className="text-[11px] leading-relaxed text-muted-foreground/80">
-                同步范围：收藏词句（含附注与复习进度）、知识笔记、语法笔记与掌握度。每台电脑在私有仓库的
-                devices/ 下保存一份明文 JSON 快照，按条目取较新版本合并，删除也会同步；视频与缓存不参与同步。在
-                GitHub「Settings → Developer settings → Personal access tokens →
-                Fine-grained tokens」新建令牌：Repository access 只选该私有仓库，Permissions
-                授予 Contents: Read and write，Expiration 可选 No expiration。
+                同步范围：收藏词句（含附注与复习进度）、知识笔记、语法笔记与掌握度。每台设备保存一份明文
+                JSON 快照，按条目取较新版本合并，删除也会同步；视频与缓存不参与同步。
+                {form.sync_channel === "mcp"
+                  ? "MCP 渠道把快照存放在常开的林埃 i MCP 上，写入即实时汇入语言知识库，无需 GitHub 仓库与令牌；配对一次即可，令牌每小时自动刷新。"
+                  : "GitHub 渠道在私有仓库的 devices/ 下存放快照。在 GitHub「Settings → Developer settings → Personal access tokens → Fine-grained tokens」新建令牌：Repository access 只选该私有仓库，Permissions 授予 Contents: Read and write，Expiration 可选 No expiration。"}
               </p>
             </div>
           </section>
